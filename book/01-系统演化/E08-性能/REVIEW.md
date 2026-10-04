@@ -1,6 +1,6 @@
 # E08 独立阅读审查
 
-日期：2026-10-04。已实读隔离实验、全部实际统计与late执行计划、CommandKind、HistoryQuery/Entry/Page、JdbcHistoryQuery、HistoryController、Java V3及6项HistoryRulesTest、6项HistoryControllerTest、8项JdbcHistoryQueryIT、4项HistoryHttpIT。隔离测量、真实旧数据迁移、HTTP逐字核对及117单元/37真实MySQL集成已实际PASS，阅读门通过；Git干净导出复验与发布标签由后续实际报告确认。
+日期：2026-10-04。已实读隔离实验、全部实际统计与late执行计划、CommandKind、HistoryQuery/Entry/Page、JdbcHistoryQuery、HistoryController、Java V3及6项HistoryRulesTest、6项HistoryControllerTest、8项JdbcHistoryQueryIT、4项HistoryHttpIT。隔离测量、真实旧数据迁移、HTTP逐字核对及117单元/37真实MySQL集成已实际PASS，阅读门通过；Git树archive干净复验117+37+12CLI也已通过，真实发布标签由发布记录确认。
 
 ## 复述测量与生产选择
 
@@ -19,7 +19,7 @@
 | 注释质量 | 有边界 | 计时范围、UUID表所有权、PRIMARY选择、BIGINT字符串及末页非快照 |
 | 测试价值 | 已实际通过 | 真FactoryOS种子、四变体同页、360原样本/计划/cleanup；真实V2→V3、117单元/37MySQL、14CLI与27工具测试 |
 | 教材对应 | 基于真实结果 | 七H2、准确四变体p50/p95、真实SQL区域、最小选择不夸大索引 |
-| 演化真实性 | 顺序可查 | Design→only实验→实际测量→选择PRIMARY/keyset→旧产物seed→新迁移与逐字HTTP→完整回归；标签/clean待执行 |
+| 演化真实性 | 顺序可查 | Design→only实验→实际测量→选择PRIMARY/keyset→旧产物seed→新迁移与逐字HTTP→完整回归→真实Git树archive复验；标签由发布记录确认 |
 
 ## 具体审查与边界
 
@@ -31,4 +31,4 @@ V3按同一Java分类器分页500回填合法旧空白，command_text不改；�
 
 测试实读已覆盖12动作类别、旧空白不改字节、非变更/多行拒绝、BIGINT字符串、不可变递增页与严格参数。真实JDBC测试准备205条匹配事实，100/100/5三页与完整有序列表精确相等；SQL重命名故障和腐败元数据连拒六次后仍可正常读取。四连接容量测试由真实LOCK TABLES与PROCESSLIST观测四条阻塞SELECT后才测试第五拒绝，解锁后全部返回并可再读；10毫秒park仅条件退避，不算性能样本或以时间猜测并发。
 
-真实HistoryHttpIT涵盖101条首100与后页新增事实可见、两表事实不变、空/最大cursor/参数/方法拒绝、legacy mysql也能读、Context关闭query、503不泄露连接详情。`mysql.json`实际117单元与37真实MySQL集成，0失败/错误/跳过，包括8项历史查询和4项真实HTTP数据库测试；`cli-workflow.json`14独立JVM与`tooling.json`27工具测试均PASS。`book-final.json`实际9课/45文档/9源码块核对PASS，当前E08使用明确pending工作区而非尚未发布标签。阅读门通过，干净导出复验待其真实报告；当前stock/业务写入全回放没有解决，分页不是跨请求快照，复合索引未比PRIMARY更快不代表永远无用。容量测试、性能样本和一般正确性结论各自报告，不互相代替。
+真实HistoryHttpIT涵盖101条首100与后页新增事实可见、两表事实不变、空/最大cursor/参数/方法拒绝、legacy mysql也能读、Context关闭query、503不泄露连接详情。`mysql.json`实际117单元与37真实MySQL集成，0失败/错误/跳过，包括8项历史查询和4项真实HTTP数据库测试；`cli-workflow.json`14独立JVM与`tooling.json`27工具测试均PASS。`book-final.json`和`book-release.json`实际9课/45文档/9源码块核对PASS，发布前E08使用明确pending工作区而非尚未发布标签。`clean.json`从真实Git树`a60b0617626d3390e40a71a80f87ac3d6df8d465`的archive重新构建并通过117单元、37MySQL与旧12CLI；新增2CLI另有cli-workflow证据。阅读门通过；当前stock/业务写入全回放没有解决，分页不是跨请求快照，复合索引未比PRIMARY更快不代表永远无用。容量测试、性能样本和一般正确性结论各自报告，不互相代替。

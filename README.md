@@ -1,6 +1,6 @@
 # FactoryOS：从命令行到可验证工程
 
-当前已发布 E00—E07 八个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL持久化、Servlet HTTP、Boot装配、显式受控审批/领料/质检/返工，以及可靠MySQL请求事务/并发/幂等。E08先测再实现有界历史分页，真实迁移、117单元/37MySQL集成及阅读门已通过，干净Git导出复验和发布正在收口；库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
+当前已发布 E00—E08 九个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL持久化、Servlet HTTP、Boot装配、显式受控审批/领料/质检/返工，以及可靠MySQL请求事务/并发/幂等。E08先测再实现有界历史分页，真实迁移、117单元/37MySQL集成、阅读门和干净Git导出复验已通过，`era-08`为`777542a5ffd5c044744fa8e4887435901d24ca1f`；库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
 
 ## 从哪里阅读
 
@@ -16,7 +16,7 @@
 | E05 框架 | [Boot装配与普通对象](book/01-系统演化/E05-框架/README.md) | `era-05` |
 | E06 业务模型 | [审批、领料与质检](book/01-系统演化/E06-业务模型/README.md) | `era-06` |
 | E07 可靠性 | [事务、并发与持久幂等](book/01-系统演化/E07-可靠性/README.md) | `era-07` |
-| E08 性能 | [实测与有界历史分页](book/01-系统演化/E08-性能/README.md) | `era-08`（待发布） |
+| E08 性能 | [实测与有界历史分页](book/01-系统演化/E08-性能/README.md) | `era-08` |
 
 每课包含实际阅读符号、Change Design、正常与失败样例、练习/答案及独立阅读审查。当前源码在 `src/main/java/factoryos/`，从 `FactoryOS.main` → `run` → 命令解析 → 具体库存/单据动作读取。
 
@@ -61,7 +61,7 @@ E05实际通过74项单元、6项真实MySQL集成、原12项独立JVM CLI、Boo
 
 E07实际通过105单元、25真实MySQL集成（0失败/错误/跳过），包括独立连接/HTTP并发、成功总量、真trigger回滚、同key并发/恢复、原拒绝/查询、两个隔离反例及独立CLI正常/失败/TAB/重启；额外可靠脚本、Web JAR重试与第二JVM查询、14普通workflow CLI、教材阅读/出版及干净archive复验通过，见 [E07执行证据](reports/E07-VERIFICATION.md)。
 
-E08实际比较100002有效命令、四SQL变体与360原样本，保留已有PRIMARY并使用keyset；late SQL p50从OFFSET22.73ms到keyset0.50ms，该样本不代表HTTP或整个业务加速。真实旧V2产物→V3迁移、空白逐字历史HTTP、117单元/37MySQL集成（0失败/错误/跳过）、14CLI、27工具和9课/45文档/9区域出版均通过，见 [测量原样本](reports/E08/query-measurements.json) 与 [阅读审查](book/01-系统演化/E08-性能/REVIEW.md)。Boot显式mysql/reliable-mysql支持 `GET /history?kind=PURCHASE_RECEIVE&after=0&limit=100`，最多取101、返回100、每实例四读取槽；memory/file明确501。stock/业务写入全回放、跨页快照及缓存仍未支持，干净导出与新标签等待实际报告。
+E08实际比较100002有效命令、四SQL变体与360原样本，保留已有PRIMARY并使用keyset；late SQL p50从OFFSET22.73ms到keyset0.50ms，该样本不代表HTTP或整个业务加速。真实旧V2产物→V3迁移、空白逐字历史HTTP、117单元/37MySQL集成（0失败/错误/跳过）、14CLI、27工具和9课/45文档/9区域出版均通过，Git树archive另重跑117+37+旧12CLI，见 [测量原样本](reports/E08/query-measurements.json)、[干净导出复验](reports/E08/clean.json) 与 [阅读审查](book/01-系统演化/E08-性能/REVIEW.md)。Boot显式mysql/reliable-mysql支持 `GET /history?kind=PURCHASE_RECEIVE&after=0&limit=100`，最多取101、返回100、每实例四读取槽；memory/file明确501。stock/业务写入全回放、跨页快照及缓存仍未支持。
 
 实时状态见 [progress.json](progress.json)，实际运行与局限见 [HANDOFF.md](HANDOFF.md)。每条运行记录保留命令、退出码、时间、源码哈希和输出；源码、测试和教材均经过审查，历史由真实Git对象核对。
 

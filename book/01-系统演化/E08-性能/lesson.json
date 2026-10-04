@@ -66,6 +66,8 @@
     "reports/E08/cli-workflow.json",
     "reports/E08/tooling.json",
     "reports/E08/book-final.json",
+    "reports/E08/book-release.json",
+    "reports/E08/clean.json",
     "book/01-系统演化/E08-性能/REVIEW.md"
   ]
 }

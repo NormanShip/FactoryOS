@@ -1,6 +1,8 @@
 package factoryos.persistence;
 
 import factoryos.CommandExecutor;
+import factoryos.CommandOutcome;
+import factoryos.ProductionCompleted;
 import factoryos.FactoryException;
 import factoryos.FactoryOS;
 import factoryos.FactoryReplay;
@@ -10,8 +12,10 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
@@ -70,9 +74,13 @@ public final class JdbcRequestService implements CommandExecutor {
                 RequestResult result = savedResult(connection, request);
                 if (result == null) {
                     FactoryOS factory = FactoryReplay.restore(loadCommands(connection));
-                    result = decide(factory, request.command());
+                    Decision decision = decide(factory, request.command());
+                    result = decision.result();
                     if (result.code() == null && result.result().startsWith("OK ")) {
-                        appendCommand(connection, request.command());
+                        long sequence = appendCommand(connection, request.command());
+                        if (decision.productionCompleted().isPresent()) {
+                            appendOutbox(connection, sequence, decision.productionCompleted().orElseThrow());
+                        }
                     }
                     saveResult(connection, request, result);
                 }
@@ -111,12 +119,16 @@ public final class JdbcRequestService implements CommandExecutor {
     }
     // endregion reliable-request
 
-    private static RequestResult decide(FactoryOS factory, String command) {
+    private static Decision decide(FactoryOS factory, String command) {
         try {
-            return RequestResult.success(factory.execute(command));
+            CommandOutcome outcome = factory.executeWithOutcome(command);
+            return new Decision(RequestResult.success(outcome.result()), outcome.productionCompleted());
         } catch (FactoryException refusal) {
-            return RequestResult.refusal(refusal);
+            return new Decision(RequestResult.refusal(refusal), Optional.empty());
         }
+    }
+
+    private record Decision(RequestResult result, Optional<ProductionCompleted> productionCompleted) {
     }
 
     private static void acquireLock(Connection connection) throws SQLException {
@@ -174,16 +186,42 @@ public final class JdbcRequestService implements CommandExecutor {
         return java.util.List.copyOf(commands);
     }
 
-    private static void appendCommand(Connection connection, String command) throws SQLException {
-        try (PreparedStatement append = query(connection,
-                "INSERT INTO command_journal(command_text, command_kind) VALUES (?, ?)")) {
+    private static long appendCommand(Connection connection, String command) throws SQLException {
+        try (PreparedStatement append = connection.prepareStatement(
+                "INSERT INTO command_journal(command_text, command_kind) VALUES (?, ?)",
+                Statement.RETURN_GENERATED_KEYS)) {
+            append.setQueryTimeout(5);
             append.setString(1, command);
             append.setString(2, CommandKind.fromCommand(command).name());
             if (append.executeUpdate() != 1) {
                 throw new SQLException("journal append affected unexpected rows");
             }
+            try (ResultSet keys = append.getGeneratedKeys()) {
+                if (!keys.next() || keys.getLong(1) <= 0) {
+                    throw new SQLException("journal append has no generated sequence");
+                }
+                return keys.getLong(1);
+            }
         }
     }
+
+    // region transactional-outbox
+    /** 与journal和request_result共用当前事务；插入失败不能留下已确认完工。 */
+    private static void appendOutbox(Connection connection, long sequence, ProductionCompleted completed)
+            throws SQLException {
+        try (PreparedStatement insert = query(connection,
+                "INSERT INTO production_outbox(event_id, production_id, product_code, product_pieces)"
+                        + " VALUES (?, ?, ?, ?)")) {
+            insert.setLong(1, sequence);
+            insert.setString(2, completed.productionId());
+            insert.setString(3, completed.productCode());
+            insert.setInt(4, completed.productPieces());
+            if (insert.executeUpdate() != 1) {
+                throw new SQLException("outbox insert affected unexpected rows");
+            }
+        }
+    }
+    // endregion transactional-outbox
 
     private static void saveResult(Connection connection, CommandRequest request, RequestResult result)
             throws SQLException {

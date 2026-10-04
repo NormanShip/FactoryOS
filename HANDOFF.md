@@ -8,9 +8,9 @@ E00最小命令行工厂：100块原料收货，10件成品×2块完工，结果
 
 E07在同一主线加入显式可靠MySQL请求：每请求独立连接和合作短锁、命令/结果同事务、同key原结果、真实并发及隔离故障实验；原简化与单写者模式继续保留。
 
-E08先隔离测量四历史SQL变体，再按真实结果保留PRIMARY与keyset，实现元数据V3、严格类型和有界GET/history。真实旧数据升级、117单元/37MySQL、14CLI、27工具与阅读门已通过，干净Git导出复验正在执行，`era-08`尚待真实标签，不能填入预计SHA。
+E08先隔离测量四历史SQL变体，再按真实结果保留PRIMARY与keyset，实现元数据V3、严格类型和有界GET/history。真实旧数据升级、117单元/37MySQL、14CLI、27工具与阅读门已通过，干净Git导出复验117+37+旧12CLI也已通过，真实`era-08`为`777542a5ffd5c044744fa8e4887435901d24ca1f`。
 
-历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`，E03 `era-03`＝`a806b6c461f2e070f524533869c0fb0d44fe55d0`，E04 `era-04`＝`d4389e957b581c084cf2c7ab26abaf2f71a51d91`，E05 `era-05`＝`7ad41681b95513158ac653b67b048b2e6a81b158`，E06 `era-06`＝`cae9c0ddbf289f9e2e2ca651364bdc15a31671ff`，E07 `era-07`＝`7eac66ae47a33855b2605674b711c5b00ba97f76`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，八阶段均已有干净导出复验。E07出版核对从真实E00—E06标签与明确待发布E07工作区读取，不能把pending结果说成从新标签复验。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
+历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`，E03 `era-03`＝`a806b6c461f2e070f524533869c0fb0d44fe55d0`，E04 `era-04`＝`d4389e957b581c084cf2c7ab26abaf2f71a51d91`，E05 `era-05`＝`7ad41681b95513158ac653b67b048b2e6a81b158`，E06 `era-06`＝`cae9c0ddbf289f9e2e2ca651364bdc15a31671ff`，E07 `era-07`＝`7eac66ae47a33855b2605674b711c5b00ba97f76`，E08 `era-08`＝`777542a5ffd5c044744fa8e4887435901d24ca1f`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，九阶段均已有干净导出复验。每次发布前出版器从已发布旧标签及明确pending工作区读取，不能把该pending结果说成从新标签复验。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
 
 ## 阅读与运行
 
@@ -71,7 +71,7 @@ E06：96单元（含18项完整状态矩阵/边界及真实Boot/Servlet受控成
 
 E07：105单元、25真实MySQL集成（8旧store+13可靠请求+4实际HTTP/CLI）均0失败/错误/跳过，含10领8/7独立连接与网络多事实、真trigger第二写失败事务回滚、同key并发/重开、原拒绝/查询、两隔离无协调/无事务反例。独立可靠CLI成功/失败/TAB/第二JVM、额外可靠pwsh脚本、Boot fat JAR相同key重复原OK/异key重复拒绝及第二JVM80/10恢复、旧14workflow CLI通过。8课/40文档/8区域出版及阅读门通过；`reports/E07/clean.json`从真实Git树 `6be24966d7d78a666517e207bd6ec8b81354cc3f` 的archive重跑105单元、25MySQL（含独立CLI）与旧12CLI通过，见 `reports/E07-VERIFICATION.md`。
 
-E08：两自有实验表各100002有效命令、12case与360SQL样本，真实计划与cleanup均PASS。late PRIMARY OFFSET/keyset p50为22.73/0.50ms、实际扫描96400/400；复合keyset扫描100但p50为0.74ms，没有加未证明必要的复合索引。真实schema2旧产物seed六条合法多空格/TAB日志后，新V3迁移恢复80/10与两单据，Boot Web JAR逐字/kind核对通过；相同FactoryOS.class SHA源于该类未改，skipTests构建单独不算测试。`mysql.json`117单元+37真实MySQL均0失败/错误/跳过，含8History查询与4History HTTP；`cli-workflow.json`14JVM、`tooling.json`27工具、`book-final.json`9课/45文档/9区域及阅读门通过。clean与真实发布标签尚待收口。
+E08：两自有实验表各100002有效命令、12case与360SQL样本，真实计划与cleanup均PASS。late PRIMARY OFFSET/keyset p50为22.73/0.50ms、实际扫描96400/400；复合keyset扫描100但p50为0.74ms，没有加未证明必要的复合索引。真实schema2旧产物seed六条合法多空格/TAB日志后，新V3迁移恢复80/10与两单据，Boot Web JAR逐字/kind核对通过；相同FactoryOS.class SHA源于该类未改，skipTests构建单独不算测试。`mysql.json`117单元+37真实MySQL均0失败/错误/跳过，含8History查询与4History HTTP；`cli-workflow.json`14JVM、`tooling.json`27工具、book-final/book-release的9课/45文档/9区域及阅读门通过。`clean.json`从真实Git树`a60b0617626d3390e40a71a80f87ac3d6df8d465` archive通过117单元、37MySQL与旧12CLI，已真实发布。
 
 ## 失败记录、边界与未执行
 
@@ -83,10 +83,14 @@ E04保留Servlet可序列化基类字段警告导致的严格编译失败，使�
 
 E06保留baseline-workflow真实新需求反例：已构建E05 CLI JAR仍通过旧12场景，却不支持controlled及新动作，新增2场景失败；不是E05已承诺契约错误，记录的工作树哈希与被执行旧JAR须区分。实读补强文件恢复的受控/取消状态断言，干净验证已执行；出版器方法/区域前缀混淆已改整行匹配并通过新增回归，27工具测试实际通过。
 
-本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN）；E08性能/分页已有实际通过证据但发布收口未完，E09事件、E10治理、E11模块化与E12分布式实验尚未验收。commit后精确断网实验未执行，普通重启/trigger故障与同key确认不冒充该实验。性能计时不包含HTTP，stock/业务写入仍完整回放，历史页不承诺跨请求快照。
+本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN）；E09事件、E10治理、E11模块化与E12分布式实验尚未验收。commit后精确断网实验未执行，普通重启/trigger故障与同key确认不冒充该实验。性能计时不包含HTTP，stock/业务写入仍完整回放，历史页不承诺跨请求快照。
 
 当前提供整数件数规则、已承诺拒绝保护与可选持久化恢复；无参内存入口仍退出即丢失。旧file/mysql保持生命周期单写者，E07可靠模式采用每请求独立连接、同名合作短锁与journal/请求结果同事务；未提供key的新UUID没有调用者重试幂等保证，合作锁也不保护绕过协议的SQL写者。文件不承诺断电后的目录项耐久性，MySQL响应丢失可能未知提交；明确同key确认，不能换key盲目重试。E03历史本身没有并发事务/幂等，E07也没有外部异步副作用事务。历史阶段标签不移动，勘误应新增修订标签。
 
 ## 下一项具体工作
 
-先收口E08真实Git树archive复验、再次核对教材并生成不可重用的era-08标签，随后才进入E09。E09已先行记录Change Design；最小矛盾是本地事实提交后，外部副作用可能失败或重复。下一步在成功命令同事务保存Outbox，本地投递与消费去重各保留持久事实，隔离证明投递失败/重复可恢复，避免以Mock或只打印消息宣称可靠事件。E09真实源码落地后执行 `./mvnw.cmd -B -Pmysql verify` 与实际入口实验，再写最终教材结论。
+E08已发布，进入E09。E09已先行记录Change Design；最小矛盾是本地事实提交后，外部副作用可能失败或重复。下一步在成功命令同事务保存Outbox，本地投递与消费去重各保留持久事实，隔离证明投递失败/重复可恢复，避免以Mock或只打印消息宣称可靠事件。E09真实源码落地后执行 `./mvnw.cmd -B -Pmysql verify` 与实际入口实验，再写最终教材结论。
+
+## E09 实际续交付
+
+E09在同一源码加入成功完工typed事实、journal/outbox/请求结果同事务、本地独立收件去重与有界人工dispatcher。125单元、47真实MySQL集成、14CLI、5独立JVM投递/恢复已PASS；Git树6f9a757509c5027b30e110eb16df9644b916e334干净导出重跑125+47+12CLI通过，出版10课/50文档/10源码块和阅读门通过。真实标签/完整SHA由reports/GIT-RELEASES.json记录。入口book/01-系统演化/E09-事件/README.md；完整证据reports/E09-VERIFICATION.md。下一项E10身份/权限/审计与备份恢复。两dispatcher同时派送和远程通知尚未执行，旧未支持说明以本节后续交付为准。

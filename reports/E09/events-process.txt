@@ -1,0 +1,25 @@
+actual FactoryOS.class SHA256 638f3cf5d30f6bf8558824b2a6ada67fac71c3ab51ec0ac72ac18da3c79d0a5a
+OK material WOOD-BOARD RAW
+OK material WOOD-BOARD RAW
+OK material SHELF PRODUCT
+OK purchase P-100 DRAFT
+OK purchase P-100 APPROVED
+OK purchase P-100 RECEIVED
+OK purchase P-100 RECEIVED
+OK production T-10 DRAFT
+OK production T-10 APPROVED
+OK production T-10 ISSUED
+OK production T-10 QUALITY_PASSED
+OK production T-10 COMPLETED
+OK production T-10 COMPLETED
+STOCK WOOD-BOARD 80
+STOCK SHELF 10
+PURCHASE P-100 WOOD-BOARD 100 RECEIVED
+PRODUCTION T-10 SHELF WOOD-BOARD 10 2 COMPLETED
+DISPATCH loaded=1 recorded=1 duplicates=0 acknowledged=1
+DISPATCH loaded=0 recorded=0 duplicates=0 acknowledged=0
+OK production T-10 COMPLETED
+STOCK WOOD-BOARD 80
+STOCK SHELF 10
+DISPATCH loaded=0 recorded=0 duplicates=0 acknowledged=0
+PASS independent JVM delivery, restart, same-key completion and unchanged 80/10 facts

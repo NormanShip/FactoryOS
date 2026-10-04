@@ -140,6 +140,6 @@ Invoke-RestMethod 'http://127.0.0.1:8080/history?kind=PRODUCTION_COMPLETE&after=
 
 ## Change Design 与下一步
 
-先行范围及实测后选择见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)，实读见 [REVIEW.md](REVIEW.md)。隔离测量、旧数据迁移与HTTP逐字核对实际PASS；`mysql.json`117单元/37真实MySQL集成均0失败/错误/跳过，含8历史查询与4历史HTTP集成；`cli-workflow.json`14独立JVM、`tooling.json`27工具与`book-final.json`9课/45文档/9区域均PASS，阅读门通过。干净Git导出复验和`era-08`发布尚待真实记录，当前出版器使用明确pending工作区。
+先行范围及实测后选择见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)，实读见 [REVIEW.md](REVIEW.md)。隔离测量、旧数据迁移与HTTP逐字核对实际PASS；`mysql.json`117单元/37真实MySQL集成均0失败/错误/跳过，含8历史查询与4历史HTTP集成；`cli-workflow.json`14独立JVM、`tooling.json`27工具与`book-final.json/book-release.json`9课/45文档/9区域均PASS，阅读门通过。`clean.json`从Git树`a60b0617626d3390e40a71a80f87ac3d6df8d465`的archive重新构建通过117单元、37MySQL与旧12CLI；发布前出版器使用明确pending工作区，`era-08`真实标签见发布记录。
 
 nextAfter为null只说明本次可见匹配末页，不承诺跨请求快照；后续新事实可能在之后读取出现。keyset避免反复越过先前页面，但筛选稀疏分布仍可能扫描较多，当前数据不能证明所有分布都适合已有PRIMARY。stock/业务写入的完整回放、事件投递和保留策略未在本课解决。E09从事实已提交但外部副作用可能失败/重复的矛盾继续。

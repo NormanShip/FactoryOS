@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E09",
+  "next_stage": "E10",
   "stages": [
     {
       "id": "E00",
@@ -125,21 +125,30 @@
       "status": "verified",
       "code_ref": "era-08",
       "evidence": [
-        "reports/E08-VERIFICATION.md",
-        "reports/E08/mysql.json",
         "reports/E08/query-experiment.json",
+        "reports/E08/mysql.json",
         "reports/E08/legacy-upgrade.json",
         "reports/E08/legacy-http.json",
         "reports/E08/cli-workflow.json",
-        "reports/E08/book-final.json",
-        "reports/E08/clean.json"
-      ]
+        "reports/E08/tooling.json",
+        "reports/E08/book-release.json",
+        "reports/E08/clean.json",
+        "reports/E08-VERIFICATION.md"
+      ],
+      "verified_commit": "777542a5ffd5c044744fa8e4887435901d24ca1f"
     },
     {
       "id": "E09",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-09",
+      "evidence": [
+        "reports/E09-VERIFICATION.md",
+        "reports/E09/mysql.json",
+        "reports/E09/events-process.json",
+        "reports/E09/cli-workflow.json",
+        "reports/E09/book.json",
+        "reports/E09/clean.json"
+      ]
     },
     {
       "id": "E10",

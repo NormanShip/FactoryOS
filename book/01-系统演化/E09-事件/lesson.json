@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E09-RECOVERABLE-COMPLETION",
+  "stage": "E09",
+  "depends_on": ["E08"],
+  "status": "verified",
+  "code_ref": "era-09",
+  "entrypoint": "src/main/java/factoryos/FactoryOS.java#executeWithOutcome",
+  "reading_order": [
+    "src/main/java/factoryos/FactoryOS.java#production-completed-event",
+    "src/main/java/factoryos/CommandOutcome.java",
+    "src/main/java/factoryos/ProductionCompleted.java",
+    "src/main/java/factoryos/persistence/JdbcRequestService.java#reliable-request",
+    "src/main/java/factoryos/persistence/JdbcRequestService.java#transactional-outbox",
+    "src/main/resources/db/migration/V4__production_outbox.sql",
+    "src/main/java/factoryos/events/OutboxEvent.java",
+    "src/main/java/factoryos/events/JdbcCompletionConsumer.java#completion-consume",
+    "src/main/java/factoryos/events/OutboxDispatcher.java#outbox-dispatch",
+    "src/main/java/factoryos/events/OutboxDispatcher.java#acknowledge",
+    "src/main/java/factoryos/events/DispatchResult.java",
+    "src/test/java/factoryos/events/ProductionOutcomeTest.java#legacyCompletionReturnsTypedFactAndQueriesHaveNoEvent",
+    "src/test/java/factoryos/events/ProductionOutcomeTest.java#rejectedCompletionReturnsNoOutcomeAndPreservesTheWorld",
+    "src/test/java/factoryos/events/EventValueTest.java#eventIdentityIsPositiveAndPayloadIsRequired",
+    "src/test/java/factoryos/events/OutboxContractIT.java#sameRequestKeySurvivesReconstructionWithoutDuplicatingCompletionOrOutbox",
+    "src/test/java/factoryos/events/OutboxContractIT.java#realOutboxInsertFailureRollsBackJournalOutboxAndRequestResult",
+    "src/test/java/factoryos/events/OutboxContractIT.java#realRequestResultFailureAlsoRollsBackTheAlreadyInsertedOutbox",
+    "src/test/java/factoryos/events/OutboxContractIT.java#receiptFailureStopsBatchAfterItsCommittedPrefixAndPendingResumesInANewInstance",
+    "src/test/java/factoryos/events/OutboxContractIT.java#acknowledgementFailureLeavesCommittedReceiptAndRetryDeduplicatesBeforeAck",
+    "src/test/java/factoryos/events/OutboxContractIT.java#sameEventIdWithDifferentPayloadIsRefusedAndNeverAcknowledged",
+    "src/test/java/factoryos/events/OutboxContractIT.java#batchOfOneAcknowledgesOnlyOldestPendingEventAndReconstructionResumesRemainder",
+    "tools/verify_events_process.py",
+    "fixtures/requests-input.txt"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B -Pmysql verify",
+    "./mvnw.cmd -q dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'",
+    "python tools/verify_events_process.py --seed"
+  ],
+  "golden_input": "fixtures/requests-input.txt",
+  "golden_output": "fixtures/requests-output.txt",
+  "failure_cases": [
+    "invalid dispatch batch is rejected before database access",
+    "outbox insertion failure rolls back the entire core request",
+    "receipt insertion failure preserves committed production and pending event",
+    "acknowledgement failure is recovered by deduplicated receipt replay",
+    "the same event ID with a different payload cannot be acknowledged"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09", "INV-10", "INV-11", "INV-12"],
+  "source_regions": [
+    {"path": "src/main/java/factoryos/events/OutboxDispatcher.java", "region": "outbox-dispatch"}
+  ],
+  "change_design": "book/01-系统演化/E09-事件/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E09-事件/REVIEW.md",
+  "evidence": [
+    "reports/E09/baseline-no-delivery.json",
+    "reports/E09/mysql.json",
+    "reports/E09/events-process.json",
+    "reports/E09/cli-workflow.json",
+    "book/01-系统演化/E09-事件/REVIEW.md"
+  ]
+}

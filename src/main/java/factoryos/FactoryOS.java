@@ -14,6 +14,8 @@ import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.JdbcCommandStore;
 import factoryos.persistence.JdbcRequestService;
 import factoryos.persistence.StoreException;
+import factoryos.events.DispatchResult;
+import factoryos.events.OutboxDispatcher;
 
 /** 默认命令行工厂在内存运行；可选文件或MySQL保存入口仍限单写者。 */
 public final class FactoryOS {
@@ -39,10 +41,29 @@ public final class FactoryOS {
                 try (CommandExecutor requests = new JdbcRequestService(DatabaseSettings.fromEnvironment())) {
                     exitCode = runCommands(input, output, command -> executeRequestLine(requests, command));
                 }
+            } else if (args.length == 2 && args[0].equals("--dispatch-outbox")) {
+                int maxBatch;
+                try {
+                    maxBatch = Integer.parseInt(args[1]);
+                } catch (NumberFormatException invalidBatch) {
+                    throw invalidInput("outbox batch must be an integer in 1..100");
+                }
+                if (maxBatch < 1 || maxBatch > 100) {
+                    throw invalidInput("outbox batch must be an integer in 1..100");
+                }
+                DispatchResult dispatched = new OutboxDispatcher(DatabaseSettings.fromEnvironment())
+                        .dispatchBatch(maxBatch);
+                output.println("DISPATCH loaded=" + dispatched.loaded() + " recorded=" + dispatched.recorded()
+                        + " duplicates=" + dispatched.duplicates() + " acknowledged=" + dispatched.acknowledged());
+                exitCode = 0;
             } else {
-                output.println("ERROR INVALID_INPUT expected no arguments, --file PATH, --mysql or --requests-mysql");
+                output.println("ERROR INVALID_INPUT expected no arguments, --file PATH, --mysql, "
+                        + "--requests-mysql or --dispatch-outbox MAX_BATCH");
                 exitCode = 1;
             }
+        } catch (FactoryException failure) {
+            output.println("ERROR " + failure.code() + " " + failure.getMessage());
+            exitCode = 1;
         } catch (StoreException failure) {
             output.println("ERROR STORAGE " + failure.getMessage());
             exitCode = 1;
@@ -99,8 +120,14 @@ public final class FactoryOS {
     }
     // endregion command-loop
 
-    /** 执行一条命令，返回一行业务结果；已承诺的拒绝不修改任何状态。 */
+    // region command-outcome
+    /** 保留已发布的文本结果；只需要结果的CLI和历史重放丢弃当前事件。 */
     public String execute(String command) {
+        return executeWithOutcome(command).result();
+    }
+
+    /** 执行当前命令；只有真实成功的完工路径携带类型明确事实，拒绝不修改状态。 */
+    public CommandOutcome executeWithOutcome(String command) {
         if (command == null || command.length() > 512 || command.isBlank()) {
             throw invalidInput("command must contain 1..512 characters");
         }
@@ -115,20 +142,22 @@ public final class FactoryOS {
                     throw invalidInput("material kind must be RAW or PRODUCT");
                 }
                 factory.addMaterial(words[2], kind);
-                yield "OK material " + words[2] + " " + kind;
+                yield CommandOutcome.withoutEvent("OK material " + words[2] + " " + kind);
             }
-            case "purchase" -> purchaseCommand(words);
+            case "purchase" -> CommandOutcome.withoutEvent(purchaseCommand(words));
             case "production" -> productionCommand(words);
             case "stock" -> {
                 if (words.length != 2) {
                     throw invalidInput("expected: stock CODE");
                 }
                 String code = identifier(words[1]);
-                yield "STOCK " + code + " " + factory.stockPieces(code);
+                yield CommandOutcome.withoutEvent("STOCK " + code + " " + factory.stockPieces(code));
             }
             default -> throw invalidInput("unknown command: " + words[0]);
         };
     }
+
+    // endregion command-outcome
 
     private String purchaseCommand(String[] words) {
         if (words.length < 2) {
@@ -175,7 +204,7 @@ public final class FactoryOS {
         };
     }
 
-    private String productionCommand(String[] words) {
+    private CommandOutcome productionCommand(String[] words) {
         if (words.length < 2) {
             throw invalidInput("expected production action");
         }
@@ -193,7 +222,7 @@ public final class FactoryOS {
                 } else {
                     factory.createProduction(id, productCode, rawCode, productPieces, rawPerProduct);
                 }
-                yield "OK production " + id + " " + factory.production(id).status();
+                yield CommandOutcome.withoutEvent("OK production " + id + " " + factory.production(id).status());
             }
             case "approve", "issue", "rework", "cancel" -> {
                 syntax(words, 3, words[1]);
@@ -206,7 +235,7 @@ public final class FactoryOS {
                     case "cancel" -> production.cancel();
                     default -> throw invalidInput("unknown production action: " + words[1]);
                 }
-                yield "OK production " + id + " " + production.status();
+                yield CommandOutcome.withoutEvent("OK production " + id + " " + production.status());
             }
             case "quality" -> {
                 syntax(words, 4, "quality");
@@ -219,22 +248,26 @@ public final class FactoryOS {
                 }
                 ProductionTask production = factory.production(id);
                 production.recordQuality(result);
-                yield "OK production " + id + " " + production.status();
+                yield CommandOutcome.withoutEvent("OK production " + id + " " + production.status());
             }
             case "complete" -> {
                 syntax(words, 3, "complete");
                 String id = identifier(words[2]);
-                factory.production(id).complete();
-                yield "OK production " + id + " COMPLETED";
+                // region production-completed-event
+                ProductionTask production = factory.production(id);
+                production.complete();
+                ProductionCompleted completed = new ProductionCompleted(
+                        production.id(), production.productCode(), production.productPieces());
+                yield CommandOutcome.withCompletion("OK production " + id + " COMPLETED", completed);
+                // endregion production-completed-event
             }
             case "show" -> {
                 syntax(words, 3, "show");
                 String id = identifier(words[2]);
                 ProductionTask production = factory.production(id);
-                yield "PRODUCTION " + id + " " + production.productCode() + " "
-                        + production.rawCode() + " " + production.productPieces() + " "
-                        + production.rawPerProduct() + " "
-                        + production.status();
+                yield CommandOutcome.withoutEvent("PRODUCTION " + id + " " + production.productCode()
+                        + " " + production.rawCode() + " " + production.productPieces() + " "
+                        + production.rawPerProduct() + " " + production.status());
             }
             default -> throw invalidInput("unknown production action: " + words[1]);
         };
