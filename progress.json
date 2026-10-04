@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E05",
+  "next_stage": "E06",
   "stages": [
     {
       "id": "E00",
@@ -65,16 +65,28 @@
         "reports/E04/mysql.json",
         "reports/E04/http-process.json",
         "reports/E04/cli.json",
+        "reports/E04/tooling.json",
+        "reports/E04/mutation.json",
         "reports/E04/book.json",
         "reports/E04/clean.json",
-        "book/01-系统演化/E04-网络/REVIEW.md"
-      ]
+        "reports/E04-VERIFICATION.md"
+      ],
+      "verified_commit": "d4389e957b581c084cf2c7ab26abaf2f71a51d91"
     },
     {
       "id": "E05",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-05",
+      "evidence": [
+        "reports/E05/mysql.json",
+        "reports/E05/cli-jar.json",
+        "reports/E05/web-jar.json",
+        "reports/E05/mysql-http.json",
+        "reports/E05/mysql-http-restart.json",
+        "reports/E05/book-final.json",
+        "reports/E05/clean.json",
+        "reports/E05-VERIFICATION.md"
+      ]
     },
     {
       "id": "E06",

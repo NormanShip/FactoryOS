@@ -15,6 +15,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--token", help="Optional token for the later governed entrance")
+    parser.add_argument("--inspect-only", action="store_true", help="Query a previously saved Golden world after process restart")
     arguments = parser.parse_args()
     parsed = urlparse(arguments.base_url)
     if parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1"} or parsed.path not in {"", "/"}:
@@ -25,6 +26,16 @@ def main() -> None:
     headers = {"Content-Type": "application/json"}
     if arguments.token:
         headers["Authorization"] = f"Bearer {arguments.token}"
+    if arguments.inspect_only:
+        for command, expected in (("stock WOOD-BOARD", "STOCK WOOD-BOARD 80"),
+                                  ("stock SHELF", "STOCK SHELF 10"),
+                                  ("purchase show P-100", "PURCHASE P-100 WOOD-BOARD 100 RECEIVED"),
+                                  ("production show T-10", "PRODUCTION T-10 SHELF WOOD-BOARD 10 2 COMPLETED")):
+            with urlopen(Request(arguments.base_url.rstrip("/") + "/commands",
+                                 data=json.dumps({"command": command}).encode("utf-8"), headers=headers), timeout=10) as response:
+                assert response.status == 200 and json.load(response)["result"] == expected
+        print("PASS restarted HTTP factory retains stocks 80/10 and both completed document states")
+        return
     for command, expected in zip(inputs, outputs, strict=True):
         request = Request(arguments.base_url.rstrip("/") + "/commands",
                           data=json.dumps({"command": command}).encode("utf-8"), headers=headers)

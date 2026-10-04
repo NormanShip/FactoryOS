@@ -1,0 +1,66 @@
+{
+  "schema_version":1,
+  "lesson_id":"E05-BOOT-ASSEMBLY",
+  "stage":"E05",
+  "depends_on":["E04"],
+  "status":"verified",
+  "code_ref":"era-05",
+  "entrypoint":"src/main/java/factoryos/web/FactoryWeb.java#main",
+  "reading_order":[
+    "pom.xml",
+    "src/main/java/factoryos/web/FactoryWeb.java#start",
+    "src/main/java/factoryos/web/WebConfiguration.java#factoryApplication",
+    "src/main/java/factoryos/web/WebConfiguration.java#localTomcat",
+    "src/main/java/factoryos/web/CommandController.java#command",
+    "src/main/java/factoryos/web/CommandController.java#options",
+    "src/main/java/factoryos/http/HttpPayload.java#command",
+    "src/main/java/factoryos/FactoryApplication.java#execute",
+    "src/test/java/factoryos/ObjectRulesTest.java#productionCompletesOnce",
+    "src/test/java/factoryos/http/ServletContractTest.java#goldenFixtureUsesExactlyTheCliResultsOverRealHttp",
+    "src/test/java/factoryos/web/BootContractTest.java#goldenFixtureMatchesServletAndCliOverRealHttp",
+    "src/test/java/factoryos/web/BootContractTest.java#mediaTypeFailuresStay400InsteadOfFramework415",
+    "src/test/java/factoryos/web/BootContractTest.java#realFileAppendFailureMatchesServlet503AndLeavesNoPartialState",
+    "src/test/java/factoryos/web/BootContractTest.java#oneApplicationBeanOwnsFileLockUntilContextCloses",
+    "src/test/java/factoryos/web/BootContractTest.java#externalServerPropertiesCannotEnlargeTheLoopbackAndConnectionBounds",
+    "src/test/java/factoryos/web/BootContractTest.java#mainRejectsZeroAndReleasesOwnedFileLock",
+    "tools/verify_server_process.py"
+  ],
+  "commands":[
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B verify",
+    "pwsh -NoProfile -File serve.ps1 -Boot -Port 8080",
+    "python tools/verify_http.py --base-url http://127.0.0.1:8080",
+    "./mvnw.cmd -q compile dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'",
+    "python tools/verify_server_process.py --main factoryos.web.FactoryWeb --boot",
+    "python tools/verify_server_process.py --jar target/factoryos-0.1.0-web.jar --boot",
+    "java -jar target/factoryos-0.1.0-web.jar --server.port=8081",
+    "./mvnw.cmd -B -Pmysql verify"
+  ],
+  "golden_input":"fixtures/golden-input.txt",
+  "golden_output":"fixtures/golden-output.txt",
+  "failure_cases":[
+    "file mode without a path fails instead of falling back to memory",
+    "unsupported store configuration fails explicitly",
+    "strict HTTP JSON and refusal schema remain equivalent to the Servlet entrance",
+    "storage failures remain 503 without secret details",
+    "ordinary objects remain testable without a Spring context"
+  ],
+  "invariants":["INV-01","INV-02","INV-03","INV-04","INV-05","INV-06","INV-07","INV-08","INV-09"],
+  "source_regions":[
+    {"path":"src/main/java/factoryos/web/WebConfiguration.java","region":"bean-assembly"},
+    {"path":"src/main/java/factoryos/web/CommandController.java","region":"controller-command"}
+  ],
+  "change_design":"book/01-系统演化/E05-框架/CHANGE-DESIGN.md",
+  "review":"book/01-系统演化/E05-框架/REVIEW.md",
+  "evidence":[
+    "reports/E05/mysql.json",
+    "reports/E05/web-jar.json",
+    "reports/E05/mysql-http.json",
+    "reports/E05/mysql-http-restart.json",
+    "reports/E05/cli-jar.json",
+    "reports/E05/clean.json",
+    "reports/E05/dependencies.json",
+    "reports/E05/dependency-tree.txt",
+    "book/01-系统演化/E05-框架/REVIEW.md"
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- CLI标准输出是业务结果契约；新进入的框架诊断写标准错误。 -->
+    <appender name="DIAGNOSTICS" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="INFO"><appender-ref ref="DIAGNOSTICS" /></root>
+</configuration>

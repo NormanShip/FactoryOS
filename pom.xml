@@ -16,9 +16,30 @@
         <flyway.version>11.20.0</flyway.version>
         <tomcat.version>10.1.48</tomcat.version>
         <jackson.version>2.19.1</jackson.version>
+        <spring-boot.version>3.5.7</spring-boot.version>
         <project.build.outputTimestamp>2026-10-04T00:00:00Z</project.build.outputTimestamp>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <!-- 先保留现有测试/JSON版本，Boot仅管理本阶段新进入的依赖。 -->
+            <dependency>
+                <groupId>org.junit</groupId><artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version><type>pom</type><scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId><artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version><type>pom</type><scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId><artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version><type>pom</type><scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
         <!-- E04真实Servlet网络入口；JSON库仅负责边界格式。 -->
         <dependency>
             <groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-core</artifactId>
@@ -90,6 +111,15 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <configuration>
+                    <mainClass>factoryos.web.FactoryWeb</mainClass>
+                    <classifier>web</classifier>
+                </configuration>
+                <executions><execution><goals><goal>repackage</goal></goals></execution></executions>
             </plugin>
         </plugins>
     </build>

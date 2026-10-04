@@ -1,0 +1,73 @@
+package factoryos.web;
+
+import factoryos.FactoryApplication;
+import factoryos.persistence.CommandStore;
+import factoryos.persistence.DatabaseSettings;
+import factoryos.persistence.FileCommandStore;
+import factoryos.persistence.JdbcCommandStore;
+import factoryos.persistence.MemoryCommandStore;
+import java.nio.file.Path;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.web.server.WebServerFactoryCustomizer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
+import org.springframework.core.env.Environment;
+
+/** 只在装配边界选择具体存储，不让领域对象查找Spring Context。 */
+@Configuration(proxyBeanMethods = false)
+public class WebConfiguration {
+    // region bean-assembly
+    /** 应用拥有存储；Context只关闭应用一次，避免两个Bean重复释放同一锁。 */
+    @Bean(destroyMethod = "close")
+    public FactoryApplication factoryApplication(Environment environment) {
+        String mode = environment.getProperty("factoryos.store", "memory");
+        String file = environment.getProperty("factoryos.file");
+        if (!mode.equals("file") && file != null) {
+            throw new IllegalArgumentException("factoryos.file requires factoryos.store=file");
+        }
+        CommandStore store = switch (mode) {
+            case "memory" -> new MemoryCommandStore();
+            case "file" -> {
+                if (file == null || file.isBlank()) {
+                    throw new IllegalArgumentException("file store requires factoryos.file=PATH");
+                }
+                yield new FileCommandStore(Path.of(file));
+            }
+            case "mysql" -> new JdbcCommandStore(DatabaseSettings.fromEnvironment());
+            default -> throw new IllegalArgumentException(
+                    "factoryos.store must be memory, file or mysql");
+        };
+        return new FactoryApplication(store);
+    }
+    // endregion bean-assembly
+
+    @Bean
+    public WebServerFactoryCustomizer<TomcatServletWebServerFactory> localTomcat() {
+        return new LocalTomcatCustomizer();
+    }
+
+    /** 在Boot属性定制之后执行；外部server.address等配置不能扩大教学入口边界。 */
+    private static final class LocalTomcatCustomizer
+            implements WebServerFactoryCustomizer<TomcatServletWebServerFactory>, Ordered {
+        @Override
+        public int getOrder() {
+            return Ordered.LOWEST_PRECEDENCE;
+        }
+
+        @Override
+        public void customize(TomcatServletWebServerFactory factory) {
+            if (factory.getPort() < 0 || factory.getPort() > 65535) {
+                throw new IllegalArgumentException("server.port must be 0..65535");
+            }
+            factory.addConnectorCustomizers(connector -> {
+                connector.setProperty("address", "127.0.0.1");
+                connector.setProperty("connectionTimeout", "5000");
+                connector.setProperty("maxThreads", "16");
+                connector.setProperty("acceptCount", "32");
+                connector.setProperty("maxSwallowSize", "2048");
+                connector.setURIEncoding("UTF-8");
+            });
+        }
+    }
+}

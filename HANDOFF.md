@@ -4,13 +4,15 @@
 
 ## 本次交付
 
-E00最小命令行工厂：100块原料收货，10件成品×2块完工，结果80与10；拒绝非法数量、ID冲突、未知引用、超量、重复动作和溢出。E01将同一流程提取为物料、库存、采购单、生产任务和具体工厂目录。E02仅移动业务源码布局，加入固定Maven Wrapper与JUnit工程验证。E03在同一主线上增加成功命令日志，先严格UTF-8文件与新进程恢复，再替换为真实MySQL/Flyway的单写者持久化。各阶段有真实源码、正常/失败fixtures、阅读路线、Change Design、练习与答案、独立REVIEW和实际执行证据。
+E00最小命令行工厂：100块原料收货，10件成品×2块完工，结果80与10；拒绝非法数量、ID冲突、未知引用、超量、重复动作和溢出。E01将同一流程提取为物料、库存、采购单、生产任务和具体工厂目录。E02仅移动业务源码布局，加入固定Maven Wrapper与JUnit工程验证。E03在同一主线上增加成功命令日志，先严格UTF-8文件与新进程恢复，再替换为真实MySQL/Flyway的单写者持久化。E04增加回环Tomcat/Servlet入口、严格JSON与错误映射，真实HTTP继续复用普通对象与存储协调。各阶段有真实源码、正常/失败fixtures、阅读路线、Change Design、练习与答案、独立REVIEW和实际执行证据。
 
-历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`，E03 `era-03`＝`a806b6c461f2e070f524533869c0fb0d44fe55d0`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，四阶段均已有干净导出复验。前三课此前已从实际标签出版核对；E03发布前使用明确pending工作区核对，不能把这次结果说成已经从新标签复验。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
+历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`，E03 `era-03`＝`a806b6c461f2e070f524533869c0fb0d44fe55d0`，E04 `era-04`＝`d4389e957b581c084cf2c7ab26abaf2f71a51d91`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，五阶段均已有干净导出复验。E04出版核对从真实E00—E03标签与明确待发布E04工作区读取，不能把pending结果说成从新标签复验。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
 
 ## 阅读与运行
 
 从 `book/00-阅读指南.md` 阅读早期三课，再进入 `book/01-系统演化/E03-持久化/README.md`。当前主流程 `src/main/java/factoryos/FactoryOS.java`，持久化协调 `FactoryApplication.execute`，完工动作 `ProductionTask.complete`，数量规则 `Inventory.requireCanIssue/requireCanReceive`，相应测试在 `src/test/java/factoryos/`。
+
+网络课入口是 `book/01-系统演化/E04-网络/README.md`，源码从 `ServletServer.main` → `CommandServlet.doPost` → `HttpPayload.command/execute` 进入原应用。运行 `pwsh -NoProfile -File serve.ps1 -Port 8080`，在另一终端运行 `python tools/verify_http.py --base-url http://127.0.0.1:8080`。必须使用新启动的空合成工厂；默认HTTP内存入口停止即丢失，不等于数据库服务。
 
 在根目录：
 
@@ -49,16 +51,20 @@ E02：Wrapper verify的23个JUnit（14+9，0失败/错误/跳过）、生成JAR�
 
 E03：51项单元测试、6项真实MySQL集成测试（失败/错误/跳过均0），原12项独立JVM CLI场景、独立进程文件恢复与拒绝、实际文件写入故障、真实另一JVM文件锁、MySQL新会话恢复及会话锁、阅读门、4课/20文档/4区域出版核对。`reports/E03/clean.json` 与 `clean.txt` 证明从真实Git树的archive重新执行51单元、6数据库与12CLI全部通过；详见 `reports/E03-VERIFICATION.md` 及 `mysql.json`、`cli.json`、`book.json`。
 
+E04：60项单元（含9项真实Tomcat/JDK HTTP测试）、6项MySQL集成均0失败/错误/跳过；独立全新Servlet JVM由Python发真实HTTP跑Golden、重复拒绝及最终80/10；旧12CLI与26工具测试通过。真实文件故障映射503，核对文件字节、库存和单据；5课/25文档/5区域出版核对及阅读门通过。隔离副本移除库存保护后仍能编译，CLI明确检出库存-1/成品91错误，主线哈希保持；这是单次反向验证。`reports/E04/clean.json` 证明archive重跑60单元、6MySQL与12CLI通过，见本阶段mysql/http-process/cli/tooling/book/mutation及clean报告。
+
 ## 失败记录、边界与未执行
 
 保留原包Windows临时测试夹具CRLF导致的失败，修复写入LF后通过；保留原包reference-style/run.ps1签名策略阻塞（BLOCKED），不放宽策略，显式javac/java验证同源码通过。保留Wrapper生成命令参数引用失败后修正成功。保留出版工具漏识别JUnit包可见方法的失败，修正解析和补回归后通过。
 
 本轮E03保留Windows子进程启动路径失败及记录器编码失败，修正工具后完整重跑，没有降低测试断言。干净验证的首次控制台编码失败也保留在 `reports/E03/clean-encoding-failure.json`，成功复验另存 `clean.json`。本机隔离MySQL下载、哈希、初始化与JDBC探针见 `reports/runtime/SETUP.md`；凭据只在受Git忽略的本机工具目录，不写入教材。
 
-本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN）；HTTP、独立并发事务、性能、事件、治理、模块化与分布式实验尚未验收。E04已先记录Change Design，E04—E12不计完成。
+E04保留Servlet可序列化基类字段警告导致的严格编译失败，使用明确 `final transient` 边界后全套重跑，没有放宽 `-Werror`。工具临时Git夹具换行失败通过命令范围的 `core.autocrlf=false` 修正，未改全局Git配置，失败日志保留。
+
+本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN）；独立并发事务、性能、事件、治理、模块化与分布式实验尚未验收。E05已先记录Change Design，E05—E12不计完成。
 
 当前提供整数件数规则、已承诺拒绝保护与可选单写者持久化恢复；无参内存入口仍退出即丢失。文件不承诺断电后的目录项耐久性，MySQL响应丢失可能造成未知提交；重开诊断后再决定动作，不能盲目重试。E03没有多写者事务并发、请求幂等或异步副作用保证。历史阶段标签不移动，勘误应新增修订标签。
 
 ## 下一项具体工作
 
-E04的设计已在 `book/01-系统演化/E04-网络/CHANGE-DESIGN.md`：固定Tomcat/JSON入口，回环 `POST /commands` 复用 `FactoryApplication.execute`，严格输入与明确400/404/409/503边界。下一步实现真实Servlet与HTTP客户端契约测试，回归 `mvnw.cmd -B -Pmysql verify`，真实HTTP运行同一Golden Path和拒绝后查询；源码落地后补准确网络运行命令、课程资产、出版与干净Git证据。
+E05设计在 `book/01-系统演化/E05-框架/CHANGE-DESIGN.md`：Spring Boot 3.5.7只用于Bean装配与Web边界，普通核心、共享HttpPayload及Servlet对照保留，单独web可执行包与原CLI包分开。下一步实现框架入口与真实旧/新HTTP契约对照，显式配置memory/file/mysql并验证回环及启动失败；执行完整 `mvnw.cmd -B -Pmysql verify`，随后补真实Boot进程、打包、教材与干净发布证据。
