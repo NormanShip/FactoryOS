@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "artifact_scope": "codex_instruction_pack_with_reference_example",
+  "factoryos_implementation_started": false,
+  "next_stage": "E00",
+  "stages": [
+    {
+      "id": "E00",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E01",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E02",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E03",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E04",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E05",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E06",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E07",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E08",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E09",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E10",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E11",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    },
+    {
+      "id": "E12",
+      "status": "not_started",
+      "code_ref": null,
+      "evidence": []
+    }
+  ]
+}

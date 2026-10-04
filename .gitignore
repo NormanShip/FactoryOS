@@ -1,0 +1,16 @@
+# Local output only. Never hide the teaching source or verification fixtures.
+**/target/
+**/out/
+**/__pycache__/
+*.pyc
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+
+# Preserve the supplied archive beside the evolving project, without committing it twice.
+/FactoryOS-Codex-Teaching-Pack/
+/FactoryOS-Codex-Teaching-Pack.zip
+/.tools/

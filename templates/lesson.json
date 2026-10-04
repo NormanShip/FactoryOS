@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "lesson_id": "REPLACE_WITH_REAL_ID",
+  "stage": "E00",
+  "status": "planned",
+  "code_ref": null,
+  "entrypoint": null,
+  "reading_order": [],
+  "commands": [],
+  "golden_input": null,
+  "golden_output": null,
+  "failure_cases": [],
+  "invariants": [],
+  "source_regions": [],
+  "change_design": null,
+  "review": null,
+  "evidence": []
+}
