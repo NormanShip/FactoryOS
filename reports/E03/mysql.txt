@@ -1,0 +1,193 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< factoryos:factoryos >-------------------------
+[INFO] Building FactoryOS teaching source 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ factoryos ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ factoryos ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ factoryos ---
+[INFO] skip non existing resourceDirectory E:\Code\FactoryOs\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ factoryos ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ factoryos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running factoryos.CliContractTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.621 s -- in factoryos.CliContractTest
+[INFO] Running factoryos.ObjectRulesTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in factoryos.ObjectRulesTest
+[INFO] Running factoryos.persistence.FileCommandStoreTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.819 s -- in factoryos.persistence.FileCommandStoreTest
+[INFO] Running factoryos.persistence.StoreContractTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.723 s -- in factoryos.persistence.StoreContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ factoryos ---
+[INFO] Building jar: E:\Code\FactoryOs\target\factoryos-0.1.0.jar
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (default) @ factoryos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running factoryos.persistence.StoreContractIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.572 s -- in factoryos.persistence.StoreContractIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (default) @ factoryos ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.735 s
+[INFO] Finished at: 2026-10-04T12:15:29+08:00
+[INFO] ------------------------------------------------------------------------
+10�� 04, 2026 12:15:24 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.045s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.008s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.008s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.012s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.007s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.007s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.008s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.009s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.005s)
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:25 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:27 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:27 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.008s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.009s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.007s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.006s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.006s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.007s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.FlywayExecutor init
+��Ϣ: Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC (MySQL 8.4)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbValidate validate
+��Ϣ: Successfully validated 1 migration (execution time 00:00.007s)
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate migrateGroup
+��Ϣ: Current version of schema `factoryos_teaching_test`: 1
+10�� 04, 2026 12:15:28 ���� org.flywaydb.core.internal.command.DbMigrate logSummary
+��Ϣ: Schema `factoryos_teaching_test` is up to date. No migration necessary.

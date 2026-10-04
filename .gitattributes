@@ -10,6 +10,7 @@
 .gitignore text eol=lf
 .gitattributes text eol=lf
 *.xml text eol=lf
+*.sql text eol=lf
 *.pom text eol=lf
 *.properties text eol=lf
 *.config text eol=lf

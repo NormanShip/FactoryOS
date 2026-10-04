@@ -7,20 +7,41 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.util.function.Function;
+import factoryos.persistence.DatabaseSettings;
+import factoryos.persistence.FileCommandStore;
+import factoryos.persistence.JdbcCommandStore;
+import factoryos.persistence.StoreException;
 
-/** 单线程、进程内的命令行工厂；退出即丢失状态，不提供持久化或并发保证。 */
+/** 默认命令行工厂在内存运行；可选文件或MySQL保存入口仍限单写者。 */
 public final class FactoryOS {
     private final Factory factory = new Factory();
 
     public static void main(String[] args) throws IOException {
         PrintWriter output = new PrintWriter(
                 new OutputStreamWriter(System.out, StandardCharsets.UTF_8), true);
-        if (args.length != 0) {
-            output.println("ERROR INVALID_INPUT commands must be supplied on standard input");
-            System.exit(1);
+        int exitCode;
+        Reader input = new InputStreamReader(System.in, StandardCharsets.UTF_8);
+        try {
+            if (args.length == 0) {
+                exitCode = new FactoryOS().run(input, output);
+            } else if (args.length == 2 && args[0].equals("--file")) {
+                try (FactoryApplication application = new FactoryApplication(new FileCommandStore(Path.of(args[1])))) {
+                    exitCode = runCommands(input, output, application::execute);
+                }
+            } else if (args.length == 1 && args[0].equals("--mysql")) {
+                try (FactoryApplication application = new FactoryApplication(new JdbcCommandStore(DatabaseSettings.fromEnvironment()))) {
+                    exitCode = runCommands(input, output, application::execute);
+                }
+            } else {
+                output.println("ERROR INVALID_INPUT expected no arguments, --file PATH or --mysql");
+                exitCode = 1;
+            }
+        } catch (StoreException failure) {
+            output.println("ERROR STORAGE " + failure.getMessage());
+            exitCode = 1;
         }
-        int exitCode = new FactoryOS().run(
-                new InputStreamReader(System.in, StandardCharsets.UTF_8), output);
         if (exitCode != 0) {
             System.exit(exitCode);
         }
@@ -29,6 +50,11 @@ public final class FactoryOS {
     // region command-loop
     /** 逐行执行；拒绝后继续以便查询状态，任何拒绝令最终退出码为1。流归调用者所有。 */
     public int run(Reader input, PrintWriter output) throws IOException {
+        return runCommands(input, output, this::execute);
+    }
+
+    /** 入口格式化拒绝；无法确认落盘时返回存储失败。 */
+    public static int runCommands(Reader input, PrintWriter output, Function<String, String> execute) throws IOException {
         BufferedReader lines = new BufferedReader(input);
         int exitCode = 0;
         String line;
@@ -37,9 +63,12 @@ public final class FactoryOS {
                 continue;
             }
             try {
-                output.println(execute(line));
+                output.println(execute.apply(line));
             } catch (FactoryException rejection) {
                 output.println("ERROR " + rejection.code() + " " + rejection.getMessage());
+                exitCode = 1;
+            } catch (StoreException failure) {
+                output.println("ERROR STORAGE " + failure.getMessage());
                 exitCode = 1;
             }
         }

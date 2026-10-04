@@ -19,9 +19,11 @@ def checked(command: list[str], cwd: Path) -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", required=True)
     parser.add_argument("--maven", action="store_true")
+    parser.add_argument("--mysql", action="store_true", help="Run mandatory real database integration profile")
     parser.add_argument("--repo", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -33,6 +35,8 @@ def main() -> int:
             files.extractall(clean, filter="data")
         if args.maven:
             command = ["cmd", "/c", "mvnw.cmd", "-B", "verify"]
+            if args.mysql:
+                command.insert(-1, "-Pmysql")
             if args.repo:
                 command.insert(-1, f"-Dmaven.repo.local={args.repo.resolve()}")
             checked(command, clean)

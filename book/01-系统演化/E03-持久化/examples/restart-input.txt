@@ -1,0 +1,4 @@
+stock WOOD-BOARD
+stock SHELF
+purchase show P-100
+production show T-10

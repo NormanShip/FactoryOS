@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E03-DURABLE-COMMANDS",
+  "stage": "E03",
+  "depends_on": ["E02"],
+  "status": "verified",
+  "code_ref": "era-03",
+  "entrypoint": "src/main/java/factoryos/FactoryOS.java#main",
+  "reading_order": [
+    "src/main/java/factoryos/FactoryOS.java#runCommands",
+    "src/main/java/factoryos/FactoryApplication.java#execute",
+    "src/main/java/factoryos/persistence/CommandStore.java",
+    "src/main/java/factoryos/persistence/FileCommandStore.java#load",
+    "src/main/java/factoryos/persistence/FileCommandStore.java#append",
+    "src/main/java/factoryos/persistence/JdbcCommandStore.java#load",
+    "src/main/java/factoryos/persistence/JdbcCommandStore.java#append",
+    "src/main/resources/db/migration/V1__command_journal.sql",
+    "src/test/java/factoryos/persistence/StoreContractTest.java#assertGoldenFixture",
+    "src/test/java/factoryos/persistence/StoreContractTest.java#actualFileWriteFailureDoesNotChangeApplicationOrCommittedBytes",
+    "src/test/java/factoryos/persistence/StoreContractIT.java#mysqlRunsTheSameGoldenFixtureAsMemoryAndFile",
+    "src/test/java/factoryos/persistence/FileCommandStoreTest.java#realFileLockRejectsAnotherJvmAndAllowsItAfterClose"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B verify",
+    "$demoDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ('factoryos-e03-' + [guid]::NewGuid())",
+    "New-Item -ItemType Directory -Path $demoDirectory | Out-Null",
+    "$demoState = Join-Path $demoDirectory 'factory.commands'",
+    "pwsh -NoProfile -File run.ps1 -StateFile $demoState -InputFile fixtures/golden-input.txt",
+    "pwsh -NoProfile -File run.ps1 -StateFile $demoState -InputFile book/01-系统演化/E03-持久化/examples/restart-input.txt",
+    "./mvnw.cmd -B -Pmysql verify",
+    "pwsh -NoProfile -File run.ps1 -MySql -InputFile fixtures/golden-input.txt"
+  ],
+  "golden_input": "fixtures/golden-input.txt",
+  "golden_output": "fixtures/golden-output.txt",
+  "failure_cases": [
+    "damaged files fail explicitly without becoming an empty factory",
+    "actual pending-path write failure preserves file bytes, stock and order state",
+    "business refusals and queries do not append commands",
+    "another writer is rejected until owner close",
+    "invalid database history is retained and rejected on replay",
+    "database append confirmation loss requires inspection before retry"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09"],
+  "source_regions": [
+    {"path": "src/main/java/factoryos/FactoryApplication.java", "region": "durable-command"},
+    {"path": "src/main/java/factoryos/persistence/FileCommandStore.java", "region": "file-load"},
+    {"path": "src/main/java/factoryos/persistence/FileCommandStore.java", "region": "file-append"}
+  ],
+  "change_design": "book/01-系统演化/E03-持久化/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E03-持久化/REVIEW.md",
+  "evidence": [
+    "reports/E03/baseline-regression.json",
+    "reports/E03/mysql.json",
+    "reports/E03/cli.json",
+    "book/01-系统演化/E03-持久化/REVIEW.md"
+  ]
+}

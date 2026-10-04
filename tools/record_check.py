@@ -11,6 +11,8 @@ import sys
 
 
 def main() -> int:
+    # Windows控制台可能是GBK；真实子进程日志统一UTF-8，不因展示失败丢掉证据。
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--name", required=True)
@@ -36,7 +38,6 @@ def main() -> int:
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", check=False, timeout=300)
     output = result.stdout + result.stderr
-    print(output, end="")
     (args.directory / f"{args.name}.txt").write_text(output, encoding="utf-8", newline="\n")
     metadata = {"started_utc": started, "finished_utc": datetime.now(timezone.utc).isoformat(),
                 "cwd": str(Path.cwd()), "command": command, "baseline_commit": head,
@@ -45,6 +46,7 @@ def main() -> int:
                 "output": f"{args.name}.txt"}
     (args.directory / f"{args.name}.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(output, end="")
     return result.returncode
 
 

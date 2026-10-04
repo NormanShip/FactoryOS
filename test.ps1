@@ -1,10 +1,12 @@
-param([string]$PendingStage)
+param([string]$PendingStage, [switch]$MySql)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'tools/java-env.ps1') | Out-Null
 Push-Location $PSScriptRoot
 try {
-    & (Join-Path $PSScriptRoot 'mvnw.cmd') -B verify
+    $profile = @()
+    if ($MySql) { $profile = @('-Pmysql') }
+    & (Join-Path $PSScriptRoot 'mvnw.cmd') -B @profile verify
     if ($LASTEXITCODE -ne 0) { throw "Maven verify failed: $LASTEXITCODE" }
 } finally {
     Pop-Location

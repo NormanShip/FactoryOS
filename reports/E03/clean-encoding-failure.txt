@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\verify_clean.py", line 58, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "E:\Code\FactoryOs\tools\verify_clean.py", line 41, in main
+    checked(command, clean)
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "E:\Code\FactoryOs\tools\verify_clean.py", line 16, in checked
+    print(result.stdout + result.stderr, end="")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'gbk' codec can't encode character '\ufffd' in position 3403: illegal multibyte sequence
