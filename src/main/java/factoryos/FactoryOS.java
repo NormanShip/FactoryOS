@@ -114,12 +114,27 @@ public final class FactoryOS {
         }
         return switch (words[1]) {
             case "create" -> {
-                syntax(words, 5, "create");
+                boolean controlled = controlledCreation(words, 5);
                 String id = identifier(words[2]);
                 String code = identifier(words[3]);
                 int pieces = positivePieces(words[4]);
-                factory.createPurchase(id, code, pieces);
-                yield "OK purchase " + id + " OPEN";
+                if (controlled) {
+                    factory.createControlledPurchase(id, code, pieces);
+                } else {
+                    factory.createPurchase(id, code, pieces);
+                }
+                yield "OK purchase " + id + " " + factory.purchase(id).status();
+            }
+            case "approve", "cancel" -> {
+                syntax(words, 3, words[1]);
+                String id = identifier(words[2]);
+                PurchaseOrder purchase = factory.purchase(id);
+                if (words[1].equals("approve")) {
+                    purchase.approve();
+                } else {
+                    purchase.cancel();
+                }
+                yield "OK purchase " + id + " " + purchase.status();
             }
             case "receive" -> {
                 syntax(words, 3, "receive");
@@ -144,11 +159,45 @@ public final class FactoryOS {
         }
         return switch (words[1]) {
             case "create" -> {
-                syntax(words, 7, "create");
+                boolean controlled = controlledCreation(words, 7);
                 String id = identifier(words[2]);
-                factory.createProduction(id, identifier(words[3]), identifier(words[4]),
-                        positivePieces(words[5]), positivePieces(words[6]));
-                yield "OK production " + id + " OPEN";
+                String productCode = identifier(words[3]);
+                String rawCode = identifier(words[4]);
+                int productPieces = positivePieces(words[5]);
+                int rawPerProduct = positivePieces(words[6]);
+                if (controlled) {
+                    factory.createControlledProduction(id, productCode, rawCode,
+                            productPieces, rawPerProduct);
+                } else {
+                    factory.createProduction(id, productCode, rawCode, productPieces, rawPerProduct);
+                }
+                yield "OK production " + id + " " + factory.production(id).status();
+            }
+            case "approve", "issue", "rework", "cancel" -> {
+                syntax(words, 3, words[1]);
+                String id = identifier(words[2]);
+                ProductionTask production = factory.production(id);
+                switch (words[1]) {
+                    case "approve" -> production.approve();
+                    case "issue" -> production.issue();
+                    case "rework" -> production.rework();
+                    case "cancel" -> production.cancel();
+                    default -> throw invalidInput("unknown production action: " + words[1]);
+                }
+                yield "OK production " + id + " " + production.status();
+            }
+            case "quality" -> {
+                syntax(words, 4, "quality");
+                String id = identifier(words[2]);
+                ProductionTask.QualityResult result;
+                try {
+                    result = ProductionTask.QualityResult.valueOf(words[3]);
+                } catch (IllegalArgumentException invalidResult) {
+                    throw invalidInput("quality result must be PASS or FAIL");
+                }
+                ProductionTask production = factory.production(id);
+                production.recordQuality(result);
+                yield "OK production " + id + " " + production.status();
             }
             case "complete" -> {
                 syntax(words, 3, "complete");
@@ -167,6 +216,17 @@ public final class FactoryOS {
             }
             default -> throw invalidInput("unknown production action: " + words[1]);
         };
+    }
+
+    /** 末尾controlled是显式兼容边界；缺少尾词继续按已发布的OPEN语义创建。 */
+    private static boolean controlledCreation(String[] words, int count) {
+        if (words.length == count) {
+            return false;
+        }
+        if (words.length == count + 1 && words[count].equals("controlled")) {
+            return true;
+        }
+        throw invalidInput("expected optional final token: controlled");
     }
 
     private static void syntax(String[] words, int count, String action) {

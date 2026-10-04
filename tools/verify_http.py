@@ -16,21 +16,25 @@ def main() -> None:
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--token", help="Optional token for the later governed entrance")
     parser.add_argument("--inspect-only", action="store_true", help="Query a previously saved Golden world after process restart")
+    parser.add_argument("--workflow", action="store_true", help="Use the controlled E06 Golden fixture")
     arguments = parser.parse_args()
     parsed = urlparse(arguments.base_url)
     if parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1"} or parsed.path not in {"", "/"}:
         parser.error("a fresh loopback factory URL is required")
-    inputs = [line for line in (ROOT / "fixtures/golden-input.txt").read_text(encoding="utf-8").splitlines()
+    prefix = "workflow" if arguments.workflow else "golden"
+    inputs = [line for line in (ROOT / f"fixtures/{prefix}-input.txt").read_text(encoding="utf-8").splitlines()
               if line.strip() and not line.lstrip().startswith("#")]
-    outputs = (ROOT / "fixtures/golden-output.txt").read_text(encoding="utf-8").splitlines()
+    outputs = (ROOT / f"fixtures/{prefix}-output.txt").read_text(encoding="utf-8").splitlines()
     headers = {"Content-Type": "application/json"}
+    purchase_id = "PC-100" if arguments.workflow else "P-100"
+    production_id = "TC-10" if arguments.workflow else "T-10"
     if arguments.token:
         headers["Authorization"] = f"Bearer {arguments.token}"
     if arguments.inspect_only:
         for command, expected in (("stock WOOD-BOARD", "STOCK WOOD-BOARD 80"),
                                   ("stock SHELF", "STOCK SHELF 10"),
-                                  ("purchase show P-100", "PURCHASE P-100 WOOD-BOARD 100 RECEIVED"),
-                                  ("production show T-10", "PRODUCTION T-10 SHELF WOOD-BOARD 10 2 COMPLETED")):
+                                  (f"purchase show {purchase_id}", f"PURCHASE {purchase_id} WOOD-BOARD 100 RECEIVED"),
+                                  (f"production show {production_id}", f"PRODUCTION {production_id} SHELF WOOD-BOARD 10 2 COMPLETED")):
             with urlopen(Request(arguments.base_url.rstrip("/") + "/commands",
                                  data=json.dumps({"command": command}).encode("utf-8"), headers=headers), timeout=10) as response:
                 assert response.status == 200 and json.load(response)["result"] == expected
@@ -42,7 +46,7 @@ def main() -> None:
         with urlopen(request, timeout=10) as response:
             actual = json.load(response)
             assert response.status == 200 and actual["result"] == expected, (command, actual)
-    for command in ("purchase receive P-100", "production complete T-10"):
+    for command in (f"purchase receive {purchase_id}", f"production complete {production_id}"):
         request = Request(arguments.base_url.rstrip("/") + "/commands",
                           data=json.dumps({"command": command}).encode("utf-8"), headers=headers)
         try:

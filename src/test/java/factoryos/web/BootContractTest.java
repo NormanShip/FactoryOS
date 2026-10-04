@@ -44,6 +44,18 @@ final class BootContractTest {
     Path directory;
 
     @Test
+    void controlledWorkflowAndRefusalsMatchServletAndCli() throws Exception {
+        for (String prefix : List.of("workflow", "workflow-failures")) {
+            try (ConfigurableApplicationContext context = boot();
+                    FactoryApplication manual = new FactoryApplication(new MemoryCommandStore());
+                    ServletServer servlet = new ServletServer(manual, 0);
+                    HttpClient client = client()) {
+                assertFixture(client, endpoint(context), endpoint(servlet), prefix);
+            }
+        }
+    }
+
+    @Test
     void goldenFixtureMatchesServletAndCliOverRealHttp() throws Exception {
         try (ConfigurableApplicationContext context = boot();
                 FactoryApplication manual = new FactoryApplication(new MemoryCommandStore());
@@ -321,7 +333,13 @@ final class BootContractTest {
             assertEquals(command(client, previous, commands.get(index)), actual, commands.get(index));
             String expectedLine = expected.get(index);
             if (expectedLine.startsWith("ERROR ")) {
-                assertRefusal(actual, 409, expectedLine.split(" ", 3)[1]);
+                String code = expectedLine.split(" ", 3)[1];
+                int status = switch (code) {
+                    case "INVALID_INPUT", "WRONG_KIND" -> 400;
+                    case "NOT_FOUND" -> 404;
+                    default -> 409;
+                };
+                assertRefusal(actual, status, code);
             } else {
                 assertEquals(200, actual.status());
                 assertEquals(expectedLine, actual.body().get("result").textValue());

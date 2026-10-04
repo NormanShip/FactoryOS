@@ -63,6 +63,15 @@ class EraPublishingTest(unittest.TestCase):
         self.write(f"{self.lesson_directory}/lesson.json",
                    json.dumps(self.lesson, ensure_ascii=False, indent=2) + "\n")
 
+    def test_method_name_is_not_a_prefix_match_of_a_region(self) -> None:
+        self.write("src/Task.java", "public final class Task {\n"
+                   "    public static Task controlled() { return new Task(); }\n"
+                   "    // region controlled-production\n"
+                   "    public void issue() {}\n"
+                   "    // endregion controlled-production\n}\n")
+        self.assertEqual(self.root / "src/Task.java",
+                         lesson_path(self.root, "src/Task.java#controlled"))
+
     def publish(self) -> None:
         self.git("add", ".")
         self.git("-c", "user.name=Publishing Test", "-c",

@@ -1,0 +1,39 @@
+# 先沿旧简化路径得到80原料与10成品，再验证受控流程不能绕过状态规则。
+material add WOOD-BOARD RAW
+material add SHELF PRODUCT
+purchase create P-100 WOOD-BOARD 100
+purchase receive P-100
+production create T-10 SHELF WOOD-BOARD 10 2
+production complete T-10
+purchase create PC-CANCEL WOOD-BOARD 5 controlled
+purchase receive PC-CANCEL
+stock WOOD-BOARD
+purchase approve PC-CANCEL
+purchase cancel PC-CANCEL
+purchase receive PC-CANCEL
+purchase show PC-CANCEL
+production create TC-5 SHELF WOOD-BOARD 5 2 controlled
+production complete TC-5
+production issue TC-5
+production quality TC-5 PASS
+production rework TC-5
+stock WOOD-BOARD
+stock SHELF
+production approve TC-5
+production complete TC-5
+production issue TC-5
+production issue TC-5
+production complete TC-5
+production cancel TC-5
+production quality TC-5 FAIL
+production complete TC-5
+production rework TC-5
+production rework TC-5
+stock WOOD-BOARD
+stock SHELF
+production quality TC-5 PASS
+production complete TC-5
+production complete TC-5
+production show TC-5
+stock WOOD-BOARD
+stock SHELF

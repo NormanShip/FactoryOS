@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T04:34:00.079290+00:00",
+  "recorded_utc": "2026-10-04T04:57:47.366331+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -54,6 +54,23 @@
         "reports/E04/mutation.json",
         "reports/E04/book.json",
         "reports/E04/clean.json"
+      ]
+    },
+    {
+      "stage": "E05",
+      "tag": "era-05",
+      "commit": "7ad41681b95513158ac653b67b048b2e6a81b158",
+      "tree": "801f46df1cf28d11ee628e9a5f4a0ce0f85c9bec",
+      "commit_date": "2026-10-04T12:57:47+08:00",
+      "clean_release_evidence": "reports/E05/clean.json",
+      "checks": [
+        "reports/E05/mysql.json",
+        "reports/E05/cli-jar.json",
+        "reports/E05/web-jar.json",
+        "reports/E05/mysql-http.json",
+        "reports/E05/mysql-http-restart.json",
+        "reports/E05/book-final.json",
+        "reports/E05/clean.json"
       ]
     }
   ],

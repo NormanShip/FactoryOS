@@ -20,6 +20,7 @@ def main() -> None:
     parser.add_argument("--jar", type=Path, help="Verify an actual executable artifact instead of class directories")
     parser.add_argument("--server-arg", action="append", default=[], help="An explicit non-secret server setting (use --server-arg=--key=value)")
     parser.add_argument("--inspect-only", action="store_true")
+    parser.add_argument("--workflow", action="store_true")
     args = parser.parse_args()
     with socket.socket() as reservation:
         reservation.bind(("127.0.0.1", 0))
@@ -44,6 +45,8 @@ def main() -> None:
             else:
                 raise TimeoutError("server did not bind within 30 seconds")
             inspect = ["--inspect-only"] if args.inspect_only else []
+            if args.workflow:
+                inspect.append("--workflow")
             subprocess.run([sys.executable, "tools/verify_http.py", "--base-url", f"http://127.0.0.1:{port}", *inspect],
                            cwd=ROOT, check=True, timeout=60)
             print(f"PASS owned JVM {args.jar or args.main}; startup and actual HTTP exercised")

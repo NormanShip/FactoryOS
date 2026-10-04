@@ -52,6 +52,28 @@ final class StoreContractIT {
     }
 
     @Test
+    void controlledMysqlWorkflowRestoresStocksAndCompletedStates() throws IOException {
+        List<String> queries = List.of("stock WOOD-BOARD", "stock SHELF",
+                "purchase show PC-100", "production show TC-10");
+        List<String> before;
+        try (CommandStore store = new JdbcCommandStore(settings)) {
+            StoreContractTest.assertWorkflowFixture(store, "workflow");
+            FactoryApplication application = new FactoryApplication(store);
+            before = queries.stream().map(application::execute).toList();
+        }
+        try (FactoryApplication reopened = new FactoryApplication(new JdbcCommandStore(settings))) {
+            assertEquals(before, queries.stream().map(reopened::execute).toList());
+        }
+    }
+
+    @Test
+    void controlledMysqlRefusalsDoNotAppendOrChangeFacts() throws IOException {
+        try (CommandStore store = new JdbcCommandStore(settings)) {
+            StoreContractTest.assertWorkflowFixture(store, "workflow-failures");
+        }
+    }
+
+    @Test
     void mysqlRunsTheSameFailureFixtureAndPreservesRelatedState() throws IOException {
         try (CommandStore store = new JdbcCommandStore(settings)) {
             StoreContractTest.assertFailureFixture(store);

@@ -22,11 +22,29 @@ public final class Factory {
         purchases.put(id, purchase);
     }
 
+    /** 连接受控采购草稿到已管理的原料库存；创建失败不注册单据。 */
+    public void createControlledPurchase(String id, String code, int pieces) {
+        Identifiers.requireValid(id);
+        requireNewId(purchases, id);
+        PurchaseOrder purchase = PurchaseOrder.controlled(id, inventory(code), pieces);
+        purchases.put(id, purchase);
+    }
+
     public void createProduction(
             String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
         Identifiers.requireValid(id);
         requireNewId(productions, id);
         ProductionTask production = new ProductionTask(
+                id, inventory(productCode), inventory(rawCode), productPieces, rawPerProduct);
+        productions.put(id, production);
+    }
+
+    /** 连接受控生产草稿到两份库存；数量与引用先验证，最后注册。 */
+    public void createControlledProduction(
+            String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
+        Identifiers.requireValid(id);
+        requireNewId(productions, id);
+        ProductionTask production = ProductionTask.controlled(
                 id, inventory(productCode), inventory(rawCode), productPieces, rawPerProduct);
         productions.put(id, production);
     }

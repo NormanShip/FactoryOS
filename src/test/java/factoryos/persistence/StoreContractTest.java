@@ -23,6 +23,59 @@ final class StoreContractTest {
     Path directory;
 
     @Test
+    void controlledWorkflowAndRefusalsUseTheSameMemoryJournal() throws IOException {
+        try (CommandStore store = new MemoryCommandStore()) {
+            assertWorkflowFixture(store, "workflow");
+        }
+        try (CommandStore store = new MemoryCommandStore()) {
+            assertWorkflowFixture(store, "workflow-failures");
+        }
+    }
+
+    @Test
+    void controlledFileWorkflowRestoresAfterClosingTheWriter() throws IOException {
+        for (String prefix : List.of("workflow", "workflow-failures")) {
+            Path state = directory.resolve(prefix + ".txt");
+            String purchase = prefix.equals("workflow") ? "PC-100" : "P-100";
+            String production = prefix.equals("workflow") ? "TC-10" : "T-10";
+            ArrayList<String> queries = new ArrayList<>(List.of("stock WOOD-BOARD", "stock SHELF",
+                    "purchase show " + purchase, "production show " + production,
+                    "purchase show PC-CANCEL"));
+            queries.add(prefix.equals("workflow") ? "production show TC-CANCEL"
+                    : "production show TC-5");
+            List<String> before;
+            try (CommandStore store = new FileCommandStore(state)) {
+                assertWorkflowFixture(store, prefix);
+                FactoryApplication application = new FactoryApplication(store);
+                before = queries.stream().map(application::execute).toList();
+            }
+            try (FactoryApplication reopened = new FactoryApplication(new FileCommandStore(state))) {
+                assertEquals(before, queries.stream().map(reopened::execute).toList());
+            }
+        }
+    }
+
+    @Test
+    void controlledFactsSurviveIndependentCliProcesses() throws Exception {
+        Path state = directory.resolve("controlled.txt");
+        ProcessResult first = startFileCli(state, Files.readString(
+                Path.of("fixtures/workflow-input.txt"), StandardCharsets.UTF_8));
+        assertEquals(0, first.exitCode());
+        assertEquals(Files.readString(Path.of("fixtures/workflow-output.txt"),
+                StandardCharsets.UTF_8), first.output());
+        assertEquals("", first.error());
+        byte[] committed = Files.readAllBytes(state);
+        ProcessResult restarted = startFileCli(state,
+                "stock WOOD-BOARD\nstock SHELF\npurchase show PC-100\nproduction show TC-10\n");
+        assertEquals(0, restarted.exitCode());
+        assertEquals("", restarted.error());
+        assertEquals("STOCK WOOD-BOARD 80\nSTOCK SHELF 10\n"
+                + "PURCHASE PC-100 WOOD-BOARD 100 RECEIVED\n"
+                + "PRODUCTION TC-10 SHELF WOOD-BOARD 10 2 COMPLETED\n", restarted.output());
+        org.junit.jupiter.api.Assertions.assertArrayEquals(committed, Files.readAllBytes(state));
+    }
+
+    @Test
     void memoryRunsTheUnchangedGoldenFixture() throws IOException {
         try (CommandStore store = new MemoryCommandStore()) {
             assertGoldenFixture(store);
@@ -213,6 +266,10 @@ final class StoreContractTest {
         assertFixture(store, "golden-input.txt", "golden-output.txt");
         assertEquals(6, store.load().size());
         assertGoldenQueries(new FactoryApplication(store));
+    }
+
+    static void assertWorkflowFixture(CommandStore store, String prefix) throws IOException {
+        assertFixture(store, prefix + "-input.txt", prefix + "-output.txt");
     }
 
     static void assertFailureFixture(CommandStore store) throws IOException {

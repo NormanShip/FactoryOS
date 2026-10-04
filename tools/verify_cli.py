@@ -194,6 +194,7 @@ def main() -> int:
     target_group.add_argument("--classes", type=Path, help="Compiled FactoryOS classes directory")
     target_group.add_argument("--jar", type=Path, help="Executable FactoryOS JAR file")
     parser.add_argument("--java", default="java", help="Java executable (default: PATH java)")
+    parser.add_argument("--workflow", action="store_true", help="Also run the controlled E06 fixtures")
     args = parser.parse_args()
     using_jar = args.jar is not None
     target = (args.jar if using_jar else args.classes).resolve()
@@ -206,6 +207,11 @@ def main() -> int:
         parser.error(f"Java executable not found: {args.java}")
     failed = 0
     cases = scenarios()
+    if args.workflow:
+        cases += (fixture_scenario("controlled_workflow", "workflow", 0,
+                                   ("INV-01", "INV-06", "INV-08")),
+                  fixture_scenario("controlled_refusals", "workflow-failures", 1,
+                                   ("INV-01", "INV-05", "INV-07", "INV-08")))
     for scenario in cases:
         try:
             run_scenario(scenario, target, java, jar=using_jar)

@@ -1,6 +1,6 @@
 # FactoryOS：从命令行到可验证工程
 
-当前完成 E00、E01、E02 三个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。库存参照 `reference-style/` 仍是独立小例子；本项目尚未实现数据库、网络或完整 ERP。
+当前已验收并发布 E00—E05 六个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL单写者持久化、Servlet HTTP与Boot装配。E06正在按先写Change Design的流程增量实施，尚未验收；库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
 
 ## 从哪里阅读
 
@@ -11,6 +11,9 @@
 | E00 命令行世界 | [命令行工厂](book/01-系统演化/E00-命令行工厂/README.md) | `era-00` |
 | E01 对象职责 | [库存与单据](book/01-系统演化/E01-对象职责/README.md) | `era-01` |
 | E02 工程化 | [Maven与JUnit](book/01-系统演化/E02-工程化/README.md) | `era-02` |
+| E03 持久化 | [文件与MySQL命令日志](book/01-系统演化/E03-持久化/README.md) | `era-03` |
+| E04 网络 | [严格HTTP与Servlet](book/01-系统演化/E04-网络/README.md) | `era-04` |
+| E05 框架 | [Boot装配与普通对象](book/01-系统演化/E05-框架/README.md) | `era-05` |
 
 每课包含实际阅读符号、Change Design、正常与失败样例、练习/答案及独立阅读审查。当前源码在 `src/main/java/factoryos/`，从 `FactoryOS.main` → `run` → 命令解析 → 具体库存/单据动作读取。
 
@@ -23,9 +26,9 @@ pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt
 pwsh -NoProfile -File test.ps1
 ```
 
-第一个命令只依赖JDK，最终库存 WOOD-BOARD=80、SHELF=10。第二个执行Wrapper编译/23个JUnit/构建、12个真实JVM CLI场景及绑定历史标签的教材检查。
+第一个命令使用JDK21和Wrapper解析固定依赖后编译运行，最终库存 WOOD-BOARD=80、SHELF=10。第二个执行Wrapper编译/JUnit/构建、12个真实JVM CLI场景及绑定历史标签的教材检查；默认不运行真实MySQL集成，完整数据库验收需显式启用profile。
 
-完整 `test.ps1` 必须在带 `.git` 与 `era-00`、`era-01`、`era-02` 标签的仓库中执行。`git archive` 或ZIP导出的源码没有Git历史，可使用 `run.ps1`、下面的Maven入口和 `tools/verify_cli.py` 验证业务；历史教材检查需回到原仓库。
+完整 `test.ps1` 必须在带 `.git` 与实际阶段标签的仓库中执行。`git archive` 或ZIP导出的源码没有Git历史，可使用 `run.ps1`、下面的Maven入口和 `tools/verify_cli.py` 验证业务；历史教材检查需回到原仓库。
 
 直接使用工程入口：
 
@@ -33,13 +36,25 @@ pwsh -NoProfile -File test.ps1
 . ./tools/java-env.ps1
 ./mvnw.cmd -B verify
 Get-Content -LiteralPath fixtures/golden-input.txt -Encoding UTF8 | java -jar target/factoryos-0.1.0.jar
+
+# 当前机器的隔离教学数据库环境；其他机器配置自己的MySQL教学测试库。
+. ./.tools/mysql-env.ps1
+./mvnw.cmd -B -Pmysql verify
+
+# 默认内存Boot入口；另一个终端向全新服务执行HTTP Golden。
+pwsh -NoProfile -File serve.ps1 -Boot -Port 8080
+# python tools/verify_http.py --base-url http://127.0.0.1:8080
 ```
+
+普通CLI JAR与 `target/factoryos-0.1.0-web.jar` 分别服务命令行和Boot。后者用 `java -jar target/factoryos-0.1.0-web.jar --server.port=8080` 启动；不带 `-Boot` 的serve脚本仍提供原Servlet对照。HTTP服务强制回环、严格UTF-8 JSON与有限请求体。文件/MySQL必须显式选择：CLI的 `run.ps1 -StateFile PATH` 或 `-MySql`，Boot的 `--factoryos.store=file --factoryos.file=PATH` 或 `--factoryos.store=mysql`。Golden创建固定ID，需用新空工厂或新文件，已保存数据用查询恢复验证。
 
 运行 `fixtures/failures-input.txt` 可观察拒绝与之后的状态；整批退出码1是预期失败。自动验收明确捕获并断言这一点，验收本身退出码0。所有输入按格式、编码、数量和当前业务规则验证。
 
 ## 保证、来源与证据
 
-仅承诺单线程进程内、整数件数、采购原料、单原料生产单成品。可预期拒绝不留下库存/订单半更新；没有并发、崩溃恢复、金额或单位换算保证，退出后重启为空工厂。
+已发布主线承诺整数件数、采购原料、单原料生产单成品，原Golden可预期拒绝保持全部库存与单据事实。默认内存退出即丢失；显式文件或MySQL命令日志可在声明的故障边界恢复，真实新进程证据已执行。持久化应用仍限单写者，文件不承诺断电目录项耐久性，数据库失去响应后可能未知提交，不可盲目重试。并发事务与请求幂等尚未验收；金额、单位换算与完整制造流程未支持。
+
+E05实际通过74项单元、6项真实MySQL集成（失败/错误/跳过均0）、原12项独立JVM CLI、Boot Web JAR真实HTTP、MySQL HTTP及第二进程恢复、实际依赖树、教材阅读/出版和干净Git archive复验。结果见 [E05执行证据](reports/E05-VERIFICATION.md)；后续源码尚未通过的能力不计入这些历史结果。
 
 实时状态见 [progress.json](progress.json)，实际运行与局限见 [HANDOFF.md](HANDOFF.md)。每条运行记录保留命令、退出码、时间、源码哈希和输出；源码、测试和教材均经过审查，历史由真实Git对象核对。
 

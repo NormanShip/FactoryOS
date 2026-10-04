@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E06-CONTROLLED-WORKFLOW",
+  "stage": "E06",
+  "depends_on": ["E05"],
+  "status": "verified",
+  "code_ref": "era-06",
+  "entrypoint": "src/main/java/factoryos/FactoryOS.java#execute",
+  "reading_order": [
+    "src/main/java/factoryos/FactoryOS.java#controlledCreation",
+    "src/main/java/factoryos/FactoryOS.java#purchaseCommand",
+    "src/main/java/factoryos/FactoryOS.java#productionCommand",
+    "src/main/java/factoryos/Factory.java#createControlledPurchase",
+    "src/main/java/factoryos/Factory.java#createControlledProduction",
+    "src/main/java/factoryos/PurchaseOrder.java#controlled",
+    "src/main/java/factoryos/PurchaseOrder.java#approve",
+    "src/main/java/factoryos/PurchaseOrder.java#receive",
+    "src/main/java/factoryos/PurchaseOrder.java#cancel",
+    "src/main/java/factoryos/ProductionTask.java#controlled",
+    "src/main/java/factoryos/ProductionTask.java#issue",
+    "src/main/java/factoryos/ProductionTask.java#recordQuality",
+    "src/main/java/factoryos/ProductionTask.java#rework",
+    "src/main/java/factoryos/ProductionTask.java#complete",
+    "src/main/java/factoryos/ProductionTask.java#cancel",
+    "src/test/java/factoryos/WorkflowRulesTest.java#productionIssueIsAllowedOnlyForApprovalAndDeductsRawExactlyOnce",
+    "src/test/java/factoryos/WorkflowRulesTest.java#overflowingCompletionPreservesPassedQualityAndPriorMaterialIssue",
+    "src/test/java/factoryos/WorkflowRulesTest.java#repeatedReworkDoesNotTakeMaterialTwice",
+    "src/test/java/factoryos/persistence/StoreContractTest.java#assertWorkflowFixture",
+    "src/test/java/factoryos/persistence/StoreContractTest.java#controlledFactsSurviveIndependentCliProcesses",
+    "src/test/java/factoryos/persistence/StoreContractIT.java#controlledMysqlWorkflowRestoresStocksAndCompletedStates",
+    "src/test/java/factoryos/web/BootContractTest.java#controlledWorkflowAndRefusalsMatchServletAndCli",
+    "fixtures/workflow-input.txt",
+    "fixtures/workflow-failures-input.txt"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B verify",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/workflow-input.txt",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/workflow-failures-input.txt",
+    "python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow",
+    "python tools/verify_server_process.py --boot --jar target/factoryos-0.1.0-web.jar --workflow",
+    "./mvnw.cmd -B -Pmysql verify"
+  ],
+  "golden_input": "fixtures/workflow-input.txt",
+  "golden_output": "fixtures/workflow-output.txt",
+  "failure_cases": [
+    "controlled purchase cannot receive before approval or after cancellation",
+    "controlled production cannot issue twice or complete without passed quality",
+    "failed quality requires rework before another quality result",
+    "rework does not consume raw material again",
+    "insufficient raw keeps approval and all stock facts",
+    "product overflow keeps passed quality and prior raw issue",
+    "issued production cannot cancel or imply unimplemented material return"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09"],
+  "source_regions": [
+    {"path": "src/main/java/factoryos/ProductionTask.java", "region": "controlled-production"}
+  ],
+  "change_design": "book/01-系统演化/E06-业务模型/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E06-业务模型/REVIEW.md",
+  "evidence": [
+    "reports/E06/baseline-workflow.json",
+    "reports/E06/mysql.json",
+    "reports/E06/cli-workflow.json",
+    "reports/E06/web-workflow.json",
+    "reports/E06/clean.json",
+    "reports/E06/book.json",
+    "reports/E06/tooling-final.json",
+    "book/01-系统演化/E06-业务模型/REVIEW.md"
+  ]
+}

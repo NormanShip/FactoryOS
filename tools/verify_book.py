@@ -88,7 +88,7 @@ def lesson_path(root: Path, reference: str) -> Path:
     if not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$-]*", symbol):
         raise ValidationError(f"Invalid lesson symbol: {reference}")
     text = read_text(path)
-    if f"// region {symbol}" in text:
+    if any(line.strip() == f"// region {symbol}" for line in text.splitlines()):
         extract_region(path, symbol)
         return path
     # JUnit permits package-visible tests. Require a return type and body so

@@ -1,0 +1,31 @@
+# controlled明确选择审批和质检；旧命令不带尾词仍是简化流程。
+material add WOOD-BOARD RAW
+material add SHELF PRODUCT
+purchase create PC-100 WOOD-BOARD 100 controlled
+purchase show PC-100
+purchase approve PC-100
+purchase receive PC-100
+production create TC-10 SHELF WOOD-BOARD 10 2 controlled
+production approve TC-10
+production issue TC-10
+stock WOOD-BOARD
+stock SHELF
+production quality TC-10 FAIL
+production rework TC-10
+stock WOOD-BOARD
+production quality TC-10 PASS
+production complete TC-10
+purchase show PC-100
+production show TC-10
+stock WOOD-BOARD
+stock SHELF
+purchase create PC-CANCEL WOOD-BOARD 5 controlled
+purchase approve PC-CANCEL
+purchase cancel PC-CANCEL
+purchase show PC-CANCEL
+production create TC-CANCEL SHELF WOOD-BOARD 2 2 controlled
+production approve TC-CANCEL
+production cancel TC-CANCEL
+production show TC-CANCEL
+stock WOOD-BOARD
+stock SHELF
