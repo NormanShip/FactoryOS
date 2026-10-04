@@ -1,0 +1,2 @@
+PASS actual V3 migration kinds and exact legacy command whitespace over HTTP; original six facts preserved
+PASS owned JVM target\factoryos-0.1.0-web.jar; startup and actual HTTP exercised

@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T05:08:18.375889+00:00",
+  "recorded_utc": "2026-10-04T05:22:41.666100+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -87,6 +87,23 @@
         "reports/E06/tooling-final.json",
         "reports/E06/book-final.json",
         "reports/E06/clean.json"
+      ]
+    },
+    {
+      "stage": "E07",
+      "tag": "era-07",
+      "commit": "7eac66ae47a33855b2605674b711c5b00ba97f76",
+      "tree": "165a89f1d485989d315b51c39e9958b9a3a5ff5d",
+      "commit_date": "2026-10-04T13:22:41+08:00",
+      "clean_release_evidence": "reports/E07/clean.json",
+      "checks": [
+        "reports/E07/mysql-final.json",
+        "reports/E07/reliable-script.json",
+        "reports/E07/web-requests.json",
+        "reports/E07/web-restart.json",
+        "reports/E07/cli-workflow.json",
+        "reports/E07/book-final.json",
+        "reports/E07/clean.json"
       ]
     }
   ],

@@ -26,7 +26,7 @@ def main() -> int:
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
                           text=True, check=False).stdout.strip()
     sources = {}
-    for folder in ("src", "test", "fixtures", "tools"):
+    for folder in ("src", "test", "fixtures", "tools", "experiments"):
         for path in sorted(Path(folder).rglob("*")):
             if path.is_file() and "__pycache__" not in path.parts:
                 sources[path.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()

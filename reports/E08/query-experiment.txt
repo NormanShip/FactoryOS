@@ -1,0 +1,4 @@
+Validated 100002 business commands; loading only two owned experiment tables.
+All twelve query cases return the same expected pages; plans captured. Warming five rounds.
+Warmup complete; measuring thirty interleaved rounds.
+PASS isolated history query experiment: E:\Code\FactoryOs\reports\E08\query-measurements.json

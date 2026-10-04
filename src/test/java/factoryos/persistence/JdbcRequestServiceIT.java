@@ -89,7 +89,7 @@ final class JdbcRequestServiceIT {
     void corruptMultilineHistoryCannotBecomeAValidNewRequest() throws Exception {
         try (Connection connection = DriverManager.getConnection(settings.url(), settings.user(), settings.password());
                 PreparedStatement insert = connection.prepareStatement(
-                        "INSERT INTO command_journal(command_text) VALUES (?)")) {
+                        "INSERT INTO command_journal(command_text, command_kind) VALUES (?, 'MATERIAL_ADD')")) {
             insert.setString(1, "material\nadd\nWOOD\nRAW");
             insert.setQueryTimeout(5);
             assertEquals(1, insert.executeUpdate());
@@ -250,7 +250,8 @@ final class JdbcRequestServiceIT {
             try (Connection connection = connection()) {
                 assertTrue(connection.getAutoCommit());
                 try (PreparedStatement firstWrite = connection.prepareStatement(
-                        "INSERT INTO command_journal(command_text) VALUES ('purchase receive P1')");
+                        "INSERT INTO command_journal(command_text, command_kind) "
+                                + "VALUES ('purchase receive P1', 'PURCHASE_RECEIVE')");
                         PreparedStatement secondWrite = connection.prepareStatement(
                                 "INSERT INTO request_result(request_key, command_text, result_text) "
                                         + "VALUES ('AUTOCOMMIT', 'purchase receive P1', 'OK purchase P1 RECEIVED')")) {

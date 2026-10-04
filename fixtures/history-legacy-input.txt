@@ -1,0 +1,8 @@
+material add LEGACY-WOOD RAW
+material   add LEGACY-SHELF PRODUCT
+purchase	create LEGACY-P-100 LEGACY-WOOD 100
+purchase receive LEGACY-P-100
+production create LEGACY-T-10 LEGACY-SHELF LEGACY-WOOD 10 2
+production complete LEGACY-T-10
+stock LEGACY-WOOD
+stock LEGACY-SHELF

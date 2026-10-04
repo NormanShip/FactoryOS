@@ -1,0 +1,14 @@
+actual FactoryOS.class SHA256 e8e5ea64cb67c119ee6e7ee90e30e30ba02fc138e7bde050879282c9a8536652
+OK material LEGACY-WOOD RAW
+OK material LEGACY-SHELF PRODUCT
+OK purchase LEGACY-P-100 OPEN
+OK purchase LEGACY-P-100 RECEIVED
+OK production LEGACY-T-10 OPEN
+OK production LEGACY-T-10 COMPLETED
+STOCK LEGACY-WOOD 80
+STOCK LEGACY-SHELF 10
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.034s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 2
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+PASS legacy whitespace commands seeded through the compiled E07 CLI

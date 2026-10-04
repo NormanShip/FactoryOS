@@ -4,6 +4,7 @@ import factoryos.CommandExecutor;
 import factoryos.FactoryException;
 import factoryos.FactoryOS;
 import factoryos.FactoryReplay;
+import factoryos.history.CommandKind;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -175,8 +176,9 @@ public final class JdbcRequestService implements CommandExecutor {
 
     private static void appendCommand(Connection connection, String command) throws SQLException {
         try (PreparedStatement append = query(connection,
-                "INSERT INTO command_journal(command_text) VALUES (?)")) {
+                "INSERT INTO command_journal(command_text, command_kind) VALUES (?, ?)")) {
             append.setString(1, command);
+            append.setString(2, CommandKind.fromCommand(command).name());
             if (append.executeUpdate() != 1) {
                 throw new SQLException("journal append affected unexpected rows");
             }

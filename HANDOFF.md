@@ -6,7 +6,11 @@
 
 E00最小命令行工厂：100块原料收货，10件成品×2块完工，结果80与10；拒绝非法数量、ID冲突、未知引用、超量、重复动作和溢出。E01将同一流程提取为物料、库存、采购单、生产任务和具体工厂目录。E02仅移动业务源码布局，加入固定Maven Wrapper与JUnit工程验证。E03在同一主线上增加成功命令日志，先严格UTF-8文件与新进程恢复，再替换为真实MySQL/Flyway的单写者持久化。E04增加回环Tomcat/Servlet入口、严格JSON与错误映射，真实HTTP继续复用普通对象与存储协调。E05以Spring Boot装配普通应用及Web入口，保留Servlet对照与原CLI，独立Web JAR通过内存及真实MySQL HTTP和新进程恢复。E06通过显式controlled创建审批、领料、质检、返工与取消流程，旧OPEN流程和日志继续兼容。各阶段有真实源码、正常/失败fixtures、阅读路线、Change Design、练习与答案、独立REVIEW和实际执行证据。
 
-历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`，E03 `era-03`＝`a806b6c461f2e070f524533869c0fb0d44fe55d0`，E04 `era-04`＝`d4389e957b581c084cf2c7ab26abaf2f71a51d91`，E05 `era-05`＝`7ad41681b95513158ac653b67b048b2e6a81b158`，E06 `era-06`＝`cae9c0ddbf289f9e2e2ca651364bdc15a31671ff`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，七阶段均已有干净导出复验。E06出版核对从真实E00—E05标签与明确待发布E06工作区读取，不能把pending结果说成从新标签复验。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
+E07在同一主线加入显式可靠MySQL请求：每请求独立连接和合作短锁、命令/结果同事务、同key原结果、真实并发及隔离故障实验；原简化与单写者模式继续保留。
+
+E08先隔离测量四历史SQL变体，再按真实结果保留PRIMARY与keyset，实现元数据V3、严格类型和有界GET/history。真实旧数据升级、117单元/37MySQL、14CLI、27工具与阅读门已通过，干净Git导出复验正在执行，`era-08`尚待真实标签，不能填入预计SHA。
+
+历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`，E03 `era-03`＝`a806b6c461f2e070f524533869c0fb0d44fe55d0`，E04 `era-04`＝`d4389e957b581c084cf2c7ab26abaf2f71a51d91`，E05 `era-05`＝`7ad41681b95513158ac653b67b048b2e6a81b158`，E06 `era-06`＝`cae9c0ddbf289f9e2e2ca651364bdc15a31671ff`，E07 `era-07`＝`7eac66ae47a33855b2605674b711c5b00ba97f76`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，八阶段均已有干净导出复验。E07出版核对从真实E00—E06标签与明确待发布E07工作区读取，不能把pending结果说成从新标签复验。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
 
 ## 阅读与运行
 
@@ -17,6 +21,10 @@ E00最小命令行工厂：100块原料收货，10件成品×2块完工，结果
 框架课入口是 `book/01-系统演化/E05-框架/README.md`，源码从 `FactoryWeb.start` → `WebConfiguration.factoryApplication` → `CommandController.command` 进入相同HttpPayload与普通应用。`pwsh -NoProfile -File serve.ps1 -Boot -Port 8080` 启动Boot；Wrapper verify后可运行 `java -jar target/factoryos-0.1.0-web.jar --server.port=8080`，或用 `python tools/verify_server_process.py --boot --jar target/factoryos-0.1.0-web.jar` 自动创建全新内存JVM并验证。默认memory，显式 `--factoryos.store=file --factoryos.file=PATH` 或 `--factoryos.store=mysql` 选择既有持久化，错误配置失败而不回退。
 
 业务模型入口是 `book/01-系统演化/E06-业务模型/README.md`，从FactoryOS尾词解析到PurchaseOrder、ProductionTask的具体动作。`run.ps1 -InputFile fixtures/workflow-input.txt`运行审批→领料→FAIL→返工→PASS→完工及取消，最终80/10；`workflow-failures-input.txt`混合旧正常流程与新拒绝后正确完成，最终70/15且程序退出1。自动验收为 `python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow` 和 `python tools/verify_server_process.py --boot --jar target/factoryos-0.1.0-web.jar --workflow`。
+
+可靠性入口是 `book/01-系统演化/E07-可靠性/README.md`，从CommandRequest到JdbcRequestService完整锁/事务流程及FactoryReplay。CLI显式 `run.ps1 -ReliableMySql -InputFile fixtures/requests-input.txt`，用request KEY COMMAND选择持久幂等；Boot显式 `--factoryos.store=reliable-mysql`，Idempotency-Key选择调用者key。真实Web JAR检查为 `python tools/verify_server_process.py --boot --jar target/factoryos-0.1.0-web.jar --server-arg=--factoryos.store=reliable-mysql --requests`，同key返回原答复；加 `--inspect-only` 只查第二进程恢复事实。所有新演示需要自有合成教学数据库，不能清理用户业务库。
+
+性能课入口是 `book/01-系统演化/E08-性能/README.md`：先读 `experiments/history/HistoryQueryExperiment.java` 与原测量，再读CommandKind、Java V3、JdbcHistoryQuery.page和HistoryController。Boot显式mysql/reliable-mysql可读 `GET /history?kind=PURCHASE_RECEIVE&after=0&limit=100`；新路径四槽、SQL最多101、返回最多100，序号字符串与nextAfter排他。隔离复测用 `pwsh -NoProfile -File experiments/history/run-experiment.ps1 -OutputFile NEW_REPORT_JSON`，须新输出路径及自有教学测试库。实际V2→V3路线报告为legacy-seed/build-for-upgrade/legacy-upgrade/legacy-http；当前新产物不可当作旧E07再次seed。
 
 在根目录：
 
@@ -61,6 +69,10 @@ E05：74项单元（含14项真实Boot/Servlet HTTP、配置与Context生命周�
 
 E06：96单元（含18项完整状态矩阵/边界及真实Boot/Servlet受控成功/失败对照）与8MySQL集成均0失败/错误/跳过；旧12加新2共14CLI独立JVM、实际Boot Web JAR受控HTTP Golden与重复拒绝通过。真实文件/JDBC恢复与仅成功动作日志核对、27工具测试、7课/35文档/7区域出版及阅读门通过。`reports/E06/clean.json`从Git树 `2902055c10da51226f1eddb75e7ebccca4a58196` 的archive重跑96单元、8MySQL及旧12CLI通过，包括加强TC-5/取消单恢复断言；新增2CLI由cli-workflow另证明，见 `reports/E06-VERIFICATION.md`。
 
+E07：105单元、25真实MySQL集成（8旧store+13可靠请求+4实际HTTP/CLI）均0失败/错误/跳过，含10领8/7独立连接与网络多事实、真trigger第二写失败事务回滚、同key并发/重开、原拒绝/查询、两隔离无协调/无事务反例。独立可靠CLI成功/失败/TAB/第二JVM、额外可靠pwsh脚本、Boot fat JAR相同key重复原OK/异key重复拒绝及第二JVM80/10恢复、旧14workflow CLI通过。8课/40文档/8区域出版及阅读门通过；`reports/E07/clean.json`从真实Git树 `6be24966d7d78a666517e207bd6ec8b81354cc3f` 的archive重跑105单元、25MySQL（含独立CLI）与旧12CLI通过，见 `reports/E07-VERIFICATION.md`。
+
+E08：两自有实验表各100002有效命令、12case与360SQL样本，真实计划与cleanup均PASS。late PRIMARY OFFSET/keyset p50为22.73/0.50ms、实际扫描96400/400；复合keyset扫描100但p50为0.74ms，没有加未证明必要的复合索引。真实schema2旧产物seed六条合法多空格/TAB日志后，新V3迁移恢复80/10与两单据，Boot Web JAR逐字/kind核对通过；相同FactoryOS.class SHA源于该类未改，skipTests构建单独不算测试。`mysql.json`117单元+37真实MySQL均0失败/错误/跳过，含8History查询与4History HTTP；`cli-workflow.json`14JVM、`tooling.json`27工具、`book-final.json`9课/45文档/9区域及阅读门通过。clean与真实发布标签尚待收口。
+
 ## 失败记录、边界与未执行
 
 保留原包Windows临时测试夹具CRLF导致的失败，修复写入LF后通过；保留原包reference-style/run.ps1签名策略阻塞（BLOCKED），不放宽策略，显式javac/java验证同源码通过。保留Wrapper生成命令参数引用失败后修正成功。保留出版工具漏识别JUnit包可见方法的失败，修正解析和补回归后通过。
@@ -71,10 +83,10 @@ E04保留Servlet可序列化基类字段警告导致的严格编译失败，使�
 
 E06保留baseline-workflow真实新需求反例：已构建E05 CLI JAR仍通过旧12场景，却不支持controlled及新动作，新增2场景失败；不是E05已承诺契约错误，记录的工作树哈希与被执行旧JAR须区分。实读补强文件恢复的受控/取消状态断言，干净验证已执行；出版器方法/区域前缀混淆已改整行匹配并通过新增回归，27工具测试实际通过。
 
-本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN）；独立并发事务、性能、事件、治理、模块化与分布式实验尚未验收。E07已先记录Change Design，E07—E12不计完成。
+本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN）；E08性能/分页已有实际通过证据但发布收口未完，E09事件、E10治理、E11模块化与E12分布式实验尚未验收。commit后精确断网实验未执行，普通重启/trigger故障与同key确认不冒充该实验。性能计时不包含HTTP，stock/业务写入仍完整回放，历史页不承诺跨请求快照。
 
-当前提供整数件数规则、已承诺拒绝保护与可选单写者持久化恢复；无参内存入口仍退出即丢失。文件不承诺断电后的目录项耐久性，MySQL响应丢失可能造成未知提交；重开诊断后再决定动作，不能盲目重试。E03没有多写者事务并发、请求幂等或异步副作用保证。历史阶段标签不移动，勘误应新增修订标签。
+当前提供整数件数规则、已承诺拒绝保护与可选持久化恢复；无参内存入口仍退出即丢失。旧file/mysql保持生命周期单写者，E07可靠模式采用每请求独立连接、同名合作短锁与journal/请求结果同事务；未提供key的新UUID没有调用者重试幂等保证，合作锁也不保护绕过协议的SQL写者。文件不承诺断电后的目录项耐久性，MySQL响应丢失可能未知提交；明确同key确认，不能换key盲目重试。E03历史本身没有并发事务/幂等，E07也没有外部异步副作用事务。历史阶段标签不移动，勘误应新增修订标签。
 
 ## 下一项具体工作
 
-E07设计在 `book/01-系统演化/E07-可靠性/CHANGE-DESIGN.md`：新增每请求独立连接、同名短会话锁、锁内最新回放与命令/请求结果同事务，显式reliable-mysql模式及请求key。下一步在自有测试库完成V2迁移、可靠执行器与CLI/Boot协议，真实独立连接latch验证10领8/7和成功总量，用真实数据库trigger证明第二写失败同时回滚，核对同key原结果/不同命令冲突及旧单写者锁互斥。无锁/无事务反例只在隔离实验复现，不能把旧正确单写者入口说成已超发。执行 `./mvnw.cmd -B -Pmysql verify`、原workflow CLI/HTTP回归及新增可靠请求实测，再补本课教材、干净导出与新标签。
+先收口E08真实Git树archive复验、再次核对教材并生成不可重用的era-08标签，随后才进入E09。E09已先行记录Change Design；最小矛盾是本地事实提交后，外部副作用可能失败或重复。下一步在成功命令同事务保存Outbox，本地投递与消费去重各保留持久事实，隔离证明投递失败/重复可恢复，避免以Mock或只打印消息宣称可靠事件。E09真实源码落地后执行 `./mvnw.cmd -B -Pmysql verify` 与实际入口实验，再写最终教材结论。

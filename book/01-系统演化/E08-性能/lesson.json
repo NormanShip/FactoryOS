@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E08-MEASURED-HISTORY",
+  "stage": "E08",
+  "depends_on": ["E07"],
+  "status": "verified",
+  "code_ref": "era-08",
+  "entrypoint": "src/main/java/factoryos/web/HistoryController.java#history",
+  "reading_order": [
+    "experiments/history/HistoryQueryExperiment.java#experiment-flow",
+    "experiments/history/HistoryQueryExperiment.java#measured-query",
+    "experiments/history/run-experiment.ps1",
+    "reports/E08/query-measurements.json",
+    "src/main/java/factoryos/history/CommandKind.java#fromCommand",
+    "src/main/java/db/migration/V3__command_kind.java#getChecksum",
+    "src/main/java/db/migration/V3__command_kind.java#migrate",
+    "src/main/java/factoryos/history/HistoryQuery.java",
+    "src/main/java/factoryos/history/HistoryEntry.java",
+    "src/main/java/factoryos/history/HistoryPage.java",
+    "src/main/java/factoryos/persistence/JdbcHistoryQuery.java#page",
+    "src/main/java/factoryos/web/HistoryController.java#query",
+    "src/main/java/factoryos/web/HistoryController.java#history",
+    "src/main/java/factoryos/web/HistoryController.java#options",
+    "src/test/java/factoryos/history/HistoryRulesTest.java#everyCurrentSuccessfulMutationHasOneHistoryKind",
+    "src/test/java/factoryos/history/HistoryRulesTest.java#jsonPreservesSequencesBeyondJavaScriptIntegerPrecision",
+    "src/test/java/factoryos/persistence/JdbcHistoryQueryIT.java#keysetPagesSkipOtherKindsAndGapsWithoutDuplicatesOrLostRows",
+    "src/test/java/factoryos/persistence/JdbcHistoryQueryIT.java#fourActualBlockedReadersRejectAFifthAndRecoverAfterUnlock",
+    "src/test/java/factoryos/persistence/JdbcHistoryQueryIT.java#actualSqlFailuresReleaseConnectionsAndAllReaderSlots",
+    "src/test/java/factoryos/web/HistoryHttpIT.java#boundedPagesAreDisjointAndLaterWritesAreNotACrossPageSnapshot",
+    "src/test/java/factoryos/web/HistoryControllerTest.java#memoryAndFileReturnUnsupportedRatherThanFakeEmptyHistory",
+    "tools/verify_history_migration.py",
+    "fixtures/history-legacy-input.txt"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -q compile dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'",
+    "pwsh -NoProfile -File experiments/history/run-experiment.ps1 -OutputFile NEW_REPORT_JSON",
+    "python tools/verify_history_migration.py",
+    "python tools/verify_history_http.py --base-url http://127.0.0.1:8080",
+    "./mvnw.cmd -B -Pmysql verify",
+    "java -jar target/factoryos-0.1.0-web.jar --server.port=8080 --factoryos.store=reliable-mysql"
+  ],
+  "golden_input": "fixtures/history-legacy-input.txt",
+  "golden_output": "fixtures/history-legacy-output.txt",
+  "failure_cases": [
+    "unknown or repeated history parameters, invalid kind/cursor or page size are rejected",
+    "memory/file history is explicitly unsupported",
+    "history query capacity is bounded to four slots and resources release after failure",
+    "existing experiment output and table collisions do not overwrite prior evidence",
+    "production query returns at most one hundred entries with an exact next cursor"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09", "INV-10", "INV-11"],
+  "source_regions": [
+    {"path": "src/main/java/factoryos/persistence/JdbcHistoryQuery.java", "region": "bounded-history-page"}
+  ],
+  "change_design": "book/01-系统演化/E08-性能/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E08-性能/REVIEW.md",
+  "evidence": [
+    "reports/E08/query-experiment.json",
+    "reports/E08/query-measurements.json",
+    "reports/E08/legacy-seed.json",
+    "reports/E08/build-for-upgrade.json",
+    "reports/E08/legacy-upgrade.json",
+    "reports/E08/legacy-http.json",
+    "reports/E08/mysql.json",
+    "reports/E08/cli-workflow.json",
+    "reports/E08/tooling.json",
+    "reports/E08/book-final.json",
+    "book/01-系统演化/E08-性能/REVIEW.md"
+  ]
+}

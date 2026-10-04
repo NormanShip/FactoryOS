@@ -1,5 +1,6 @@
 package factoryos.persistence;
 
+import factoryos.history.CommandKind;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -72,8 +73,9 @@ public final class JdbcCommandStore implements CommandStore {
     public void append(String command) {
         validateCommand(command);
         try (PreparedStatement insert = connection.prepareStatement(
-                "INSERT INTO command_journal(command_text) VALUES (?)")) {
+                "INSERT INTO command_journal(command_text, command_kind) VALUES (?, ?)")) {
             insert.setString(1, command);
+            insert.setString(2, CommandKind.fromCommand(command).name());
             insert.setQueryTimeout(5);
             if (insert.executeUpdate() != 1) {
                 throw new StoreException("journal append affected unexpected rows");

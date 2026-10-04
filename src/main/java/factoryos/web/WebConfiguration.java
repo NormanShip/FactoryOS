@@ -6,6 +6,7 @@ import factoryos.persistence.CommandStore;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.JdbcCommandStore;
+import factoryos.persistence.JdbcHistoryQuery;
 import factoryos.persistence.JdbcRequestService;
 import factoryos.persistence.MemoryCommandStore;
 import java.nio.file.Path;
@@ -13,8 +14,12 @@ import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactor
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Condition;
+import org.springframework.context.annotation.ConditionContext;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.core.Ordered;
 import org.springframework.core.env.Environment;
+import org.springframework.core.type.AnnotatedTypeMetadata;
 
 /** 只在装配边界选择具体存储，不让领域对象查找Spring Context。 */
 @Configuration(proxyBeanMethods = false)
@@ -52,6 +57,23 @@ public class WebConfiguration {
         return new DatabaseSettings(environment.getProperty("factoryos.jdbc-url",
                 System.getenv("FACTORYOS_JDBC_URL")), System.getenv("FACTORYOS_JDBC_USER"),
                 System.getenv("FACTORYOS_JDBC_PASSWORD"));
+    }
+
+    /** 参数依赖使命令入口先完成迁移；只有真实MySQL模式提供历史，Context关闭查询入口。 */
+    @Bean(destroyMethod = "close")
+    @Conditional(MySqlHistoryCondition.class)
+    public JdbcHistoryQuery historyQuery(CommandExecutor commandExecutor, Environment environment) {
+        java.util.Objects.requireNonNull(commandExecutor, "commandExecutor");
+        return new JdbcHistoryQuery(databaseSettings(environment));
+    }
+
+    /** 两个显式数据库模式共用查询，不让memory/file装配假的空历史。 */
+    private static final class MySqlHistoryCondition implements Condition {
+        @Override
+        public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
+            String mode = context.getEnvironment().getProperty("factoryos.store", "memory");
+            return mode.equals("mysql") || mode.equals("reliable-mysql");
+        }
     }
 
     @Bean

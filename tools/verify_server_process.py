@@ -22,6 +22,7 @@ def main() -> None:
     parser.add_argument("--inspect-only", action="store_true")
     parser.add_argument("--workflow", action="store_true")
     parser.add_argument("--requests", action="store_true")
+    parser.add_argument("--http-check", default="tools/verify_http.py", help="A local HTTP verifier accepting --base-url")
     args = parser.parse_args()
     with socket.socket() as reservation:
         reservation.bind(("127.0.0.1", 0))
@@ -50,7 +51,7 @@ def main() -> None:
                 inspect.append("--workflow")
             if args.requests:
                 inspect.append("--requests")
-            subprocess.run([sys.executable, "tools/verify_http.py", "--base-url", f"http://127.0.0.1:{port}", *inspect],
+            subprocess.run([sys.executable, args.http_check, "--base-url", f"http://127.0.0.1:{port}", *inspect],
                            cwd=ROOT, check=True, timeout=60)
             print(f"PASS owned JVM {args.jar or args.main}; startup and actual HTTP exercised")
         finally:
