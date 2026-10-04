@@ -28,6 +28,11 @@ def main() -> int:
         for path in sorted(Path(folder).rglob("*")):
             if path.is_file():
                 sources[path.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for name in ("pom.xml", ".java-version", "mvnw", "mvnw.cmd", "run.ps1", "test.ps1",
+                 ".mvn/maven.config", ".mvn/wrapper/maven-wrapper.properties"):
+        path = Path(name)
+        if path.is_file():
+            sources[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", check=False, timeout=300)
     output = result.stdout + result.stderr

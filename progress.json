@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E02",
+  "next_stage": "E03",
   "stages": [
     {
       "id": "E00",
@@ -28,9 +28,15 @@
     },
     {
       "id": "E02",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-02",
+      "evidence": [
+        "reports/E02-VERIFICATION.md",
+        "reports/E02/maven-verify.json",
+        "reports/E02/packaged-cli.json",
+        "reports/E02/publication-fixed.json",
+        "book/01-系统演化/E02-工程化/REVIEW.md"
+      ]
     },
     {
       "id": "E03",

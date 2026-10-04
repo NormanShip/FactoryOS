@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E02-REPRODUCIBLE-ENGINEERING",
+  "stage": "E02",
+  "depends_on": [
+    "E01"
+  ],
+  "status": "verified",
+  "code_ref": "era-02",
+  "entrypoint": "src/main/java/factoryos/FactoryOS.java#main",
+  "reading_order": [
+    "pom.xml",
+    ".mvn/wrapper/maven-wrapper.properties",
+    "src/main/java/factoryos/FactoryOS.java#run",
+    "src/main/java/factoryos/ProductionTask.java#complete",
+    "src/main/java/factoryos/Inventory.java#requireCanIssue",
+    "src/test/java/factoryos/ObjectRulesTest.java#productionOverflowKeepsBothStocksAndTask",
+    "src/test/java/factoryos/CliContractTest.java#goldenFixtureMatchesExactly",
+    "src/test/java/factoryos/CliContractTest.java#readerFailurePropagatesInsteadOfBecomingBusinessRefusal",
+    "tools/verify_cli.py",
+    "tools/verify_book.py"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B verify",
+    "pwsh -NoProfile -File test.ps1",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt",
+    "Get-Content -LiteralPath fixtures/golden-input.txt -Encoding UTF8 | java -jar target/factoryos-0.1.0.jar",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/failures-input.txt"
+  ],
+  "golden_input": "fixtures/golden-input.txt",
+  "golden_output": "fixtures/golden-output.txt",
+  "failure_cases": [
+    "E00 CLI contract unchanged",
+    "E01 object rules retain state assertions in JUnit",
+    "CLI length and integer boundaries are rejected without state change",
+    "unexpected main arguments return exit one",
+    "Reader IOException propagates without becoming a business refusal"
+  ],
+  "invariants": [
+    "INV-01",
+    "INV-02",
+    "INV-03",
+    "INV-04",
+    "INV-05",
+    "INV-06",
+    "INV-07",
+    "INV-08"
+  ],
+  "source_regions": [
+    {
+      "path": "src/main/java/factoryos/ProductionTask.java",
+      "region": "production-complete"
+    },
+    {
+      "path": "src/test/java/factoryos/ObjectRulesTest.java",
+      "region": "production-rejection-test"
+    }
+  ],
+  "change_design": "book/01-系统演化/E02-工程化/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E02-工程化/REVIEW.md",
+  "evidence": [
+    "reports/E02/maven-verify.json",
+    "reports/E02/maven-verify.txt",
+    "reports/E02/packaged-cli.json",
+    "reports/E02/packaged-cli.txt",
+    "reports/E02/wrapper-generation.json",
+    "reports/E02/source-migration.json",
+    "reports/E02/mutation.json",
+    "book/01-系统演化/E02-工程化/REVIEW.md"
+  ]
+}

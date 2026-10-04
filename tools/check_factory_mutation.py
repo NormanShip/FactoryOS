@@ -63,7 +63,7 @@ def main() -> int:
     java, javac = shutil.which(args.java), shutil.which(args.javac)
     if java is None or javac is None:
         parser.error("--java and --javac must identify installed JDK executables")
-    source = ROOT / "src"
+    source = ROOT / "src" / "main" / "java"
     before = source_hashes(source)
     cases = scenarios()
     refusal = next(case for case in cases if case.name == "refusal_preserves_state")

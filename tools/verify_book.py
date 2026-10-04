@@ -93,10 +93,14 @@ def lesson_path(root: Path, reference: str) -> Path:
     if f"// region {symbol}" in text:
         extract_region(path, symbol)
         return path
-    # This intentionally checks a named declaration, not arbitrary call sites.
+    # JUnit permits package-visible tests. Require a return type and body so
+    # a same-named invocation (including `return method();`) is not a declaration.
     declarations = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.DOTALL)
-    method = (r"^\s*(?:public|protected|private)\s+"
-              r"(?:[\w$<>\[\],.?]+\s+)*" + re.escape(symbol) + r"\s*\(")
+    method = (r"^\s*(?:(?:public|protected|private|static|final|synchronized|"
+              r"abstract|native|strictfp|default)\s+)*"
+              r"(?!return\b|throw\b|new\b|yield\b)"
+              r"(?:[\w$<>\[\],.?]+\s+)+" + re.escape(symbol)
+              + r"\s*\([^;{}]*\)\s*(?:throws\s+[\w$.,\s]+)?\s*\{")
     if path.suffix != ".java" or not re.search(method, declarations, re.MULTILINE):
         raise ValidationError(f"Missing Java method or region: {reference}")
     return path

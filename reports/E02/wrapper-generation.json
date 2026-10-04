@@ -1,0 +1,47 @@
+{
+  "generationAttempts": [
+    {
+      "generationCommand": ".tools/apache-maven-3.9.16/bin/mvn.cmd -B -f .tools/wrapper-seed/pom.xml -Dmaven.repo.local=E:\\Code\\FactoryOs\\.tools\\m2 org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper -Dmaven=3.9.16 -Dtype=only-script",
+      "generationExitCode": 1,
+      "javaHome": "E:\\Code\\FactoryOs\\.tools\\jdk21\\jdk-21.0.12.1+1",
+      "mavenUserHome": "E:\\Code\\FactoryOs\\.tools\\maven-user",
+      "versionCheck": "NOT_RUN",
+      "scope": "official wrapper generation only; not business verify",
+      "generationStartedAt": "2026-10-04T08:40:08.5986155+08:00",
+      "generationFinishedAt": "2026-10-04T08:40:38.8011609+08:00"
+    },
+    {
+      "command": "mvn.cmd -B -f .tools/wrapper-seed/pom.xml '-Dmaven.repo.local=E:\\Code\\FactoryOs\\.tools\\m2' org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper '-Dmaven=3.9.16' '-Dtype=only-script'",
+      "exitCode": 0,
+      "startedAt": "2026-10-04T08:41:10.8214497+08:00",
+      "finishedAt": "2026-10-04T08:41:18.9564326+08:00"
+    }
+  ],
+  "generationExitCode": 0,
+  "javaHome": "E:\\Code\\FactoryOs\\.tools\\jdk21\\jdk-21.0.12.1+1",
+  "mavenUserHome": "E:\\Code\\FactoryOs\\.tools\\maven-user",
+  "versionCheck": {
+    "command": "mvnw.cmd -version '-Dmaven.repo.local=E:\\Code\\FactoryOs\\.tools\\m2'",
+    "exitCode": 0,
+    "output": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)\nMaven home: E:\\Code\\FactoryOs\\.tools\\maven-user\\wrapper\\dists\\apache-maven-3.9.16\\0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0\nJava version: 21.0.12.1, vendor: Eclipse Adoptium, runtime: E:\\Code\\FactoryOs\\.tools\\jdk21\\jdk-21.0.12.1+1\nDefault locale: zh_CN, platform encoding: UTF-8\nOS name: \"windows 11\", version: \"10.0\", arch: \"amd64\", family: \"windows\"",
+    "startedAt": "2026-10-04T08:42:06.1925603+08:00",
+    "finishedAt": "2026-10-04T08:42:23.6518512+08:00"
+  },
+  "scope": "official wrapper generation only; not business verify",
+  "wrapperFiles": [
+    {
+      "path": "mvnw",
+      "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+    },
+    {
+      "path": "mvnw.cmd",
+      "sha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c"
+    },
+    {
+      "path": ".mvn\\wrapper\\maven-wrapper.properties",
+      "sha256": "e58a938518cbdaff4dbde52a3bd06d739d8a7c02c7dd41b2e92a3979916f8c58"
+    }
+  ],
+  "distributionUrl": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip",
+  "distributionSha256Sum": "5af3b743dd8b876b5c45da33b676251e5f1687712644abb4ee519ca56e1d89ce"
+}

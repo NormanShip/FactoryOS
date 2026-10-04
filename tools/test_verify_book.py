@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from verify_book import ValidationError, validate_book
+from verify_book import ValidationError, lesson_path, validate_book
 
 
 class EraPublishingTest(unittest.TestCase):
@@ -95,6 +95,31 @@ class EraPublishingTest(unittest.TestCase):
         self.write_lesson()
         with self.assertRaisesRegex(ValidationError, "Missing Java method or region"):
             validate_book(self.root, {"E00"})
+
+    def test_accepts_package_visible_junit_and_static_methods(self) -> None:
+        self.write("src/QuantityTest.java", "final class QuantityTest {\n"
+                   "    @Test\n"
+                   "    void productionOverflowLeavesStateUnchanged()\n"
+                   "            throws IOException, IllegalStateException {\n"
+                   "        assertEquals(0, helper());\n"
+                   "    }\n"
+                   "    static final int helper() { return 0; }\n}\n")
+        for symbol in ("productionOverflowLeavesStateUnchanged", "helper"):
+            with self.subTest(symbol=symbol):
+                self.assertEqual(self.root / "src/QuantityTest.java",
+                                 lesson_path(self.root, f"src/QuantityTest.java#{symbol}"))
+
+    def test_same_named_calls_are_not_method_declarations(self) -> None:
+        self.write("src/QuantityTest.java", "final class QuantityTest {\n"
+                   "    public int caller() {\n"
+                   "        return productionOverflowLeavesStateUnchanged();\n"
+                   "    }\n"
+                   "    void anotherCaller() {\n"
+                   "        productionOverflowLeavesStateUnchanged();\n"
+                   "    }\n}\n")
+        with self.assertRaisesRegex(ValidationError, "Missing Java method or region"):
+            lesson_path(self.root,
+                        "src/QuantityTest.java#productionOverflowLeavesStateUnchanged")
 
 
 if __name__ == "__main__":

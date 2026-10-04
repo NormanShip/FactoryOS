@@ -178,9 +178,11 @@ def assert_cli_result(scenario: Scenario, result: subprocess.CompletedProcess[st
             raise AssertionError(f"Line {number}: expected {expected!r}, got {actual!r}")
 
 
-def run_scenario(scenario: Scenario, classes: Path, java: str) -> None:
+def run_scenario(scenario: Scenario, classes: Path, java: str, *, jar: bool = False) -> None:
+    command = [java, "-Dfile.encoding=UTF-8"]
+    command += ["-jar", str(classes)] if jar else ["-cp", str(classes), "factoryos.FactoryOS"]
     with tempfile.TemporaryDirectory(prefix="factoryos-cli-") as temporary:
-        result = subprocess.run([java, "-Dfile.encoding=UTF-8", "-cp", str(classes), "factoryos.FactoryOS"],
+        result = subprocess.run(command,
                                 cwd=temporary, input=scenario.commands, text=True, encoding="utf-8",
                                 capture_output=True, check=False, timeout=15)
     assert_cli_result(scenario, result)
@@ -188,11 +190,16 @@ def run_scenario(scenario: Scenario, classes: Path, java: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--classes", required=True, type=Path, help="Compiled FactoryOS classes directory")
+    target_group = parser.add_mutually_exclusive_group(required=True)
+    target_group.add_argument("--classes", type=Path, help="Compiled FactoryOS classes directory")
+    target_group.add_argument("--jar", type=Path, help="Executable FactoryOS JAR file")
     parser.add_argument("--java", default="java", help="Java executable (default: PATH java)")
     args = parser.parse_args()
-    classes = args.classes.resolve()
-    if not (classes / "factoryos" / "FactoryOS.class").is_file():
+    using_jar = args.jar is not None
+    target = (args.jar if using_jar else args.classes).resolve()
+    if using_jar and not target.is_file():
+        parser.error("--jar must identify an existing executable JAR file")
+    if not using_jar and not (target / "factoryos" / "FactoryOS.class").is_file():
         parser.error("--classes must contain factoryos/FactoryOS.class")
     java = shutil.which(args.java)
     if java is None:
@@ -201,7 +208,7 @@ def main() -> int:
     cases = scenarios()
     for scenario in cases:
         try:
-            run_scenario(scenario, classes, java)
+            run_scenario(scenario, target, java, jar=using_jar)
             print(f"PASS {scenario.name} ({', '.join(scenario.invariants)})")
         except (AssertionError, OSError, subprocess.TimeoutExpired) as error:
             failed += 1

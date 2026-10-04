@@ -9,3 +9,12 @@
 .editorconfig text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+*.xml text eol=lf
+*.pom text eol=lf
+*.properties text eol=lf
+*.config text eol=lf
+.java-version text eol=lf
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+# Raw command output and downloaded evidence keep their original whitespace.
+reports/** -whitespace

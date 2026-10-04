@@ -15,3 +15,4 @@ if (Test-Path -LiteralPath (Join-Path $localJdk 'bin/javac.exe')) {
 }
 & javac --version
 if ($LASTEXITCODE -ne 0) { throw 'A JDK 21 is required. Set JAVA_HOME and PATH for this session.' }
+$env:MAVEN_USER_HOME = Join-Path $projectRoot '.tools/maven-user'

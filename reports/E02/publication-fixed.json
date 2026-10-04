@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-10-04T00:51:47.343213+00:00",
+  "finished_utc": "2026-10-04T00:52:11.412296+00:00",
+  "cwd": "E:\\Code\\FactoryOs",
+  "command": [
+    "python",
+    "tools/verify_book.py",
+    "--pending",
+    "E02"
+  ],
+  "baseline_commit": "520648bb9cde1644e95f38caeee6e08db5a46e6c",
+  "working_source_sha256": {
+    "src/main/java/factoryos/Factory.java": "8efbd0da792ed81aa1b4c591167a228d103f4f7979dd4d93bef5af16d739b97b",
+    "src/main/java/factoryos/FactoryException.java": "c619d2c41de4c4c046b95a6e7af9242ab8fbea027406e0945688b0974e25d0cc",
+    "src/main/java/factoryos/FactoryOS.java": "cde31a76e27e7b32f1b27c08d06e955521cf0eaa769cdff3a8a92b1fe54a721c",
+    "src/main/java/factoryos/Identifiers.java": "e9aa5e1beb2cf34bcee8a53a0800aeca5ed9cabbd800c56fb851365603c3d844",
+    "src/main/java/factoryos/Inventory.java": "891a9c7706c54cffe4416fa2212152dcfee716803ef40ca1ad3b882e55de643d",
+    "src/main/java/factoryos/Material.java": "db239d984e84184876cc4e90ffe90a6df1033fdb54ea0a005bd1d2917f8ca5ce",
+    "src/main/java/factoryos/Pieces.java": "befe12eb949151d29e0df693a1038d8af3c72cc5a4147d5bddc3b37c09d45566",
+    "src/main/java/factoryos/ProductionTask.java": "5f0b3228f5acaf6cefa0fd1a3b2772584de787a0a3e91790827ab4afe93fb3b1",
+    "src/main/java/factoryos/PurchaseOrder.java": "2e96603691c6e1fdc43f9bdcb5caa730277db1cee179028975cd3886839b2f40",
+    "src/test/java/factoryos/CliContractTest.java": "400d4eeb5fbaeb53fa585218c77ba6d7492294db76c676f1c4ba06bb4c0b7a50",
+    "src/test/java/factoryos/ObjectRulesTest.java": "e8c8188d9a84f1a99b811ee3b377ffa21d7cc4e3f80b122c4a31d2d2eda1d385",
+    "fixtures/failures-input.txt": "3ac5bbf48b9add679a1fe544b71f96a5451c108a7315139d17aa6133aae5c490",
+    "fixtures/failures-output.txt": "6c83aab73c2c4004cf7079d0035e50f7a4176e9195b21e91a0bce2acd59784f0",
+    "fixtures/golden-input.txt": "73b7470235255728eb133e58408b4c4672cf90c8c352d699553c47340654b64f",
+    "fixtures/golden-output.txt": "8fad1792e3e71fa955721bef50f5b4119ddbcb5abb6cc9ccfc81af006917b504",
+    "pom.xml": "36161b20b390839a6b1036c89b5e0ecf69dd21b7c4e81415a609e65653935911",
+    ".java-version": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52",
+    "mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+    "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+    "run.ps1": "fbd2c66e43a412ebe4e4721baa85ccd6b280bf081a76e40dfc1fc4973984fc54",
+    "test.ps1": "85892217ee8735690e347f6227e1319ef7625b43d7309cd854efd4b8dc20c4ff",
+    ".mvn/maven.config": "010c835bb1fe9d34db871c7eb01e07296671ff444427ec38f398a85610d4dbf4",
+    ".mvn/wrapper/maven-wrapper.properties": "e58a938518cbdaff4dbde52a3bd06d739d8a7c02c7dd41b2e92a3979916f8c58"
+  },
+  "exit_code": 0,
+  "result": "PASS",
+  "output": "publication-fixed.txt"
+}

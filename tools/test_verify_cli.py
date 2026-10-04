@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
-from verify_cli import Scenario, assert_cli_result, lines, scenarios
+from verify_cli import Scenario, assert_cli_result, lines, run_scenario, scenarios
 
 
 class CliVerifierTest(unittest.TestCase):
@@ -78,6 +80,25 @@ class CliVerifierTest(unittest.TestCase):
                 self.assertEqual(command_count, len(case.expected_output.splitlines()))
                 has_error = any(line.startswith("ERROR ") for line in case.expected_output.splitlines())
                 self.assertEqual(has_error, case.exit_code == 1)
+
+    def test_classes_execution_keeps_existing_entry_point(self) -> None:
+        scenario = Scenario("classes", "stock WOOD\n", "STOCK WOOD 80\n", 0, ())
+        classes = Path("compiled classes")
+        with patch("verify_cli.subprocess.run", return_value=self.result("STOCK WOOD 80\n")) as run:
+            run_scenario(scenario, classes, "java")
+        self.assertEqual(["java", "-Dfile.encoding=UTF-8", "-cp", str(classes), "factoryos.FactoryOS"],
+                         run.call_args.args[0])
+        self.assertEqual(scenario.commands, run.call_args.kwargs["input"])
+        self.assertFalse(run.call_args.kwargs["check"])
+
+    def test_jar_execution_checks_same_contract_without_classpath_entry(self) -> None:
+        scenario = Scenario("jar", "stock WOOD\n", "STOCK WOOD 80\n", 0, ())
+        jar = Path("executable jar.jar")
+        with patch("verify_cli.subprocess.run", return_value=self.result("STOCK WOOD 79\n")) as run:
+            with self.assertRaisesRegex(AssertionError, "Line 1"):
+                run_scenario(scenario, jar, "java", jar=True)
+        self.assertEqual(["java", "-Dfile.encoding=UTF-8", "-jar", str(jar)], run.call_args.args[0])
+        self.assertEqual(scenario.commands, run.call_args.kwargs["input"])
 
 
 if __name__ == "__main__":
