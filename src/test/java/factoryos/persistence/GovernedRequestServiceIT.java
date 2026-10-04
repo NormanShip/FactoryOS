@@ -1,5 +1,8 @@
 package factoryos.persistence;
 
+import factoryos.application.CommandRequest;
+import factoryos.application.RequestResult;
+import factoryos.application.port.StoreException;
 import static factoryos.persistence.GovernedDatabaseTestSupport.clear;
 import static factoryos.persistence.GovernedDatabaseTestSupport.count;
 import static factoryos.persistence.GovernedDatabaseTestSupport.scalar;
@@ -8,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import factoryos.governance.AccessException;
 import factoryos.governance.Actor;
 import factoryos.governance.Role;

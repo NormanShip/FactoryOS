@@ -1,6 +1,8 @@
 package factoryos.persistence;
 
-import factoryos.FactoryException;
+import factoryos.application.port.StoreException;
+import factoryos.domain.FactoryException;
+import factoryos.application.port.HistoryReader;
 import factoryos.history.CommandKind;
 import factoryos.history.HistoryEntry;
 import factoryos.history.HistoryPage;
@@ -16,7 +18,7 @@ import java.util.Objects;
 import java.util.concurrent.Semaphore;
 
 /** 单次短连接的历史页；四个slot之外立即拒绝，不排无界队列或取得业务写锁。 */
-public final class JdbcHistoryQuery implements AutoCloseable {
+public final class JdbcHistoryQuery implements HistoryReader, AutoCloseable {
     private final DatabaseSettings settings;
     private final Semaphore slots = new Semaphore(4);
     private volatile boolean closed;
@@ -31,6 +33,7 @@ public final class JdbcHistoryQuery implements AutoCloseable {
     }
 
     // region bounded-history-page
+    @Override
     public HistoryPage page(HistoryQuery query) {
         if (query == null) {
             throw new FactoryException(FactoryException.Code.INVALID_INPUT, "history query is required");

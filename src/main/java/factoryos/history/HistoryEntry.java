@@ -1,6 +1,6 @@
 package factoryos.history;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 
 /** 序号以十进制字符串输出，避免浏览器把BIGINT转换成不精确的浮点数。 */
 public record HistoryEntry(String sequence, CommandKind kind, String command) {

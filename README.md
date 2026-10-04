@@ -1,6 +1,6 @@
 # FactoryOS：从命令行到可验证工程
 
-当前已实现 E00—E10 十一个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL持久化、Servlet HTTP、Boot装配、显式受控审批/领料/质检/返工、可靠MySQL请求事务/并发/幂等、有界历史分页，以及可恢复本地完工Outbox与收件去重。`era-09`为`44061c362d5bfb44a511b05e1f44dff1506fd757`；E10身份/审计/恢复已通过真实运行，正在完成干净导出发布门。库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
+当前已完成 E00—E11 十二个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL持久化、Servlet HTTP、Boot装配、显式受控审批/领料/质检/返工、可靠MySQL请求事务/并发/幂等、有界历史分页，以及可恢复本地完工Outbox与收件去重。`era-09`为`44061c362d5bfb44a511b05e1f44dff1506fd757`；E10治理与E11模块边界均已通过真实执行、阅读与干净导出验收。库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
 
 ## 从哪里阅读
 
@@ -18,8 +18,10 @@
 | E07 可靠性 | [事务、并发与持久幂等](book/01-系统演化/E07-可靠性/README.md) | `era-07` |
 | E08 性能 | [实测与有界历史分页](book/01-系统演化/E08-性能/README.md) | `era-08` |
 | E09 事件 | [完工事实与可恢复收件](book/01-系统演化/E09-事件/README.md) | `era-09` |
+| E10 治理 | [身份、审计与恢复](book/01-系统演化/E10-治理/README.md) | `era-10` |
+| E11 模块化 | [边界与数据所有权](book/01-系统演化/E11-模块化/README.md) | `era-11` |
 
-每课包含实际阅读符号、Change Design、正常与失败样例、练习/答案及独立阅读审查。当前源码在 `src/main/java/factoryos/`，从 `FactoryOS.main` → `run` → 命令解析 → 具体库存/单据动作读取。
+每课包含实际阅读符号、Change Design、正常与失败样例、练习/答案及独立阅读审查。当前源码在 `src/main/java/factoryos/`，从 `FactoryOS.main` → `run` → `application.Commands` → `domain` 库存/单据动作读取。
 
 ## 运行与验证
 
@@ -71,3 +73,5 @@ E09实际通过125单元、47真实MySQL集成、14CLI及五个fresh JVM创建/�
 输入ZIP和解压目录原样保留。实际使用的是包内已注明来源的提炼约束，没有取得缺失原稿正文，见 [工作区决定](docs/09-WORKSPACE-DECISIONS.md)。`SHA256SUMS.txt` 只属于输入包与初始Git基线。原包脚本遇到签名策略时采用显式javac/java验证，不改系统策略。
 
 E10治理入口使用显式governed-mysql，三个私有token固定viewer/operator/manager身份；受控单据审批、同key身份归属与共同事务审计已验证。140单元、69真实MySQL、14CLI、最小权限runtime HTTP/新JVM恢复，以及六表真实备份与全新恢复库比较和功能恢复通过。运行完整MySQL检查还需独立runtime/migration账号与token环境，见 tools/GOVERNANCE-OPERATIONS.md 和 reports/E10-VERIFICATION.md；默认内存入口保持可独立运行。
+
+E11的实际compiled依赖图与生产SQL归属均通过；真实临时编译禁止JDBC边会被拒绝。140单元/69MySQL/14CLI、46工具测试、五个事件JVM、治理读取/重启、V3历史指纹与恢复库保护、Git archive重新构建已通过，见 [E11验证](reports/E11-VERIFICATION.md)。默认保持单Maven模块化单体，E12随后仅拆独立收件实验。

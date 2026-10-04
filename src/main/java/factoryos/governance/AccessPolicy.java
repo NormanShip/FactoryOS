@@ -1,6 +1,6 @@
 package factoryos.governance;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 
 /** 唯一动作权限表；领域仍负责数量、引用、库存和单据状态。 */
 public final class AccessPolicy {

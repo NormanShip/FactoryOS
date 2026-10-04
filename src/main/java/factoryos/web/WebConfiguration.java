@@ -1,9 +1,9 @@
 package factoryos.web;
 
-import factoryos.FactoryApplication;
-import factoryos.CommandExecutor;
+import factoryos.application.FactoryApplication;
+import factoryos.application.port.CommandExecutor;
 import factoryos.governance.TokenAuthenticator;
-import factoryos.persistence.CommandStore;
+import factoryos.application.port.CommandStore;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.JdbcCommandStore;

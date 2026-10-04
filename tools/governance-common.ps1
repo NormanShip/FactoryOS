@@ -207,7 +207,7 @@ function Set-SnapshotEnvironment([object]$Configuration, [string]$Role) {
 function Invoke-Snapshot([string]$OutputPath) {
     $output = Assert-OwnedPath $OutputPath
     $classes = Join-Path $script:GovernanceWorkspace 'target/classes'
-    if (!(Test-Path -LiteralPath (Join-Path $classes 'factoryos/governance/DatabaseSnapshotCli.class'))) {
+    if (!(Test-Path -LiteralPath (Join-Path $classes 'factoryos/operations/DatabaseSnapshotCli.class'))) {
         throw 'Compile the current snapshot helper before backup; this tool does not run Maven.'
     }
     $classpathFile = Join-Path $script:GovernanceWorkspace 'target/classpath.txt'
@@ -230,7 +230,7 @@ function Invoke-Snapshot([string]$OutputPath) {
         $resolvedDependencies = Join-Path $dependencyDirectory '*'
     }
     $classpath = $classes + [IO.Path]::PathSeparator + $resolvedDependencies
-    $summary = & java '-Dfile.encoding=UTF-8' -cp $classpath factoryos.governance.DatabaseSnapshotCli $output
+    $summary = & java '-Dfile.encoding=UTF-8' -cp $classpath factoryos.operations.DatabaseSnapshotCli $output
     if ($LASTEXITCODE -ne 0) { throw 'Canonical database snapshot failed.' }
     Write-Host ($summary -join [Environment]::NewLine)
     return Get-Content -Raw -LiteralPath $output | ConvertFrom-Json

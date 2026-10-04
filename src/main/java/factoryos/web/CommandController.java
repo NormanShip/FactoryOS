@@ -1,12 +1,12 @@
 package factoryos.web;
 
-import factoryos.CommandExecutor;
-import factoryos.FactoryException;
+import factoryos.application.port.CommandExecutor;
+import factoryos.domain.FactoryException;
 import factoryos.governance.AccessException;
 import factoryos.governance.Actor;
 import factoryos.governance.TokenAuthenticator;
 import factoryos.http.HttpPayload;
-import factoryos.persistence.StoreException;
+import factoryos.application.port.StoreException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

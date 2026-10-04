@@ -1,5 +1,6 @@
 package factoryos.persistence;
 
+import factoryos.application.port.StoreException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;

@@ -12,6 +12,8 @@ try {
     Pop-Location
 }
 $classes = Join-Path $PSScriptRoot 'target/classes'
+& python (Join-Path $PSScriptRoot 'tools/verify_architecture.py') --classes $classes --report (Join-Path $PSScriptRoot 'target/architecture.json')
+if ($LASTEXITCODE -ne 0) { throw "Architecture boundaries failed: $LASTEXITCODE" }
 & python (Join-Path $PSScriptRoot 'tools/verify_cli.py') --classes $classes
 if ($LASTEXITCODE -ne 0) { throw "CLI contract failed: $LASTEXITCODE" }
 $bookArguments = @()

@@ -1,6 +1,6 @@
 package factoryos.history;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import java.util.List;
 
 /** nextAfter为最后返回序号；null明确表示本次读取没有再一条匹配事实。 */

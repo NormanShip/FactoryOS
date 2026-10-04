@@ -9,7 +9,7 @@ import factoryos.FactoryOS;
 import factoryos.http.ServletServer;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.JdbcRequestService;
-import factoryos.persistence.StoreException;
+import factoryos.application.port.StoreException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

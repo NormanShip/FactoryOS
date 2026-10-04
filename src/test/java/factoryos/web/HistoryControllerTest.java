@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import factoryos.history.CommandKind;
 import factoryos.history.HistoryQuery;
 import factoryos.persistence.JdbcHistoryQuery;

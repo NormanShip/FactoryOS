@@ -1,5 +1,9 @@
 package factoryos;
 
+import factoryos.application.FactoryApplication;
+import factoryos.application.FactoryReplay;
+import factoryos.application.port.StoreException;
+import factoryos.domain.FactoryException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -51,7 +55,7 @@ final class ReliableEntryTest {
     void replayRejectsCorruptCommandLinesInsteadOfTreatingNewlinesAsTokenSeparators() {
         for (String command : List.of("material\nadd\nWOOD\nRAW", "material add WOOD RAW\r",
                 " ", "x".repeat(513), "material add \uD800 RAW")) {
-            assertThrows(factoryos.persistence.StoreException.class,
+            assertThrows(factoryos.application.port.StoreException.class,
                     () -> FactoryReplay.restore(List.of(command)));
         }
     }

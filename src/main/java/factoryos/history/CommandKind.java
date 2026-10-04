@@ -1,6 +1,6 @@
 package factoryos.history;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 
 /** 已成功变更的筛选元数据；分类不重新决定业务，也不改写原命令。 */
 public enum CommandKind {

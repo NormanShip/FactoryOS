@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

@@ -24,6 +24,7 @@ def main() -> int:
     parser.add_argument("--ref", required=True)
     parser.add_argument("--maven", action="store_true")
     parser.add_argument("--mysql", action="store_true", help="Run mandatory real database integration profile")
+    parser.add_argument("--architecture", action="store_true", help="Check actual compiled module and SQL ownership boundaries")
     parser.add_argument("--repo", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -41,6 +42,8 @@ def main() -> int:
                 command.insert(-1, f"-Dmaven.repo.local={args.repo.resolve()}")
             checked(command, clean)
             classes = clean / "target/classes"
+            if args.architecture:
+                checked([sys.executable, "tools/verify_architecture.py", "--report", "target/architecture.json"], clean)
         else:
             classes = clean / "out/classes"
             classes.mkdir(parents=True)

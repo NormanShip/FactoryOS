@@ -1,6 +1,6 @@
 package factoryos.events;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 
 /** 正常完成的一批投递；部分失败会抛异常，已确认前项仍保留。 */
 public record DispatchResult(int loaded, int recorded, int duplicates, int acknowledged) {

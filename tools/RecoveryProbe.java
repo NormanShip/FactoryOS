@@ -1,7 +1,7 @@
-import factoryos.ProductionCompleted;
+import factoryos.domain.ProductionCompleted;
 import factoryos.events.DispatchResult;
-import factoryos.events.JdbcCompletionConsumer;
-import factoryos.events.OutboxDispatcher;
+import factoryos.persistence.events.JdbcCompletionConsumer;
+import factoryos.persistence.events.OutboxDispatcher;
 import factoryos.events.OutboxEvent;
 import factoryos.events.ReceiptResult;
 import factoryos.governance.Actor;

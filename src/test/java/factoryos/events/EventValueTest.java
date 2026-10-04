@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import factoryos.CommandOutcome;
-import factoryos.FactoryException;
-import factoryos.ProductionCompleted;
+import factoryos.application.CommandOutcome;
+import factoryos.domain.FactoryException;
+import factoryos.domain.ProductionCompleted;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 

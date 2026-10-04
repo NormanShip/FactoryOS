@@ -1,0 +1,1 @@
+PASS architecture: 0 violations; report=reports\E11\architecture-current-detail.json

@@ -1,7 +1,7 @@
 package factoryos.http;
 
-import factoryos.CommandExecutor;
-import factoryos.FactoryException;
+import factoryos.application.port.CommandExecutor;
+import factoryos.domain.FactoryException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

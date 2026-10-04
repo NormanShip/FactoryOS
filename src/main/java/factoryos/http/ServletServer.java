@@ -1,7 +1,7 @@
 package factoryos.http;
 
-import factoryos.FactoryApplication;
-import factoryos.CommandExecutor;
+import factoryos.application.FactoryApplication;
+import factoryos.application.port.CommandExecutor;
 import factoryos.persistence.MemoryCommandStore;
 import java.io.IOException;
 import java.nio.file.Files;

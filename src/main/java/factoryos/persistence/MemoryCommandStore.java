@@ -1,5 +1,7 @@
 package factoryos.persistence;
 
+import factoryos.application.port.CommandStore;
+import factoryos.application.port.StoreException;
 import java.util.ArrayList;
 import java.util.List;
 

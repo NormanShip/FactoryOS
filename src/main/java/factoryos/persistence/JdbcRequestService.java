@@ -1,11 +1,14 @@
 package factoryos.persistence;
 
-import factoryos.CommandExecutor;
-import factoryos.CommandOutcome;
-import factoryos.ProductionCompleted;
-import factoryos.FactoryException;
-import factoryos.FactoryOS;
-import factoryos.FactoryReplay;
+import factoryos.application.CommandRequest;
+import factoryos.application.Commands;
+import factoryos.application.RequestResult;
+import factoryos.application.port.StoreException;
+import factoryos.application.port.CommandExecutor;
+import factoryos.application.CommandOutcome;
+import factoryos.domain.ProductionCompleted;
+import factoryos.domain.FactoryException;
+import factoryos.application.FactoryReplay;
 import factoryos.history.CommandKind;
 import factoryos.governance.AccessException;
 import factoryos.governance.AccessPolicy;
@@ -125,7 +128,7 @@ public final class JdbcRequestService implements CommandExecutor {
                     if (confirmedRefusal == null) {
                         boolean retry = result != null;
                         if (!retry) {
-                            FactoryOS factory = FactoryReplay.restore(loadCommands(connection));
+                            Commands factory = FactoryReplay.restore(loadCommands(connection));
                             Decision decision = decide(factory, request.command());
                             result = decision.result();
                             if (result.code() == null && result.result().startsWith("OK ")) {
@@ -182,7 +185,7 @@ public final class JdbcRequestService implements CommandExecutor {
     }
     // endregion reliable-request
 
-    private static Decision decide(FactoryOS factory, String command) {
+    private static Decision decide(Commands factory, String command) {
         try {
             CommandOutcome outcome = factory.executeWithOutcome(command);
             return new Decision(RequestResult.success(outcome.result()), outcome.productionCompleted());

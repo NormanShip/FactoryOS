@@ -1,0 +1,6540 @@
+{
+  "capturedAt": "2026-10-04T06:38:14.284030+00:00",
+  "mode": "BASELINE",
+  "blindSpots": [
+    "jdeps cannot resolve reflection/string loading or runtime plugins; Class.forName in project source is rejected",
+    "SQL guard supports current literal/concatenated SQL, not arbitrary Java data flow or a complete SQL grammar",
+    "one exact snapshot dynamic SELECT is inspected separately; database grants/real behavior tests remain necessary",
+    "external framework jars are not recursively scanned; declared project edges are retained even when artifact is not found",
+    "package visibility and this verifier are not a JVM/process security boundary"
+  ],
+  "graphInput": {
+    "path": "reports\\E11\\baseline-jdeps-utf8.txt",
+    "sha256": "bf5e3136ee48cb2df4e04aba28b49886a3bb718596e7e6837d0c9c0d8396bd81"
+  },
+  "rawDependencies": [
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "db.migration.V3__command_kind$Classification",
+      "artifact": "classes"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.io.InputStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.lang.Integer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.sql.Statement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "java.util.zip.CRC32",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "org.flywaydb.core.api.FlywayException",
+      "artifact": "not found"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "org.flywaydb.core.api.migration.BaseJavaMigration",
+      "artifact": "not found"
+    },
+    {
+      "source": "db.migration.V3__command_kind",
+      "target": "org.flywaydb.core.api.migration.Context",
+      "artifact": "not found"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "db.migration.V3__command_kind",
+      "artifact": "classes"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "db.migration.V3__command_kind$Classification",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.governance.AccessException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.governance.Actor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "java.lang.AutoCloseable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandExecutor",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.CommandOutcome",
+      "target": "java.util.Optional",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.Identifiers",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.Inventory",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.Material",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.Material$Kind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.ProductionTask",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "factoryos.PurchaseOrder",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.util.LinkedHashMap",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Factory",
+      "target": "java.util.Map",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.FactoryOS",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.FactoryReplay",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "java.lang.RuntimeException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryApplication",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryException",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException$Code",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryException$Code",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException$Code",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException$Code",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryException$Code",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.CommandOutcome",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Factory",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.FactoryApplication",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Identifiers",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Material",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Material$Kind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Pieces",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionTask",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionTask$QualityResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionTask$Status",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.PurchaseOrder",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.PurchaseOrder$Status",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.events.DispatchResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.events.OutboxDispatcher",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.persistence.FileCommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.persistence.JdbcCommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.persistence.JdbcRequestService",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.BufferedReader",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.InputStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.InputStreamReader",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.OutputStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.OutputStreamWriter",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.PrintStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.PrintWriter",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.Reader",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.io.Writer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.Integer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.NumberFormatException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.nio.file.Path",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryOS",
+      "target": "java.util.function.Function",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "factoryos.FactoryOS",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.nio.charset.CharsetEncoder",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.FactoryReplay",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Identifiers",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Identifiers",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Identifiers",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Identifiers",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "factoryos.Material",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "factoryos.Pieces",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Inventory",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "factoryos.Identifiers",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "factoryos.Material$Kind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material$Kind",
+      "target": "factoryos.Material",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Material$Kind",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material$Kind",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material$Kind",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Material$Kind",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Pieces",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Pieces",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.Pieces",
+      "target": "java.lang.ArithmeticException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Pieces",
+      "target": "java.lang.Math",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Pieces",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.Pieces",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "factoryos.Identifiers",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "factoryos.Pieces",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionCompleted",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Identifiers",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Inventory",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Material",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Material$Kind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Pieces",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.ProductionTask$QualityResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.ProductionTask$Status",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$QualityResult",
+      "target": "factoryos.ProductionTask",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask$QualityResult",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$QualityResult",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$QualityResult",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$QualityResult",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$Status",
+      "target": "factoryos.ProductionTask",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.ProductionTask$Status",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$Status",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$Status",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.ProductionTask$Status",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Identifiers",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Inventory",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Material",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Material$Kind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Pieces",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.PurchaseOrder$Status",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder$Status",
+      "target": "factoryos.PurchaseOrder",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.PurchaseOrder$Status",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder$Status",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder$Status",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.PurchaseOrder$Status",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.DispatchResult",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.events.OutboxEvent",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.events.ReceiptResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.DriverManager",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.events.DispatchResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.events.JdbcCompletionConsumer",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.events.OutboxEvent",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.events.ReceiptResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.DriverManager",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.Timestamp",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.OutboxEvent",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.ReceiptResult",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.ReceiptResult",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.ReceiptResult",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.events.ReceiptResult",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessException",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessException",
+      "target": "java.lang.RuntimeException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessException",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.governance.AccessException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.governance.AccessPolicy$Permission",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.governance.Actor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.governance.Role",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy$Permission",
+      "target": "factoryos.governance.AccessPolicy",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy$Permission",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy$Permission",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy$Permission",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.AccessPolicy$Permission",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "factoryos.governance.Role",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Actor",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "com.fasterxml.jackson.databind.ObjectMapper",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "com.fasterxml.jackson.databind.ObjectWriter",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.io.PrintStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.Exception",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.Iterable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.Short",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.Files",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.LinkOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.OpenOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.Path",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.StandardOpenOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.security.MessageDigest",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.security.NoSuchAlgorithmException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.DatabaseMetaData",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.DriverManager",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.ResultSetMetaData",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.Statement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.Types",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.Base64",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.Base64$Encoder",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.Collections",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.HexFormat",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.Map",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.TreeMap",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.function.Function",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.util.stream.Stream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "factoryos.governance.DatabaseSnapshotCli",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "factoryos.governance.DatabaseSnapshotCli",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$DatabaseSnapshot",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "factoryos.governance.DatabaseSnapshotCli",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableContent",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "factoryos.governance.DatabaseSnapshotCli",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "factoryos.governance.DatabaseSnapshotCli$ColumnSnapshot",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.DatabaseSnapshotCli$TableSnapshot",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Role",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Role",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Role",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.Role",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "factoryos.governance.AccessException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "factoryos.governance.Actor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "factoryos.governance.Role",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.security.MessageDigest",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.governance.TokenAuthenticator",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.CommandKind",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.Long",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.NumberFormatException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryEntry",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "factoryos.history.HistoryEntry",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.Long",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.util.function.Predicate",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryPage",
+      "target": "java.util.stream.Stream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.history.HistoryQuery",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.http.HttpPayload",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.http.HttpPayload$Outcome",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.http.HttpPayload$Response",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "jakarta.servlet.ServletInputStream",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "jakarta.servlet.ServletOutputStream",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "jakarta.servlet.http.HttpServlet",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "jakarta.servlet.http.HttpServletRequest",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "jakarta.servlet.http.HttpServletResponse",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.util.Collections",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.util.Enumeration",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.CommandServlet",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.core.JsonFactory",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.core.JsonProcessingException",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.core.StreamReadConstraints",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.core.StreamReadConstraints$Builder",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.core.StreamReadFeature",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.core.TSFBuilder",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.databind.DeserializationFeature",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.databind.JsonNode",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "com.fasterxml.jackson.databind.ObjectMapper",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.http.HttpPayload$1",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.http.HttpPayload$Outcome",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.http.HttpPayload$Response",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.lang.MatchException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.ByteBuffer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.CharBuffer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.charset.CharacterCodingException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.charset.CharsetDecoder",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.charset.CodingErrorAction",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "factoryos.http.HttpPayload",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "java.lang.NoSuchFieldError",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "factoryos.http.HttpPayload",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "factoryos.http.HttpPayload$Response",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Outcome",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "factoryos.http.HttpPayload",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.HttpPayload$Response",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.FactoryApplication",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.http.CommandServlet",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.persistence.MemoryCommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "jakarta.servlet.Servlet",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.io.PrintStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.AutoCloseable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.ClassLoader",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.Exception",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.Integer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.RuntimeException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.nio.file.FileVisitOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.nio.file.Files",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.nio.file.Path",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.nio.file.attribute.FileAttribute",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.util.Comparator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "java.util.stream.Stream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "org.apache.catalina.Context",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "org.apache.catalina.LifecycleException",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "org.apache.catalina.Server",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "org.apache.catalina.Wrapper",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "org.apache.catalina.connector.Connector",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.http.ServletServer",
+      "target": "org.apache.catalina.startup.Tomcat",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.nio.charset.CharsetEncoder",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandStore",
+      "target": "java.lang.AutoCloseable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandStore",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandStore",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.CommandStore",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.Integer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.Iterable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.LinkedHashMap",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.Map",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.Map$Entry",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.Set",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.function.Function",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.regex.Matcher",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.regex.Pattern",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.DatabaseSettings",
+      "target": "java.util.stream.Stream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.Exception",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.Iterable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.ByteBuffer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.CharBuffer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.channels.FileChannel",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.channels.FileLock",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.channels.OverlappingFileLockException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.charset.CharacterCodingException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.charset.CharsetDecoder",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.charset.CharsetEncoder",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.charset.CodingErrorAction",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.CopyOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.Files",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.LinkOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.OpenOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.Path",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.StandardCopyOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.StandardOpenOption",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.nio.file.attribute.FileAttribute",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.FileCommandStore",
+      "target": "java.util.stream.Stream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.lang.Exception",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.sql.DriverManager",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcCommandStore",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.history.HistoryEntry",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.history.HistoryPage",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.history.HistoryQuery",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.AutoCloseable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.Exception",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.Long",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.sql.DriverManager",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "java.util.concurrent.Semaphore",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.CommandOutcome",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryOS",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryReplay",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.governance.AccessException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.governance.AccessPolicy",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.governance.Actor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.governance.Role",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.CommandRequest",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.JdbcRequestService$Decision",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.RequestResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.lang.RuntimeException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.sql.Connection",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.sql.DriverManager",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.sql.PreparedStatement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.sql.ResultSet",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.sql.SQLException",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.sql.Statement",
+      "artifact": "java.sql"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.util.Optional",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "java.util.UUID",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "factoryos.ProductionCompleted",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "factoryos.persistence.JdbcRequestService",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "factoryos.persistence.RequestResult",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "java.util.Optional",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "java.lang.CharSequence",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "java.util.Collection",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MemoryCommandStore",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "java.io.PrintStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.MigrationTool",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.Record",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.invoke.TypeDescriptor",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.lang.runtime.ObjectMethods",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.RequestResult",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.Flyway",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.FlywayException",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.MigrationInfo",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.MigrationInfoService",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.MigrationState",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.configuration.FluentConfiguration",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.output.MigrateResult",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap",
+      "target": "org.flywaydb.core.api.output.ValidateResult",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap$Mode",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap$Mode",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap$Mode",
+      "target": "java.lang.Enum",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap$Mode",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.SchemaBootstrap$Mode",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.StoreException",
+      "target": "java.lang.RuntimeException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.StoreException",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.persistence.StoreException",
+      "target": "java.lang.Throwable",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.governance.AccessException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.governance.Actor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.governance.TokenAuthenticator",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.http.HttpPayload",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.http.HttpPayload$Outcome",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.http.HttpPayload$Response",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "jakarta.servlet.ServletInputStream",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "jakarta.servlet.http.HttpServletRequest",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.util.Collections",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.util.Enumeration",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "java.util.Optional",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.beans.factory.annotation.Autowired",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.http.HttpHeaders",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.http.MediaType",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.http.ResponseEntity",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.http.ResponseEntity$BodyBuilder",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.http.ResponseEntity$HeadersBuilder",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.web.bind.annotation.RequestMapping",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.CommandController",
+      "target": "org.springframework.web.bind.annotation.RestController",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.io.PrintStream",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.Boolean",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.Class",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.Integer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.lang.invoke.StringConcatFactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.util.Map",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.boot.SpringApplication",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.boot.autoconfigure.SpringBootApplication",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.boot.web.server.WebServer",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.context.ApplicationContextInitializer",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.context.ConfigurableApplicationContext",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.core.env.ConfigurableEnvironment",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.core.env.MapPropertySource",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.core.env.MutablePropertySources",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.FactoryWeb",
+      "target": "org.springframework.core.env.PropertySource",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "com.fasterxml.jackson.databind.ObjectMapper",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.FactoryException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.FactoryException$Code",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.governance.AccessException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.governance.Actor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.governance.TokenAuthenticator",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.history.CommandKind",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.history.HistoryPage",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.history.HistoryQuery",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.http.HttpPayload",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.http.HttpPayload$Outcome",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.http.HttpPayload$Response",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.persistence.JdbcHistoryQuery",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.persistence.StoreException",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "jakarta.servlet.http.HttpServletRequest",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.io.IOException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.lang.Integer",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.lang.Long",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.nio.charset.Charset",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.nio.charset.StandardCharsets",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.ArrayList",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Collections",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Enumeration",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Iterator",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.List",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Map",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Map$Entry",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Optional",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "java.util.Set",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.beans.factory.annotation.Autowired",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.http.HttpHeaders",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.http.MediaType",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.http.ResponseEntity",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.http.ResponseEntity$BodyBuilder",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.http.ResponseEntity$HeadersBuilder",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.web.bind.annotation.RequestMapping",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.HistoryController",
+      "target": "org.springframework.web.bind.annotation.RestController",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.CommandExecutor",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.FactoryApplication",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.governance.TokenAuthenticator",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.CommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.FileCommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.JdbcCommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.JdbcHistoryQuery",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.JdbcRequestService",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.MemoryCommandStore",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.web.WebConfiguration$GovernedCondition",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.IllegalStateException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.System",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.nio.file.Path",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.util.Objects",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.util.Optional",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "java.util.function.Supplier",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "org.springframework.boot.web.server.WebServerFactoryCustomizer",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "org.springframework.context.annotation.Bean",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "org.springframework.context.annotation.Conditional",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "org.springframework.context.annotation.Configuration",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration",
+      "target": "org.springframework.core.env.Environment",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "factoryos.web.WebConfiguration",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "org.springframework.context.annotation.Condition",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "org.springframework.context.annotation.ConditionContext",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "org.springframework.core.env.Environment",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$GovernedCondition",
+      "target": "org.springframework.core.type.AnnotatedTypeMetadata",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "factoryos.web.WebConfiguration",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.IllegalArgumentException",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.invoke.CallSite",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.invoke.LambdaMetafactory",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.invoke.MethodHandle",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.invoke.MethodHandles",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.invoke.MethodHandles$Lookup",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "java.lang.invoke.MethodType",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "org.apache.catalina.connector.Connector",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "org.springframework.boot.web.embedded.tomcat.TomcatConnectorCustomizer",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "org.springframework.boot.web.server.WebServerFactory",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "org.springframework.boot.web.server.WebServerFactoryCustomizer",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$LocalTomcatCustomizer",
+      "target": "org.springframework.core.Ordered",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "factoryos.web.WebConfiguration",
+      "artifact": "classes"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "java.lang.Object",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "java.lang.String",
+      "artifact": "java.base"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "org.springframework.context.annotation.Condition",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "org.springframework.context.annotation.ConditionContext",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "org.springframework.core.env.Environment",
+      "artifact": "not found"
+    },
+    {
+      "source": "factoryos.web.WebConfiguration$MySqlHistoryCondition",
+      "target": "org.springframework.core.type.AnnotatedTypeMetadata",
+      "artifact": "not found"
+    }
+  ],
+  "topLevelClasses": 49,
+  "classCycles": [
+    [
+      "factoryos.FactoryApplication",
+      "factoryos.FactoryOS",
+      "factoryos.FactoryReplay",
+      "factoryos.persistence.JdbcRequestService"
+    ]
+  ],
+  "packageCycles": [
+    [
+      "factoryos",
+      "factoryos.events",
+      "factoryos.governance",
+      "factoryos.history",
+      "factoryos.persistence"
+    ]
+  ],
+  "normalization": "collapse nested/synthetic $ classes to their declaring top-level class; retain every raw edge",
+  "sourceSql": "NOT_RUN: baseline is the preserved E10 compiled graph; source is now changing",
+  "immutableMigration": "NOT_RUN here: original compiled/source fingerprints retained in baseline-inputs.json",
+  "status": "FAIL",
+  "violations": [
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.CommandExecutor",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.CommandOutcome",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.Factory",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.FactoryApplication",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.FactoryException",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.FactoryReplay",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.Identifiers",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.Inventory",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.Material",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.Pieces",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.ProductionCompleted",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.ProductionTask",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "CLASS_LOCATION",
+      "source": "factoryos.PurchaseOrder",
+      "target": "",
+      "reason": "class has no declared E11 owner",
+      "line": null
+    },
+    {
+      "rule": "EVENT_API",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "",
+      "reason": "events package contains only the three public value types",
+      "line": null
+    },
+    {
+      "rule": "EVENT_API",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "",
+      "reason": "events package contains only the three public value types",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.governance.AccessException",
+      "reason": "unknown may not depend on governance",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandExecutor",
+      "target": "factoryos.governance.Actor",
+      "reason": "unknown may not depend on governance",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandOutcome",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandOutcome",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.CommandOutcome",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.Identifiers",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.Inventory",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.Material",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.Material$Kind",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.ProductionTask",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Factory",
+      "target": "factoryos.PurchaseOrder",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.CommandExecutor",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.FactoryOS",
+      "reason": "unknown may not depend on bootstrap",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.FactoryReplay",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.persistence.CommandStore",
+      "reason": "unknown may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryException",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryException$Code",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.CommandExecutor",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.CommandOutcome",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Factory",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.FactoryApplication",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.FactoryException",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Identifiers",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Material",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Material$Kind",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.Pieces",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionTask",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionTask$QualityResult",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.ProductionTask$Status",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.PurchaseOrder",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryOS",
+      "target": "factoryos.PurchaseOrder$Status",
+      "reason": "bootstrap may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryReplay",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryReplay",
+      "target": "factoryos.FactoryOS",
+      "reason": "unknown may not depend on bootstrap",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.FactoryReplay",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "unknown may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Identifiers",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Identifiers",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Inventory",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Inventory",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Inventory",
+      "target": "factoryos.Material",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Inventory",
+      "target": "factoryos.Pieces",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Material",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Material",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Material",
+      "target": "factoryos.Identifiers",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Material",
+      "target": "factoryos.Material$Kind",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Material$Kind",
+      "target": "factoryos.Material",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Pieces",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.Pieces",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionCompleted",
+      "target": "factoryos.Identifiers",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionCompleted",
+      "target": "factoryos.Pieces",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Identifiers",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Inventory",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Material",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Material$Kind",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.Pieces",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.ProductionTask$QualityResult",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask",
+      "target": "factoryos.ProductionTask$Status",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask$QualityResult",
+      "target": "factoryos.ProductionTask",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.ProductionTask$Status",
+      "target": "factoryos.ProductionTask",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.FactoryException",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Identifiers",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Inventory",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Material",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Material$Kind",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.Pieces",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder",
+      "target": "factoryos.PurchaseOrder$Status",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.PurchaseOrder$Status",
+      "target": "factoryos.PurchaseOrder",
+      "reason": "unknown may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.DispatchResult",
+      "target": "factoryos.FactoryException",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.DispatchResult",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.FactoryException",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.Connection",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.DriverManager",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.PreparedStatement",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.ResultSet",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.JdbcCompletionConsumer",
+      "target": "java.sql.SQLException",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.FactoryException",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.SchemaBootstrap",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.SchemaBootstrap$Mode",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "events may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.Connection",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.DriverManager",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.PreparedStatement",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.ResultSet",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.SQLException",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.events.OutboxDispatcher",
+      "target": "java.sql.Timestamp",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxEvent",
+      "target": "factoryos.FactoryException",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxEvent",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.events.OutboxEvent",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "events may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.FactoryException",
+      "reason": "governance may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.governance.AccessPolicy",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "governance may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.governance.Actor",
+      "target": "factoryos.FactoryException",
+      "reason": "governance may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.governance.Actor",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "governance may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "com.fasterxml.jackson.databind.ObjectMapper",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "com.fasterxml.jackson.databind.ObjectWriter",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.persistence.DatabaseSettings",
+      "reason": "governance may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "governance may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.io.IOException",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.io.PrintStream",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.Files",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.LinkOption",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.OpenOption",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.Path",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.nio.file.StandardOpenOption",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.Connection",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.DatabaseMetaData",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.DriverManager",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.PreparedStatement",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.ResultSet",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.ResultSetMetaData",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.SQLException",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.Statement",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "PURE_RULES",
+      "source": "factoryos.governance.DatabaseSnapshotCli",
+      "target": "java.sql.Types",
+      "reason": "pure rules/contracts may not depend on SQL, IO or external frameworks",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.CommandKind",
+      "target": "factoryos.FactoryException",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.CommandKind",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.HistoryEntry",
+      "target": "factoryos.FactoryException",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.HistoryEntry",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.HistoryPage",
+      "target": "factoryos.FactoryException",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.HistoryPage",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.HistoryQuery",
+      "target": "factoryos.FactoryException",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.history.HistoryQuery",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "history may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.CommandExecutor",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.CommandServlet",
+      "target": "factoryos.FactoryException",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.CommandExecutor",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.FactoryException",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.HttpPayload",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "http may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "factoryos.FactoryException",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.HttpPayload$1",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.CommandExecutor",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.http.ServletServer",
+      "target": "factoryos.FactoryApplication",
+      "reason": "http may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "factoryos.FactoryException",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.CommandRequest",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.FactoryException",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcHistoryQuery",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.CommandExecutor",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.CommandOutcome",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryException",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryOS",
+      "reason": "persistence may not depend on bootstrap",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.FactoryReplay",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.JdbcRequestService$Decision",
+      "target": "factoryos.ProductionCompleted",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.RequestResult",
+      "target": "factoryos.FactoryException",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.persistence.RequestResult",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "persistence may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.CommandExecutor",
+      "reason": "web may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.FactoryException",
+      "reason": "web may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.CommandController",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "web may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.FactoryException",
+      "reason": "web may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.FactoryException$Code",
+      "reason": "web may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.persistence.JdbcHistoryQuery",
+      "reason": "web may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.HistoryController",
+      "target": "factoryos.persistence.StoreException",
+      "reason": "web may not depend on persistence",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.CommandExecutor",
+      "reason": "web may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "DEPENDENCY",
+      "source": "factoryos.web.WebConfiguration",
+      "target": "factoryos.FactoryApplication",
+      "reason": "web may not depend on unknown",
+      "line": null
+    },
+    {
+      "rule": "CLASS_CYCLE",
+      "source": "factoryos.FactoryApplication",
+      "target": "factoryos.FactoryApplication -> factoryos.FactoryOS -> factoryos.FactoryReplay -> factoryos.persistence.JdbcRequestService",
+      "reason": "nontrivial class SCC",
+      "line": null
+    },
+    {
+      "rule": "PACKAGE_CYCLE",
+      "source": "factoryos",
+      "target": "factoryos -> factoryos.events -> factoryos.governance -> factoryos.history -> factoryos.persistence",
+      "reason": "nontrivial package SCC",
+      "line": null
+    }
+  ]
+}

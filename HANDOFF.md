@@ -97,4 +97,8 @@ E09在同一源码加入成功完工typed事实、journal/outbox/请求结果同
 
 ## E10本轮执行与后续
 
-实际CI140单元+69真实MySQL+14CLI、治理Web JAR及第二JVM80/10、有限migration V4→V5与runtime许可拒绝、audit真实trigger回滚通过。六表backup-current/restore逐值canonical相等、restored-function恢复原key/receipt/pending通过；重复恢复明确拒绝且六表不变。详见reports/E10-VERIFICATION.md与E10全部原始JSON/txt，失败输出保留。当前正执行E10阅读/干净Git树发布门，之后立即推进E11模块边界与E12独立收件进程实验。原正常教学库保持，fresh恢复测试库及ignored备份保留；未做Linux、远程CI、公网或PITR。
+实际CI140单元+69真实MySQL+14CLI、治理Web JAR及第二JVM80/10、有限migration V4→V5与runtime许可拒绝、audit真实trigger回滚通过。六表backup-current/restore逐值canonical相等、restored-function恢复原key/receipt/pending通过；重复恢复明确拒绝且六表不变。详见reports/E10-VERIFICATION.md与E10全部原始JSON/txt，失败输出保留。E10已实际发布era-10；E11也完成阅读及干净导出，随后立即推进E12独立收件进程实验。原正常教学库保持，fresh恢复测试库及ignored备份保留；未做Linux、远程CI、公网或PITR。
+
+## E11本轮实际验收
+
+51生产/27测试严格clean编译、140单元+69真实MySQL+14CLI、46工具、真实compiled架构0违规/无循环、临时实际javac禁止JDBC边检出、5事件JVM、2治理Web读取/重启80/10、restore快照保护与V3真实1597029548已通过。干净Git树566fd62feb3b36a42bec3c91f4f2705f33fa78bb archive重编译140+69+架构+旧12CLI通过；出版12课60文档12区域和阅读门通过。book-final保留CRLF失败，工作树仅补证据JSON恢复LF，book-release完整通过。下一项E12仅实验收件进程，默认模块化单体仍可独立运行。

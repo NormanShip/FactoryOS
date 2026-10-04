@@ -1,15 +1,15 @@
 package factoryos.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import factoryos.governance.AccessException;
 import factoryos.governance.TokenAuthenticator;
 import factoryos.history.CommandKind;
 import factoryos.history.HistoryPage;
 import factoryos.history.HistoryQuery;
 import factoryos.http.HttpPayload;
-import factoryos.persistence.JdbcHistoryQuery;
-import factoryos.persistence.StoreException;
+import factoryos.application.port.HistoryReader;
+import factoryos.application.port.StoreException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -31,15 +31,15 @@ import org.springframework.web.bind.annotation.RestController;
 public final class HistoryController {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Set<String> PARAMETERS = Set.of("kind", "after", "limit");
-    private final Optional<JdbcHistoryQuery> history;
+    private final Optional<HistoryReader> history;
     private final Optional<TokenAuthenticator> authentication;
 
-    public HistoryController(Optional<JdbcHistoryQuery> history) {
+    public HistoryController(Optional<HistoryReader> history) {
         this(history, Optional.empty());
     }
 
     @Autowired
-    public HistoryController(Optional<JdbcHistoryQuery> history,
+    public HistoryController(Optional<HistoryReader> history,
             Optional<TokenAuthenticator> authentication) {
         this.history = Objects.requireNonNull(history, "history");
         this.authentication = Objects.requireNonNull(authentication, "authentication");

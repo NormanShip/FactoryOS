@@ -1,6 +1,6 @@
 package factoryos.governance;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 
 /** 由可信入口确定的身份；HTTP的command JSON不能声明actor。 */
 public record Actor(String id, Role role) {

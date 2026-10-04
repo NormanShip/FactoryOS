@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import factoryos.events.DispatchResult;
-import factoryos.events.JdbcCompletionConsumer;
-import factoryos.events.OutboxDispatcher;
+import factoryos.persistence.events.JdbcCompletionConsumer;
+import factoryos.persistence.events.OutboxDispatcher;
 import factoryos.governance.Actor;
 import factoryos.governance.Role;
 import factoryos.history.CommandKind;

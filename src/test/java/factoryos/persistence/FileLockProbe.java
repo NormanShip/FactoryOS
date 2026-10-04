@@ -1,5 +1,7 @@
 package factoryos.persistence;
 
+import factoryos.application.port.CommandStore;
+import factoryos.application.port.StoreException;
 import java.nio.file.Path;
 
 /** 独立JVM锁探针；只在临时测试目录执行，不访问默认工厂数据。 */

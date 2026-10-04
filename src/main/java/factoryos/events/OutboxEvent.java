@@ -1,7 +1,7 @@
 package factoryos.events;
 
-import factoryos.FactoryException;
-import factoryos.ProductionCompleted;
+import factoryos.domain.FactoryException;
+import factoryos.domain.ProductionCompleted;
 
 /** 真实journal序号作为稳定投递身份；payload是不可变的完工事实。 */
 public record OutboxEvent(long eventId, ProductionCompleted production) {

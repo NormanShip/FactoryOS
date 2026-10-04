@@ -1,11 +1,14 @@
 package factoryos.persistence;
 
+import factoryos.application.CommandRequest;
+import factoryos.application.RequestResult;
+import factoryos.application.port.StoreException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

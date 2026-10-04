@@ -1,0 +1,42 @@
+package factoryos.application;
+
+import factoryos.application.port.CommandExecutor;
+import factoryos.application.port.CommandStore;
+import factoryos.application.port.StoreException;
+
+/** 持久化协调只接收成功命令；领域规则仍由普通工厂对象决定。 */
+public final class FactoryApplication implements CommandExecutor {
+    private final CommandStore store;
+
+    public FactoryApplication(CommandStore store) {
+        this.store = java.util.Objects.requireNonNull(store, "store");
+        try {
+            FactoryReplay.restore(store.load());
+        } catch (RuntimeException failure) {
+            try {
+                store.close();
+            } catch (RuntimeException closeFailure) {
+                failure.addSuppressed(closeFailure);
+            }
+            throw failure;
+        }
+    }
+
+    // region durable-command
+    /** E03是单写者边界；先验证候选状态，落盘成功后才发布它。 */
+    @Override
+    public synchronized String execute(String command) {
+        Commands candidate = FactoryReplay.restore(store.load());
+        String result = candidate.execute(command);
+        if (result.startsWith("OK ")) {
+            store.append(command.strip());
+        }
+        return result;
+    }
+    // endregion durable-command
+
+    @Override
+    public void close() {
+        store.close();
+    }
+}

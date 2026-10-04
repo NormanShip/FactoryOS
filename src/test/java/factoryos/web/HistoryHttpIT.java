@@ -7,13 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.CommandExecutor;
+import factoryos.application.port.CommandExecutor;
 import factoryos.history.CommandKind;
 import factoryos.history.HistoryQuery;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.JdbcHistoryQuery;
 import factoryos.persistence.JdbcRequestService;
-import factoryos.persistence.StoreException;
+import factoryos.application.port.StoreException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

@@ -42,7 +42,7 @@ def compile_sources(source: Path, classes: Path, javac: str, classpath: str) -> 
 
 
 def remove_stock_guard(source: Path) -> tuple[str, str]:
-    inventory = source / "factoryos" / "Inventory.java"
+    inventory = source / "factoryos" / "domain" / "Inventory.java"
     if inventory.is_file():
         target, guard = inventory, OBJECT_GUARD
     else:

@@ -1,5 +1,6 @@
 package factoryos.persistence;
 
+import factoryos.application.port.StoreException;
 /** 独立发布步骤；迁移凭据与HTTP运行凭据不是同一组环境变量。 */
 public final class MigrationTool {
     private MigrationTool() {

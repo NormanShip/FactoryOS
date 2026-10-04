@@ -1,0 +1,8 @@
+# E11 参考答案
+
+1. baseline真实FactoryOS→FactoryApplication、FactoryApplication→FactoryReplay、FactoryReplay→FactoryOS形成闭环；FactoryOS同时有业务解析和具体入口装配，回放因此牵入入口。已有业务测试仍成立，依赖图只证明这些边，不推导库存失败。
+2. 应用需要有序日志加载/追加或历史页读取，port应说明这一真实输入输出，具体JDBC实现依赖它。领域库存、状态对象不因此需要一类一接口；无当下替代/调用契约的接口增加阅读成本，并不会消除原循环。
+3. factoryos.FactoryOS已经公开为主类和直接execute/run调用，保持这个入口使旧脚本/manifest继续成立。真正业务解析提取后它只做兼容与CLI装配；为已搬领域类型逐个造旧FQN wrapper会增加两套API、隐藏真实归属，没有本课必要。
+4. 四独立连接不能共同回滚原journal/ledger/audit/Outbox，真实audit或ledger第二写失败可能留下半确认。可靠请求必须仍由一个owner用同Connection共同确认；receipt独立消费和Outbox后续确认仍是E09声明的不同提交，迁移只DDL、snapshot只读。不按包数量拆事务。
+5. Flyway已经保存Java V3自身字节码CRC；移动包、类或改变被编译结构可能改class与checksum。CommandKind是V3既有依赖的稳定FQN。不能删除历史或repair造通过，须比较源码/class证据并在真实数据库REQUIRE_CURRENT确认；migration-pin-restored实际证明新构建CRC1597029548与原恢复库一致。application调用CommandKind并不要求移动这个已经发布的类型。
+6. test_verify_architecture分别提供限定名/同包依赖、精确装配例外、纯规则接SQL、嵌套类归一化保留真实循环、包循环、越界表/列、任意schema、未知语句/动态参数和反射的负例。checker对生产编译图实际给出51类、26条SQL、零违规和零类/包循环；正常图通过仍须与负例执行结合。源码SQL扫描和jdeps图不能覆盖任意数据流、动态加载或框架内部，不称全语言形式证明；业务/MySQL回归独立执行。

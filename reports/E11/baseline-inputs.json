@@ -1,0 +1,4369 @@
+{
+  "status": "PASS",
+  "captureTime": "2026-10-04T06:31:46.582966+00:00",
+  "command": [
+    "E:\\Code\\FactoryOs\\.tools\\jdk21\\jdk-21.0.12.1+1\\bin\\jdeps.exe",
+    "-J-Duser.language=en",
+    "-J-Duser.country=US",
+    "-J-Dfile.encoding=UTF-8",
+    "-verbose:class",
+    "-filter:none",
+    "--ignore-missing-deps",
+    "target/classes"
+  ],
+  "exitCode": 0,
+  "stdout": "reports/E11/baseline-jdeps-utf8.txt",
+  "stderr": "reports/E11/baseline-jdeps-stderr.txt",
+  "sourceClasses": 49,
+  "compiledClasses": 68,
+  "compiled": [
+    {
+      "path": "target/classes/db/migration/V3__command_kind$Classification.class",
+      "sha256": "c7b9b63de17c10eda4a58f9d217c8b7b1b4078ab78e90b288daedeb1493e2676",
+      "crc32": 3122937142,
+      "bytes": 1753
+    },
+    {
+      "path": "target/classes/db/migration/V3__command_kind.class",
+      "sha256": "5e32c7e7afdaba2c2e7975bd587eb859f1d72184257f3b60c600aaf2af388dee",
+      "crc32": 1597029548,
+      "bytes": 5585
+    },
+    {
+      "path": "target/classes/factoryos/CommandExecutor.class",
+      "sha256": "9f35190c6ec50ba0ab2277b691d0cb5a8f34f7edb954d256960611c010384618",
+      "crc32": 358889853,
+      "bytes": 1171
+    },
+    {
+      "path": "target/classes/factoryos/CommandOutcome.class",
+      "sha256": "91189f9c984215d5cb4b9de3048b60aa8a4ad01c654fea5f8fb73d221200821b",
+      "crc32": 3741693575,
+      "bytes": 2828
+    },
+    {
+      "path": "target/classes/factoryos/events/DispatchResult.class",
+      "sha256": "b134a847e714014ef870c940a154d0ca61c209d4a98ea1d4fb068dad26eb7175",
+      "crc32": 28041819,
+      "bytes": 2141
+    },
+    {
+      "path": "target/classes/factoryos/events/JdbcCompletionConsumer.class",
+      "sha256": "6d0002fe5eca4429476523dc42df0c30b80faf663819d76a8e6016bd968b2a0c",
+      "crc32": 3980323124,
+      "bytes": 5457
+    },
+    {
+      "path": "target/classes/factoryos/events/OutboxDispatcher.class",
+      "sha256": "cb7913adcc1f6d0cc70018291a22b1aee9dc13fbbc2d5fadece017bfe02f8f50",
+      "crc32": 260563350,
+      "bytes": 7067
+    },
+    {
+      "path": "target/classes/factoryos/events/OutboxEvent.class",
+      "sha256": "571ea8faa9741b006478934982b1abe826f4f650823c21efd449cc2eea2fe734",
+      "crc32": 1704341726,
+      "bytes": 1979
+    },
+    {
+      "path": "target/classes/factoryos/events/ReceiptResult.class",
+      "sha256": "945cb41bb8a074a80e13016375847535e35ac7d30255f3f5ce2558de406b92d5",
+      "crc32": 1571425374,
+      "bytes": 1115
+    },
+    {
+      "path": "target/classes/factoryos/Factory.class",
+      "sha256": "ae47c2586415aa556eaeb338f3dca4b6ec22cd32c3281fdb12711f4f5d9ef139",
+      "crc32": 1544877141,
+      "bytes": 4721
+    },
+    {
+      "path": "target/classes/factoryos/FactoryApplication.class",
+      "sha256": "adf91b3fd4fe99cbb3f861da43ce80596c91aafbd96cdfee58ecf18acf704223",
+      "crc32": 999960689,
+      "bytes": 1628
+    },
+    {
+      "path": "target/classes/factoryos/FactoryException$Code.class",
+      "sha256": "43b436496de541ba772916aabc3ae86915e155a65ba3718a6e0e108b3b3e787b",
+      "crc32": 3413392412,
+      "bytes": 1497
+    },
+    {
+      "path": "target/classes/factoryos/FactoryException.class",
+      "sha256": "1cbead83f7bb9b7dc63f0959b2a5b95e657e34887f36ae2a5143b3ad096d52be",
+      "crc32": 2360052251,
+      "bytes": 920
+    },
+    {
+      "path": "target/classes/factoryos/FactoryOS.class",
+      "sha256": "638f3cf5d30f6bf8558824b2a6ada67fac71c3ab51ec0ac72ac18da3c79d0a5a",
+      "crc32": 566579894,
+      "bytes": 14968
+    },
+    {
+      "path": "target/classes/factoryos/FactoryReplay.class",
+      "sha256": "7b99f45eec4e072bc9f763eda707c612a08a4d8a45ca473621ef277f196b6b06",
+      "crc32": 2876645603,
+      "bytes": 2044
+    },
+    {
+      "path": "target/classes/factoryos/governance/AccessException.class",
+      "sha256": "8a54b9fa80776502e80253d33c10f947f6073823d6cf101e40abf11fbcc63740",
+      "crc32": 1576906189,
+      "bytes": 994
+    },
+    {
+      "path": "target/classes/factoryos/governance/AccessPolicy$Permission.class",
+      "sha256": "76580dc98c061b7453612cd707e909489923e0e60640f2e44744c29c65665757",
+      "crc32": 3723905503,
+      "bytes": 1336
+    },
+    {
+      "path": "target/classes/factoryos/governance/AccessPolicy.class",
+      "sha256": "0379012ddacf0bd74a7d89ce98cc6549a79a81768f7ae71e7bc6940fc5f12c99",
+      "crc32": 1500930255,
+      "bytes": 4038
+    },
+    {
+      "path": "target/classes/factoryos/governance/Actor.class",
+      "sha256": "7b0695b29cee6110927aa4404b9a00c849ecff651ba8d39ad8adb5e10e0c2aad",
+      "crc32": 4046092457,
+      "bytes": 2224
+    },
+    {
+      "path": "target/classes/factoryos/governance/DatabaseSnapshotCli$ColumnSnapshot.class",
+      "sha256": "2a9c3eaf844644a74d34be1dbf744dd357e64a3be978cad90b3c2d6b45d130dc",
+      "crc32": 1856294875,
+      "bytes": 2521
+    },
+    {
+      "path": "target/classes/factoryos/governance/DatabaseSnapshotCli$DatabaseSnapshot.class",
+      "sha256": "4a6ed3208f5851928efc57f77b5bc5c75d85964267a40be193f9ec5d39f5e1bb",
+      "crc32": 3810419046,
+      "bytes": 2418
+    },
+    {
+      "path": "target/classes/factoryos/governance/DatabaseSnapshotCli$TableContent.class",
+      "sha256": "c086de17a24335f3884bf9f1f3904ebd1daf0efabc1eded50770d39aea0dd571",
+      "crc32": 1212707846,
+      "bytes": 2882
+    },
+    {
+      "path": "target/classes/factoryos/governance/DatabaseSnapshotCli$TableSnapshot.class",
+      "sha256": "260aa32e9a106a623a9dfd0ce7fdc0da8352d4b8498b3ae6d300676a6e0598d7",
+      "crc32": 2157833584,
+      "bytes": 3347
+    },
+    {
+      "path": "target/classes/factoryos/governance/DatabaseSnapshotCli.class",
+      "sha256": "4746ae9ef089fc81f8262c9f70ebe58a0c028590c31da8ec834fc8eaebc84301",
+      "crc32": 3717267099,
+      "bytes": 15802
+    },
+    {
+      "path": "target/classes/factoryos/governance/Role.class",
+      "sha256": "c044d2b34c67df81fff1a5958e2af1340f11b4e4bf74ac85e28addee077d14c6",
+      "crc32": 3876338668,
+      "bytes": 1173
+    },
+    {
+      "path": "target/classes/factoryos/governance/TokenAuthenticator.class",
+      "sha256": "1a54cc0ea71b4456e98580dcc4649b4db03bc82808f684ed40e3e97e9c97dd78",
+      "crc32": 1071281664,
+      "bytes": 2716
+    },
+    {
+      "path": "target/classes/factoryos/history/CommandKind.class",
+      "sha256": "ed24520d0d01203b6c1e1e35660d68eb09d433810e3b46a5484619638a0cccbd",
+      "crc32": 3101928733,
+      "bytes": 4011
+    },
+    {
+      "path": "target/classes/factoryos/history/HistoryEntry.class",
+      "sha256": "796e33e88037b3b770bac123dad44df8a1a92e5ec321a9e44f5255cba88088c2",
+      "crc32": 186845375,
+      "bytes": 2678
+    },
+    {
+      "path": "target/classes/factoryos/history/HistoryPage.class",
+      "sha256": "d73a3ef0ce31b1fad778dc60e268ca8ffad83e56d4fe8e62ba21c58dba201387",
+      "crc32": 1067277059,
+      "bytes": 3655
+    },
+    {
+      "path": "target/classes/factoryos/history/HistoryQuery.class",
+      "sha256": "47d16b9217b9dab9df6493a6753c19bef35857fe5af366de79eada93140d6989",
+      "crc32": 3496654331,
+      "bytes": 2137
+    },
+    {
+      "path": "target/classes/factoryos/http/CommandServlet.class",
+      "sha256": "92760659906e4ddbbc4fd793133c843bbf3ea75d8289d01d65d24697fbbe2743",
+      "crc32": 2406369128,
+      "bytes": 3596
+    },
+    {
+      "path": "target/classes/factoryos/http/HttpPayload$1.class",
+      "sha256": "42d76e5cc5b54669afec2b3e227f897a2871c5e17211a6cff166bd39b03bc5fc",
+      "crc32": 2422630767,
+      "bytes": 1052
+    },
+    {
+      "path": "target/classes/factoryos/http/HttpPayload$Outcome.class",
+      "sha256": "5a4321587b6cdcd6e74b2c95006d13afc1139f2b094f2d3e203c79c77a8258ec",
+      "crc32": 2647691984,
+      "bytes": 2056
+    },
+    {
+      "path": "target/classes/factoryos/http/HttpPayload$Response.class",
+      "sha256": "541aada2e5c8c1b2f5f87092d6a9a337c281043161fa5b1705eebd0c31f170f8",
+      "crc32": 2682589078,
+      "bytes": 2151
+    },
+    {
+      "path": "target/classes/factoryos/http/HttpPayload.class",
+      "sha256": "eaadb6b8c2fc4f900abd2237c83e1d8efec065f9cdbaf3c02a52fff2372a4a8c",
+      "crc32": 3692123520,
+      "bytes": 7766
+    },
+    {
+      "path": "target/classes/factoryos/http/ServletServer.class",
+      "sha256": "cda510468d315d774cf31ead433044074a5f37d3c6e7e6b3dab064b78d9ec219",
+      "crc32": 2689648689,
+      "bytes": 6656
+    },
+    {
+      "path": "target/classes/factoryos/Identifiers.class",
+      "sha256": "5f9a721c381a7446870f653329d216a34c836a9a971b94b2d380f5b3abc5c936",
+      "crc32": 1806084261,
+      "bytes": 854
+    },
+    {
+      "path": "target/classes/factoryos/Inventory.class",
+      "sha256": "6a86ec7302b6e14abdf6ace835cb307fb6ba46f93628db259baea889b9e64a3c",
+      "crc32": 3797571230,
+      "bytes": 2214
+    },
+    {
+      "path": "target/classes/factoryos/Material$Kind.class",
+      "sha256": "c0c61a0ea4630becef9f06be43d7fddbe9910e1fad297917b0c3a0e48c985a18",
+      "crc32": 4120142713,
+      "bytes": 1131
+    },
+    {
+      "path": "target/classes/factoryos/Material.class",
+      "sha256": "a89df4f41ea5a070b035bcfc51887bb7d536e86a2cb14c3bfc397a8340a204a5",
+      "crc32": 569466413,
+      "bytes": 2645
+    },
+    {
+      "path": "target/classes/factoryos/persistence/CommandRequest.class",
+      "sha256": "979bd0fa62a838bd239f58df3c2887aa4bde1d8485e0faa14c0594c40a264ae0",
+      "crc32": 2792199599,
+      "bytes": 2692
+    },
+    {
+      "path": "target/classes/factoryos/persistence/CommandStore.class",
+      "sha256": "a6a7a32d0bab0e738d9d2d60d2d711e225d9d8dc8f3be1f726c6f89ef755c615",
+      "crc32": 4181485184,
+      "bytes": 318
+    },
+    {
+      "path": "target/classes/factoryos/persistence/DatabaseSettings.class",
+      "sha256": "024252231fb86e4ef759aa7e355a82c45439dbfabfaeef9217135feecf0b8031",
+      "crc32": 1451702353,
+      "bytes": 6599
+    },
+    {
+      "path": "target/classes/factoryos/persistence/FileCommandStore.class",
+      "sha256": "a161114cb425ee2cb58cb6367135be8f084619af4e1081366248aa42282d885f",
+      "crc32": 96233479,
+      "bytes": 8402
+    },
+    {
+      "path": "target/classes/factoryos/persistence/JdbcCommandStore.class",
+      "sha256": "6edf83666e80bc120069dc94be52a092bb0a1bc3385e207651c3eb44e6bed8c3",
+      "crc32": 4235785652,
+      "bytes": 5003
+    },
+    {
+      "path": "target/classes/factoryos/persistence/JdbcHistoryQuery.class",
+      "sha256": "c0a2ebe6afa35de278e2f99d93487b260250f8a2a33169c1490f437597e9f9dc",
+      "crc32": 929017480,
+      "bytes": 5185
+    },
+    {
+      "path": "target/classes/factoryos/persistence/JdbcRequestService$Decision.class",
+      "sha256": "9ab46483f49bcbdcc6d6229edb1179fce61dfa1f0e04a75083274c99fab08b83",
+      "crc32": 1584990728,
+      "bytes": 2183
+    },
+    {
+      "path": "target/classes/factoryos/persistence/JdbcRequestService.class",
+      "sha256": "f8d42032df972430d2c6a38f3b96c2bdd63a740ef69e048b42433839e0265ba5",
+      "crc32": 1354317350,
+      "bytes": 16582
+    },
+    {
+      "path": "target/classes/factoryos/persistence/MemoryCommandStore.class",
+      "sha256": "1d2a2c04b22ae20c35a4a5171ac91de0f376bbcca8c275217eee6b4759b54272",
+      "crc32": 2881198893,
+      "bytes": 1497
+    },
+    {
+      "path": "target/classes/factoryos/persistence/MigrationTool.class",
+      "sha256": "15089a519ecea3c92db6c74ae888bd2988b7b8c933408dc845222cf2c3915199",
+      "crc32": 2928276623,
+      "bytes": 1516
+    },
+    {
+      "path": "target/classes/factoryos/persistence/RequestResult.class",
+      "sha256": "b5b38f0368329d5f878ea287ea5ba8d94c9268616afe79eaaaa789395980deae",
+      "crc32": 662163285,
+      "bytes": 2907
+    },
+    {
+      "path": "target/classes/factoryos/persistence/SchemaBootstrap$Mode.class",
+      "sha256": "fa2d6102725f07eb9896111e01af0a6c7edf8cd8a43355789a8d4331e643e132",
+      "crc32": 3158607606,
+      "bytes": 1290
+    },
+    {
+      "path": "target/classes/factoryos/persistence/SchemaBootstrap.class",
+      "sha256": "deabdbfb9e9873d7f6cd2efcef876b95af18966ca7966bc89b09ba2992ee2718",
+      "crc32": 1928503989,
+      "bytes": 3436
+    },
+    {
+      "path": "target/classes/factoryos/persistence/StoreException.class",
+      "sha256": "939f08f7fe125020abdc8fd873aa7944c1f08c0a083011f9aef626db90b40cb5",
+      "crc32": 4233774525,
+      "bytes": 623
+    },
+    {
+      "path": "target/classes/factoryos/Pieces.class",
+      "sha256": "61caf9ae9a2dc71796fc1f70022650e992c4dc062a4cb1f5db4c5643ae99cee9",
+      "crc32": 3020515529,
+      "bytes": 1260
+    },
+    {
+      "path": "target/classes/factoryos/ProductionCompleted.class",
+      "sha256": "1ec6a17c37bab61f7f526c10e90b89962a8ec48ef84619b36a3892123b81d9b1",
+      "crc32": 2808094745,
+      "bytes": 1899
+    },
+    {
+      "path": "target/classes/factoryos/ProductionTask$QualityResult.class",
+      "sha256": "15f45eeea5806f2ae75d586b0e9304e18c9b5493b4a97c18a59089de94976afc",
+      "crc32": 2320594485,
+      "bytes": 1240
+    },
+    {
+      "path": "target/classes/factoryos/ProductionTask$Status.class",
+      "sha256": "9fdeb1f99696dc72314a0f5864dc285ab810c98171f4ca3633eacd3f05a3486e",
+      "crc32": 2935668831,
+      "bytes": 1519
+    },
+    {
+      "path": "target/classes/factoryos/ProductionTask.class",
+      "sha256": "aa5732807aee21f33889676b561579b07abccaf1e4447b584fc2fa5c70568cdd",
+      "crc32": 2839122488,
+      "bytes": 4948
+    },
+    {
+      "path": "target/classes/factoryos/PurchaseOrder$Status.class",
+      "sha256": "18e734b2e10c1c7527955eca00ef41ab284f54539c6ef5fc2d318a1484438f69",
+      "crc32": 503596576,
+      "bytes": 1338
+    },
+    {
+      "path": "target/classes/factoryos/PurchaseOrder.class",
+      "sha256": "d16ecf9f9e7dd4ca50b85d1b938d208d8efda0866a9def04f6f3b2ad92c233d2",
+      "crc32": 2111309548,
+      "bytes": 3419
+    },
+    {
+      "path": "target/classes/factoryos/web/CommandController.class",
+      "sha256": "ab8834c528ad50f514ab8790616b2b08f481801f25a96cfeedcb25f823216beb",
+      "crc32": 655963995,
+      "bytes": 6387
+    },
+    {
+      "path": "target/classes/factoryos/web/FactoryWeb.class",
+      "sha256": "14082cb307ab88998b8b069dcd85c1eac47693bbf4b6a1a99a898e87785612d1",
+      "crc32": 2006683704,
+      "bytes": 4128
+    },
+    {
+      "path": "target/classes/factoryos/web/HistoryController.class",
+      "sha256": "dfc02d102434a06a380db937ce580cc89cd26b22b8d09527dcfb354ac1260b39",
+      "crc32": 2635755111,
+      "bytes": 9395
+    },
+    {
+      "path": "target/classes/factoryos/web/WebConfiguration$GovernedCondition.class",
+      "sha256": "498aa3fd16addbbfb5f141b069d353c8ad81da1061eb04e3cdc5326bf89b7e1c",
+      "crc32": 4060124670,
+      "bytes": 1249
+    },
+    {
+      "path": "target/classes/factoryos/web/WebConfiguration$LocalTomcatCustomizer.class",
+      "sha256": "0bd8e86ea07015e74c40289d5233217d29b16d77934cd7a2f87f5c7a6ab2066b",
+      "crc32": 1725016774,
+      "bytes": 2819
+    },
+    {
+      "path": "target/classes/factoryos/web/WebConfiguration$MySqlHistoryCondition.class",
+      "sha256": "d7f9f96fa2600fec817110c34131294018118412b6f2366853f35e9a6c08e498",
+      "crc32": 1564220272,
+      "bytes": 1387
+    },
+    {
+      "path": "target/classes/factoryos/web/WebConfiguration.class",
+      "sha256": "0ade7c3d18cacff6ec36846a04ea7345da32f1ef26b7dff8453fd5d609e91241",
+      "crc32": 1534992387,
+      "bytes": 6096
+    }
+  ],
+  "sources": [
+    {
+      "class": "db.migration.V3__command_kind",
+      "path": "src/main/java/db/migration/V3__command_kind.java",
+      "sha256": "6709a983a30ba5ef7c06f7f47c5be7bdbd2282033ffb3d0922bb7b3cf3d55909",
+      "literals": [
+        {
+          "offset": 829,
+          "end": 853,
+          "line": 24,
+          "value": "V3__command_kind.class"
+        },
+        {
+          "offset": 933,
+          "end": 971,
+          "line": 26,
+          "value": "V3 migration bytecode is unavailable"
+        },
+        {
+          "offset": 1298,
+          "end": 1337,
+          "line": 35,
+          "value": "cannot checksum V3 migration bytecode"
+        },
+        {
+          "offset": 1564,
+          "end": 1618,
+          "line": 43,
+          "value": "ALTER TABLE command_journal ADD COLUMN command_kind "
+        },
+        {
+          "offset": 1637,
+          "end": 1693,
+          "line": 44,
+          "value": "VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NULL"
+        },
+        {
+          "offset": 1983,
+          "end": 2054,
+          "line": 52,
+          "value": "UPDATE command_journal SET command_kind = ? WHERE sequence_number = ?"
+        },
+        {
+          "offset": 2369,
+          "end": 2420,
+          "line": 58,
+          "value": "V3 backfill must update exactly one existing fact"
+        },
+        {
+          "offset": 2562,
+          "end": 2619,
+          "line": 64,
+          "value": "ALTER TABLE command_journal MODIFY COLUMN command_kind "
+        },
+        {
+          "offset": 2638,
+          "end": 2698,
+          "line": 65,
+          "value": "VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL"
+        },
+        {
+          "offset": 3042,
+          "end": 3102,
+          "line": 73,
+          "value": "SELECT sequence_number, command_text FROM command_journal "
+        },
+        {
+          "offset": 3129,
+          "end": 3191,
+          "line": 74,
+          "value": "WHERE sequence_number > ? ORDER BY sequence_number LIMIT 500"
+        },
+        {
+          "offset": 3624,
+          "end": 3669,
+          "line": 82,
+          "value": "V3 found an unclassifiable journal mutation"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.CommandExecutor",
+      "path": "src/main/java/factoryos/CommandExecutor.java",
+      "sha256": "b6cf608d9fb21be2b761b00099b86fe6f9d56f8200f376846e215bbc5d5b27b7",
+      "literals": [
+        {
+          "offset": 424,
+          "end": 465,
+          "line": 13,
+          "value": "idempotency keys require reliable-mysql"
+        },
+        {
+          "offset": 631,
+          "end": 642,
+          "line": 18,
+          "value": "FORBIDDEN"
+        },
+        {
+          "offset": 644,
+          "end": 683,
+          "line": 18,
+          "value": "actor commands require governed-mysql"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.CommandOutcome",
+      "path": "src/main/java/factoryos/CommandOutcome.java",
+      "sha256": "9a9ae4e5cc50295b55b0d185f5823f031ad025df93ddf51f9a033858b51f3ccd",
+      "literals": [
+        {
+          "offset": 388,
+          "end": 456,
+          "line": 10,
+          "value": "command outcome requires a result and explicit optional completion"
+        },
+        {
+          "offset": 832,
+          "end": 876,
+          "line": 21,
+          "value": "completed production fact must not be null"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.events.DispatchResult",
+      "path": "src/main/java/factoryos/events/DispatchResult.java",
+      "sha256": "13c9151791ddf2c8fd15cee147d85864ec3d8a83fe4337b25c4107a92fcd975d",
+      "literals": [
+        {
+          "offset": 478,
+          "end": 527,
+          "line": 11,
+          "value": "dispatch counts must describe a confirmed batch"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.events.JdbcCompletionConsumer",
+      "path": "src/main/java/factoryos/events/JdbcCompletionConsumer.java",
+      "sha256": "504c281d1d34d3dc23d12830431985e2551f6733efb20e4fde71e99c525c92b1",
+      "literals": [
+        {
+          "offset": 820,
+          "end": 830,
+          "line": 24,
+          "value": "settings"
+        },
+        {
+          "offset": 1129,
+          "end": 1153,
+          "line": 32,
+          "value": "event must not be null"
+        },
+        {
+          "offset": 1431,
+          "end": 1474,
+          "line": 38,
+          "value": "INSERT INTO production_completion_receipt"
+        },
+        {
+          "offset": 1505,
+          "end": 1582,
+          "line": 39,
+          "value": "(event_id, production_id, product_code, product_pieces) VALUES (?, ?, ?, ?)"
+        },
+        {
+          "offset": 1946,
+          "end": 1987,
+          "line": 45,
+          "value": "receipt insert affected unexpected rows"
+        },
+        {
+          "offset": 2257,
+          "end": 2264,
+          "line": 51,
+          "value": "23000"
+        },
+        {
+          "offset": 2567,
+          "end": 2620,
+          "line": 56,
+          "value": "event ID already belongs to another production fact"
+        },
+        {
+          "offset": 2834,
+          "end": 2892,
+          "line": 62,
+          "value": "cannot confirm completion receipt; replay the same event"
+        },
+        {
+          "offset": 3156,
+          "end": 3209,
+          "line": 70,
+          "value": "SELECT production_id, product_code, product_pieces "
+        },
+        {
+          "offset": 3236,
+          "end": 3291,
+          "line": 71,
+          "value": "FROM production_completion_receipt WHERE event_id = ?"
+        },
+        {
+          "offset": 3470,
+          "end": 3510,
+          "line": 75,
+          "value": "duplicate receipt has no existing fact"
+        },
+        {
+          "offset": 3757,
+          "end": 3795,
+          "line": 80,
+          "value": "stored completion receipt is invalid"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.events.OutboxDispatcher",
+      "path": "src/main/java/factoryos/events/OutboxDispatcher.java",
+      "sha256": "e874733233c2452bcccd30dd90be14e470a3665960b3ee0ca2b238db1e877a3c",
+      "literals": [
+        {
+          "offset": 907,
+          "end": 917,
+          "line": 27,
+          "value": "settings"
+        },
+        {
+          "offset": 1267,
+          "end": 1299,
+          "line": 36,
+          "value": "outbox batch must be in 1..100"
+        },
+        {
+          "offset": 2163,
+          "end": 2226,
+          "line": 60,
+          "value": "SELECT event_id, production_id, product_code, product_pieces "
+        },
+        {
+          "offset": 2261,
+          "end": 2313,
+          "line": 61,
+          "value": "FROM production_outbox WHERE delivered_at IS NULL "
+        },
+        {
+          "offset": 2348,
+          "end": 2375,
+          "line": 62,
+          "value": "ORDER BY event_id LIMIT ?"
+        },
+        {
+          "offset": 2900,
+          "end": 2932,
+          "line": 71,
+          "value": "stored outbox event is invalid"
+        },
+        {
+          "offset": 3120,
+          "end": 3159,
+          "line": 77,
+          "value": "cannot read pending production events"
+        },
+        {
+          "offset": 3363,
+          "end": 3430,
+          "line": 84,
+          "value": "UPDATE production_outbox SET delivered_at = CURRENT_TIMESTAMP(6) "
+        },
+        {
+          "offset": 3465,
+          "end": 3510,
+          "line": 85,
+          "value": "WHERE event_id = ? AND delivered_at IS NULL"
+        },
+        {
+          "offset": 3839,
+          "end": 3886,
+          "line": 93,
+          "value": "outbox acknowledgement has no confirmed event"
+        },
+        {
+          "offset": 3981,
+          "end": 4038,
+          "line": 96,
+          "value": "cannot confirm outbox acknowledgement; replay the batch"
+        },
+        {
+          "offset": 4258,
+          "end": 4321,
+          "line": 103,
+          "value": "SELECT delivered_at FROM production_outbox WHERE event_id = ?"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.events.OutboxEvent",
+      "path": "src/main/java/factoryos/events/OutboxEvent.java",
+      "sha256": "fcf145c815eeaf835d75c6f67bb19d082cb827ae26e2eb64aa420e9c7e9c5713",
+      "literals": [
+        {
+          "offset": 391,
+          "end": 448,
+          "line": 11,
+          "value": "outbox event requires a positive ID and production fact"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.events.ReceiptResult",
+      "path": "src/main/java/factoryos/events/ReceiptResult.java",
+      "sha256": "f72bc5fde04c6d0498ccf4c0d24fb0da151cb5c0f84df64139035d1d45a5e3ae",
+      "literals": []
+    },
+    {
+      "class": "factoryos.Factory",
+      "path": "src/main/java/factoryos/Factory.java",
+      "sha256": "546a397c072847998f4d9bdc712999d835a161c4fabfbade193e72d96b0678aa",
+      "literals": [
+        {
+          "offset": 2438,
+          "end": 2460,
+          "line": 61,
+          "value": "purchase not found: "
+        },
+        {
+          "offset": 2781,
+          "end": 2805,
+          "line": 71,
+          "value": "production not found: "
+        },
+        {
+          "offset": 3122,
+          "end": 3144,
+          "line": 81,
+          "value": "material not found: "
+        },
+        {
+          "offset": 3405,
+          "end": 3421,
+          "line": 89,
+          "value": "duplicate id: "
+        }
+      ]
+    },
+    {
+      "class": "factoryos.FactoryApplication",
+      "path": "src/main/java/factoryos/FactoryApplication.java",
+      "sha256": "366d1ea19e92d3796762e15ef1d3d5d8276dedefe844801003ec37f4a4cbd3e0",
+      "literals": [
+        {
+          "offset": 364,
+          "end": 371,
+          "line": 11,
+          "value": "store"
+        },
+        {
+          "offset": 986,
+          "end": 991,
+          "line": 30,
+          "value": "OK "
+        }
+      ]
+    },
+    {
+      "class": "factoryos.FactoryException",
+      "path": "src/main/java/factoryos/FactoryException.java",
+      "sha256": "c619d2c41de4c4c046b95a6e7af9242ab8fbea027406e0945688b0974e25d0cc",
+      "literals": [
+        {
+          "offset": 498,
+          "end": 507,
+          "line": 17,
+          "value": "message"
+        },
+        {
+          "offset": 560,
+          "end": 566,
+          "line": 18,
+          "value": "code"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.FactoryOS",
+      "path": "src/main/java/factoryos/FactoryOS.java",
+      "sha256": "b73fa4b2098dc86a85cdd9b69a0156fa7c0a4e7039b6aa5d289a3a00cac43ac4",
+      "literals": [
+        {
+          "offset": 1213,
+          "end": 1221,
+          "line": 32,
+          "value": "--file"
+        },
+        {
+          "offset": 1503,
+          "end": 1512,
+          "line": 36,
+          "value": "--mysql"
+        },
+        {
+          "offset": 1812,
+          "end": 1830,
+          "line": 40,
+          "value": "--requests-mysql"
+        },
+        {
+          "offset": 2130,
+          "end": 2149,
+          "line": 44,
+          "value": "--dispatch-outbox"
+        },
+        {
+          "offset": 2366,
+          "end": 2409,
+          "line": 49,
+          "value": "outbox batch must be an integer in 1..100"
+        },
+        {
+          "offset": 2523,
+          "end": 2566,
+          "line": 52,
+          "value": "outbox batch must be an integer in 1..100"
+        },
+        {
+          "offset": 2769,
+          "end": 2787,
+          "line": 56,
+          "value": "DISPATCH loaded="
+        },
+        {
+          "offset": 2812,
+          "end": 2824,
+          "line": 56,
+          "value": " recorded="
+        },
+        {
+          "offset": 2875,
+          "end": 2889,
+          "line": 57,
+          "value": " duplicates="
+        },
+        {
+          "offset": 2918,
+          "end": 2934,
+          "line": 57,
+          "value": " acknowledged="
+        },
+        {
+          "offset": 3047,
+          "end": 3114,
+          "line": 60,
+          "value": "ERROR INVALID_INPUT expected no arguments, --file PATH, --mysql, "
+        },
+        {
+          "offset": 3141,
+          "end": 3190,
+          "line": 61,
+          "value": "--requests-mysql or --dispatch-outbox MAX_BATCH"
+        },
+        {
+          "offset": 3309,
+          "end": 3317,
+          "line": 65,
+          "value": "ERROR "
+        },
+        {
+          "offset": 3337,
+          "end": 3340,
+          "line": 65,
+          "value": " "
+        },
+        {
+          "offset": 3462,
+          "end": 3478,
+          "line": 68,
+          "value": "ERROR STORAGE "
+        },
+        {
+          "offset": 3813,
+          "end": 3823,
+          "line": 78,
+          "value": "requests"
+        },
+        {
+          "offset": 3996,
+          "end": 4062,
+          "line": 81,
+          "value": "request line must be one nonblank line of at most 600 characters"
+        },
+        {
+          "offset": 4121,
+          "end": 4127,
+          "line": 83,
+          "value": "\\s+"
+        },
+        {
+          "offset": 4163,
+          "end": 4172,
+          "line": 84,
+          "value": "request"
+        },
+        {
+          "offset": 4251,
+          "end": 4282,
+          "line": 86,
+          "value": "expected: request KEY COMMAND"
+        },
+        {
+          "offset": 5011,
+          "end": 5014,
+          "line": 105,
+          "value": "#"
+        },
+        {
+          "offset": 5212,
+          "end": 5220,
+          "line": 111,
+          "value": "ERROR "
+        },
+        {
+          "offset": 5242,
+          "end": 5245,
+          "line": 111,
+          "value": " "
+        },
+        {
+          "offset": 5381,
+          "end": 5397,
+          "line": 114,
+          "value": "ERROR STORAGE "
+        },
+        {
+          "offset": 5960,
+          "end": 6000,
+          "line": 132,
+          "value": "command must contain 1..512 characters"
+        },
+        {
+          "offset": 6060,
+          "end": 6066,
+          "line": 134,
+          "value": "\\s+"
+        },
+        {
+          "offset": 6121,
+          "end": 6131,
+          "line": 136,
+          "value": "material"
+        },
+        {
+          "offset": 6170,
+          "end": 6175,
+          "line": 137,
+          "value": "add"
+        },
+        {
+          "offset": 6400,
+          "end": 6438,
+          "line": 142,
+          "value": "material kind must be RAW or PRODUCT"
+        },
+        {
+          "offset": 6562,
+          "end": 6576,
+          "line": 145,
+          "value": "OK material "
+        },
+        {
+          "offset": 6590,
+          "end": 6593,
+          "line": 145,
+          "value": " "
+        },
+        {
+          "offset": 6634,
+          "end": 6644,
+          "line": 147,
+          "value": "purchase"
+        },
+        {
+          "offset": 6718,
+          "end": 6730,
+          "line": 148,
+          "value": "production"
+        },
+        {
+          "offset": 6777,
+          "end": 6784,
+          "line": 149,
+          "value": "stock"
+        },
+        {
+          "offset": 6870,
+          "end": 6892,
+          "line": 151,
+          "value": "expected: stock CODE"
+        },
+        {
+          "offset": 7015,
+          "end": 7023,
+          "line": 154,
+          "value": "STOCK "
+        },
+        {
+          "offset": 7033,
+          "end": 7036,
+          "line": 154,
+          "value": " "
+        },
+        {
+          "offset": 7123,
+          "end": 7142,
+          "line": 156,
+          "value": "unknown command: "
+        },
+        {
+          "offset": 7324,
+          "end": 7350,
+          "line": 164,
+          "value": "expected purchase action"
+        },
+        {
+          "offset": 7415,
+          "end": 7423,
+          "line": 167,
+          "value": "create"
+        },
+        {
+          "offset": 7886,
+          "end": 7900,
+          "line": 177,
+          "value": "OK purchase "
+        },
+        {
+          "offset": 7908,
+          "end": 7911,
+          "line": 177,
+          "value": " "
+        },
+        {
+          "offset": 7976,
+          "end": 7985,
+          "line": 179,
+          "value": "approve"
+        },
+        {
+          "offset": 7987,
+          "end": 7995,
+          "line": 179,
+          "value": "cancel"
+        },
+        {
+          "offset": 8194,
+          "end": 8203,
+          "line": 183,
+          "value": "approve"
+        },
+        {
+          "offset": 8352,
+          "end": 8366,
+          "line": 188,
+          "value": "OK purchase "
+        },
+        {
+          "offset": 8374,
+          "end": 8377,
+          "line": 188,
+          "value": " "
+        },
+        {
+          "offset": 8430,
+          "end": 8439,
+          "line": 190,
+          "value": "receive"
+        },
+        {
+          "offset": 8478,
+          "end": 8487,
+          "line": 191,
+          "value": "receive"
+        },
+        {
+          "offset": 8610,
+          "end": 8624,
+          "line": 194,
+          "value": "OK purchase "
+        },
+        {
+          "offset": 8632,
+          "end": 8643,
+          "line": 194,
+          "value": " RECEIVED"
+        },
+        {
+          "offset": 8676,
+          "end": 8682,
+          "line": 196,
+          "value": "show"
+        },
+        {
+          "offset": 8721,
+          "end": 8727,
+          "line": 197,
+          "value": "show"
+        },
+        {
+          "offset": 8865,
+          "end": 8876,
+          "line": 200,
+          "value": "PURCHASE "
+        },
+        {
+          "offset": 8884,
+          "end": 8887,
+          "line": 200,
+          "value": " "
+        },
+        {
+          "offset": 8916,
+          "end": 8919,
+          "line": 200,
+          "value": " "
+        },
+        {
+          "offset": 8966,
+          "end": 8969,
+          "line": 201,
+          "value": " "
+        },
+        {
+          "offset": 9047,
+          "end": 9074,
+          "line": 203,
+          "value": "unknown purchase action: "
+        },
+        {
+          "offset": 9232,
+          "end": 9260,
+          "line": 209,
+          "value": "expected production action"
+        },
+        {
+          "offset": 9325,
+          "end": 9333,
+          "line": 212,
+          "value": "create"
+        },
+        {
+          "offset": 10063,
+          "end": 10079,
+          "line": 225,
+          "value": "OK production "
+        },
+        {
+          "offset": 10087,
+          "end": 10090,
+          "line": 225,
+          "value": " "
+        },
+        {
+          "offset": 10158,
+          "end": 10167,
+          "line": 227,
+          "value": "approve"
+        },
+        {
+          "offset": 10169,
+          "end": 10176,
+          "line": 227,
+          "value": "issue"
+        },
+        {
+          "offset": 10178,
+          "end": 10186,
+          "line": 227,
+          "value": "rework"
+        },
+        {
+          "offset": 10188,
+          "end": 10196,
+          "line": 227,
+          "value": "cancel"
+        },
+        {
+          "offset": 10425,
+          "end": 10434,
+          "line": 232,
+          "value": "approve"
+        },
+        {
+          "offset": 10485,
+          "end": 10492,
+          "line": 233,
+          "value": "issue"
+        },
+        {
+          "offset": 10541,
+          "end": 10549,
+          "line": 234,
+          "value": "rework"
+        },
+        {
+          "offset": 10599,
+          "end": 10607,
+          "line": 235,
+          "value": "cancel"
+        },
+        {
+          "offset": 10682,
+          "end": 10711,
+          "line": 236,
+          "value": "unknown production action: "
+        },
+        {
+          "offset": 10793,
+          "end": 10809,
+          "line": 238,
+          "value": "OK production "
+        },
+        {
+          "offset": 10817,
+          "end": 10820,
+          "line": 238,
+          "value": " "
+        },
+        {
+          "offset": 10876,
+          "end": 10885,
+          "line": 240,
+          "value": "quality"
+        },
+        {
+          "offset": 10924,
+          "end": 10933,
+          "line": 241,
+          "value": "quality"
+        },
+        {
+          "offset": 11244,
+          "end": 11281,
+          "line": 247,
+          "value": "quality result must be PASS or FAIL"
+        },
+        {
+          "offset": 11470,
+          "end": 11486,
+          "line": 251,
+          "value": "OK production "
+        },
+        {
+          "offset": 11494,
+          "end": 11497,
+          "line": 251,
+          "value": " "
+        },
+        {
+          "offset": 11553,
+          "end": 11563,
+          "line": 253,
+          "value": "complete"
+        },
+        {
+          "offset": 11602,
+          "end": 11612,
+          "line": 254,
+          "value": "complete"
+        },
+        {
+          "offset": 12046,
+          "end": 12062,
+          "line": 261,
+          "value": "OK production "
+        },
+        {
+          "offset": 12070,
+          "end": 12082,
+          "line": 261,
+          "value": " COMPLETED"
+        },
+        {
+          "offset": 12183,
+          "end": 12189,
+          "line": 264,
+          "value": "show"
+        },
+        {
+          "offset": 12228,
+          "end": 12234,
+          "line": 265,
+          "value": "show"
+        },
+        {
+          "offset": 12405,
+          "end": 12418,
+          "line": 268,
+          "value": "PRODUCTION "
+        },
+        {
+          "offset": 12426,
+          "end": 12429,
+          "line": 268,
+          "value": " "
+        },
+        {
+          "offset": 12483,
+          "end": 12486,
+          "line": 269,
+          "value": " "
+        },
+        {
+          "offset": 12512,
+          "end": 12515,
+          "line": 269,
+          "value": " "
+        },
+        {
+          "offset": 12547,
+          "end": 12550,
+          "line": 269,
+          "value": " "
+        },
+        {
+          "offset": 12606,
+          "end": 12609,
+          "line": 270,
+          "value": " "
+        },
+        {
+          "offset": 12690,
+          "end": 12719,
+          "line": 272,
+          "value": "unknown production action: "
+        },
+        {
+          "offset": 13012,
+          "end": 13024,
+          "line": 281,
+          "value": "controlled"
+        },
+        {
+          "offset": 13091,
+          "end": 13134,
+          "line": 284,
+          "value": "expected optional final token: controlled"
+        },
+        {
+          "offset": 13315,
+          "end": 13337,
+          "line": 289,
+          "value": "wrong arguments for "
+        },
+        {
+          "offset": 13351,
+          "end": 13354,
+          "line": 289,
+          "value": " "
+        },
+        {
+          "offset": 13572,
+          "end": 13580,
+          "line": 298,
+          "value": "[0-9]+"
+        },
+        {
+          "offset": 13616,
+          "end": 13660,
+          "line": 299,
+          "value": "pieces must be an integer in 1..2147483647"
+        },
+        {
+          "offset": 13842,
+          "end": 13886,
+          "line": 304,
+          "value": "pieces must be an integer in 1..2147483647"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.FactoryReplay",
+      "path": "src/main/java/factoryos/FactoryReplay.java",
+      "sha256": "53d369427d7f37713f386d7dce74dbcead8c4f1b66227374309ceec80fdcba8e",
+      "literals": [
+        {
+          "offset": 326,
+          "end": 336,
+          "line": 13,
+          "value": "commands"
+        },
+        {
+          "offset": 726,
+          "end": 768,
+          "line": 19,
+          "value": "journal contains an invalid command line"
+        },
+        {
+          "offset": 861,
+          "end": 866,
+          "line": 22,
+          "value": "OK "
+        },
+        {
+          "offset": 916,
+          "end": 942,
+          "line": 23,
+          "value": "journal contains a query"
+        },
+        {
+          "offset": 1060,
+          "end": 1093,
+          "line": 26,
+          "value": "journal violates business rules"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.governance.AccessException",
+      "path": "src/main/java/factoryos/governance/AccessException.java",
+      "sha256": "b57393ec22d46ac3ca77f9c052bd39908cabed791287e47836a229ea90b84c52",
+      "literals": [
+        {
+          "offset": 523,
+          "end": 581,
+          "line": 13,
+          "value": "access refusal requires status 401/403, code and message"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.governance.AccessPolicy",
+      "path": "src/main/java/factoryos/governance/AccessPolicy.java",
+      "sha256": "aeb4f664327850e6df3874ce3ecf97de0b5e3501b6731919bf90f0e498556c9b",
+      "literals": [
+        {
+          "offset": 418,
+          "end": 472,
+          "line": 11,
+          "value": "authorization requires an actor and one command line"
+        },
+        {
+          "offset": 532,
+          "end": 538,
+          "line": 13,
+          "value": "\\s+"
+        },
+        {
+          "offset": 702,
+          "end": 712,
+          "line": 18,
+          "value": "purchase"
+        },
+        {
+          "offset": 733,
+          "end": 745,
+          "line": 18,
+          "value": "production"
+        },
+        {
+          "offset": 803,
+          "end": 811,
+          "line": 19,
+          "value": "create"
+        },
+        {
+          "offset": 864,
+          "end": 876,
+          "line": 20,
+          "value": "controlled"
+        },
+        {
+          "offset": 909,
+          "end": 966,
+          "line": 21,
+          "value": "governed creation requires controlled approval workflow"
+        },
+        {
+          "offset": 1197,
+          "end": 1236,
+          "line": 27,
+          "value": "actor role does not allow this action"
+        },
+        {
+          "offset": 1404,
+          "end": 1411,
+          "line": 33,
+          "value": "stock"
+        },
+        {
+          "offset": 1511,
+          "end": 1521,
+          "line": 36,
+          "value": "material"
+        },
+        {
+          "offset": 1563,
+          "end": 1568,
+          "line": 36,
+          "value": "add"
+        },
+        {
+          "offset": 1680,
+          "end": 1703,
+          "line": 40,
+          "value": "unknown command shape"
+        },
+        {
+          "offset": 1744,
+          "end": 1754,
+          "line": 42,
+          "value": "purchase"
+        },
+        {
+          "offset": 1819,
+          "end": 1825,
+          "line": 44,
+          "value": "show"
+        },
+        {
+          "offset": 1884,
+          "end": 1893,
+          "line": 45,
+          "value": "approve"
+        },
+        {
+          "offset": 1895,
+          "end": 1903,
+          "line": 45,
+          "value": "cancel"
+        },
+        {
+          "offset": 1964,
+          "end": 1973,
+          "line": 46,
+          "value": "receive"
+        },
+        {
+          "offset": 2035,
+          "end": 2043,
+          "line": 47,
+          "value": "create"
+        },
+        {
+          "offset": 2108,
+          "end": 2133,
+          "line": 48,
+          "value": "unknown purchase action"
+        },
+        {
+          "offset": 2189,
+          "end": 2201,
+          "line": 51,
+          "value": "production"
+        },
+        {
+          "offset": 2266,
+          "end": 2272,
+          "line": 53,
+          "value": "show"
+        },
+        {
+          "offset": 2331,
+          "end": 2340,
+          "line": 54,
+          "value": "approve"
+        },
+        {
+          "offset": 2342,
+          "end": 2350,
+          "line": 54,
+          "value": "cancel"
+        },
+        {
+          "offset": 2411,
+          "end": 2418,
+          "line": 55,
+          "value": "issue"
+        },
+        {
+          "offset": 2420,
+          "end": 2428,
+          "line": 55,
+          "value": "rework"
+        },
+        {
+          "offset": 2430,
+          "end": 2440,
+          "line": 55,
+          "value": "complete"
+        },
+        {
+          "offset": 2502,
+          "end": 2511,
+          "line": 56,
+          "value": "quality"
+        },
+        {
+          "offset": 2573,
+          "end": 2581,
+          "line": 57,
+          "value": "create"
+        },
+        {
+          "offset": 2646,
+          "end": 2673,
+          "line": 58,
+          "value": "unknown production action"
+        },
+        {
+          "offset": 2723,
+          "end": 2746,
+          "line": 61,
+          "value": "unknown command shape"
+        },
+        {
+          "offset": 2955,
+          "end": 2967,
+          "line": 66,
+          "value": "controlled"
+        },
+        {
+          "offset": 3044,
+          "end": 3069,
+          "line": 69,
+          "value": "unknown creation syntax"
+        },
+        {
+          "offset": 3232,
+          "end": 3255,
+          "line": 74,
+          "value": "unknown command shape"
+        },
+        {
+          "offset": 3624,
+          "end": 3635,
+          "line": 88,
+          "value": "FORBIDDEN"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.governance.Actor",
+      "path": "src/main/java/factoryos/governance/Actor.java",
+      "sha256": "098c1fa45fa89da283effbf384e7034df4c25a28df82aa16be3aa38fae3c8eca",
+      "literals": [
+        {
+          "offset": 214,
+          "end": 248,
+          "line": 8,
+          "value": "[A-Za-z0-9][A-Za-z0-9._:-]{0,63}"
+        },
+        {
+          "offset": 365,
+          "end": 423,
+          "line": 10,
+          "value": "actor requires a 1..64 character ASCII identity and role"
+        },
+        {
+          "offset": 510,
+          "end": 526,
+          "line": 15,
+          "value": "local-teaching"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.governance.DatabaseSnapshotCli",
+      "path": "src/main/java/factoryos/governance/DatabaseSnapshotCli.java",
+      "sha256": "b79fd6c220b98ede07352147990e337586b447427d8f50f656c23eff826aa354",
+      "literals": [
+        {
+          "offset": 972,
+          "end": 989,
+          "line": 32,
+          "value": "command_journal"
+        },
+        {
+          "offset": 991,
+          "end": 1014,
+          "line": 32,
+          "value": "flyway_schema_history"
+        },
+        {
+          "offset": 1028,
+          "end": 1059,
+          "line": 33,
+          "value": "production_completion_receipt"
+        },
+        {
+          "offset": 1061,
+          "end": 1080,
+          "line": 33,
+          "value": "production_outbox"
+        },
+        {
+          "offset": 1082,
+          "end": 1097,
+          "line": 33,
+          "value": "request_audit"
+        },
+        {
+          "offset": 1099,
+          "end": 1115,
+          "line": 33,
+          "value": "request_result"
+        },
+        {
+          "offset": 1451,
+          "end": 1519,
+          "line": 43,
+          "value": "snapshot requires one new output file inside the current workspace"
+        },
+        {
+          "offset": 1964,
+          "end": 1985,
+          "line": 51,
+          "value": "SNAPSHOT_OK schema="
+        },
+        {
+          "offset": 1997,
+          "end": 2007,
+          "line": 51,
+          "value": " tables="
+        },
+        {
+          "offset": 2246,
+          "end": 2318,
+          "line": 56,
+          "value": "snapshot settings must identify the exact owned test or restore schema"
+        },
+        {
+          "offset": 2688,
+          "end": 2722,
+          "line": 62,
+          "value": "SET SESSION time_zone = '+00:00'"
+        },
+        {
+          "offset": 3459,
+          "end": 3504,
+          "line": 77,
+          "value": "cannot read the canonical database snapshot"
+        },
+        {
+          "offset": 4005,
+          "end": 4097,
+          "line": 88,
+          "value": "SELECT AUTO_INCREMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_NAME=?"
+        },
+        {
+          "offset": 4316,
+          "end": 4354,
+          "line": 92,
+          "value": "snapshot table metadata is missing: "
+        },
+        {
+          "offset": 4535,
+          "end": 4538,
+          "line": 97,
+          "value": ","
+        },
+        {
+          "offset": 4773,
+          "end": 4789,
+          "line": 100,
+          "value": "SELECT * FROM "
+        },
+        {
+          "offset": 4808,
+          "end": 4820,
+          "line": 100,
+          "value": " ORDER BY "
+        },
+        {
+          "offset": 5015,
+          "end": 5059,
+          "line": 103,
+          "value": "snapshot observed changing table columns: "
+        },
+        {
+          "offset": 5310,
+          "end": 5353,
+          "line": 107,
+          "value": "snapshot observed changing column order: "
+        },
+        {
+          "offset": 5549,
+          "end": 5606,
+          "line": 112,
+          "value": "snapshot exceeds the explicit 200000-row teaching limit"
+        },
+        {
+          "offset": 7021,
+          "end": 7121,
+          "line": 138,
+          "value": "SELECT COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,EXTRA,CHARACTER_SET_NAME,COLLATION_NAME "
+        },
+        {
+          "offset": 7148,
+          "end": 7245,
+          "line": 139,
+          "value": "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME=? ORDER BY ORDINAL_POSITION"
+        },
+        {
+          "offset": 7797,
+          "end": 7832,
+          "line": 150,
+          "value": "snapshot has no visible columns: "
+        },
+        {
+          "offset": 8208,
+          "end": 8217,
+          "line": 157,
+          "value": "KEY_SEQ"
+        },
+        {
+          "offset": 8237,
+          "end": 8250,
+          "line": 157,
+          "value": "COLUMN_NAME"
+        },
+        {
+          "offset": 8324,
+          "end": 8369,
+          "line": 159,
+          "value": "canonical snapshot requires a primary key: "
+        },
+        {
+          "offset": 8676,
+          "end": 8778,
+          "line": 166,
+          "value": "SELECT TABLE_NAME,TABLE_TYPE FROM information_schema.TABLES WHERE TABLE_SCHEMA=? ORDER BY TABLE_NAME"
+        },
+        {
+          "offset": 8983,
+          "end": 8995,
+          "line": 170,
+          "value": "BASE TABLE"
+        },
+        {
+          "offset": 9049,
+          "end": 9097,
+          "line": 171,
+          "value": "snapshot refuses views and unknown table types"
+        },
+        {
+          "offset": 9282,
+          "end": 9342,
+          "line": 177,
+          "value": "snapshot requires exactly the six current FactoryOS tables"
+        },
+        {
+          "offset": 9495,
+          "end": 9504,
+          "line": 182,
+          "value": "SHA-256"
+        },
+        {
+          "offset": 9654,
+          "end": 9696,
+          "line": 184,
+          "value": "cannot encode the canonical table digest"
+        },
+        {
+          "offset": 9818,
+          "end": 9843,
+          "line": 189,
+          "value": "factoryos_teaching_test"
+        },
+        {
+          "offset": 9845,
+          "end": 9869,
+          "line": 189,
+          "value": "factoryos_restore_test"
+        },
+        {
+          "offset": 9902,
+          "end": 9958,
+          "line": 190,
+          "value": "jdbc:mysql://(?:127\\.0\\.0\\.1|localhost):[0-9]{1,5}/"
+        },
+        {
+          "offset": 9970,
+          "end": 9977,
+          "line": 190,
+          "value": "\\?.*"
+        },
+        {
+          "offset": 10070,
+          "end": 10144,
+          "line": 194,
+          "value": "snapshot is limited to factoryos_teaching_test or factoryos_restore_test"
+        },
+        {
+          "offset": 10262,
+          "end": 10286,
+          "line": 198,
+          "value": "[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "offset": 10328,
+          "end": 10377,
+          "line": 199,
+          "value": "snapshot received an unsafe database identifier"
+        },
+        {
+          "offset": 10405,
+          "end": 10408,
+          "line": 201,
+          "value": "`"
+        },
+        {
+          "offset": 10424,
+          "end": 10427,
+          "line": 201,
+          "value": "`"
+        },
+        {
+          "offset": 10540,
+          "end": 10542,
+          "line": 205,
+          "value": ""
+        },
+        {
+          "offset": 10759,
+          "end": 10824,
+          "line": 208,
+          "value": "snapshot output must be a new file inside the current workspace"
+        },
+        {
+          "offset": 11004,
+          "end": 11079,
+          "line": 212,
+          "value": "snapshot output directory must already exist inside the current workspace"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.governance.Role",
+      "path": "src/main/java/factoryos/governance/Role.java",
+      "sha256": "1d3b95dbf0135cc69cd77283f0e00e37a99b742d833c7ca368306792c055755e",
+      "literals": []
+    },
+    {
+      "class": "factoryos.governance.TokenAuthenticator",
+      "path": "src/main/java/factoryos/governance/TokenAuthenticator.java",
+      "sha256": "8e560b3e0af2bbd979566e83db4d818433a61adf93dcd64affdf50e3b34cbc85",
+      "literals": [
+        {
+          "offset": 669,
+          "end": 738,
+          "line": 17,
+          "value": "three distinct 32..128 character ASCII URL-safe tokens are required"
+        },
+        {
+          "offset": 1333,
+          "end": 1342,
+          "line": 31,
+          "value": "Bearer "
+        },
+        {
+          "offset": 1805,
+          "end": 1813,
+          "line": 40,
+          "value": "viewer"
+        },
+        {
+          "offset": 1892,
+          "end": 1902,
+          "line": 43,
+          "value": "operator"
+        },
+        {
+          "offset": 1982,
+          "end": 1991,
+          "line": 46,
+          "value": "manager"
+        },
+        {
+          "offset": 2197,
+          "end": 2220,
+          "line": 53,
+          "value": "[A-Za-z0-9_-]{32,128}"
+        },
+        {
+          "offset": 2325,
+          "end": 2342,
+          "line": 57,
+          "value": "UNAUTHENTICATED"
+        },
+        {
+          "offset": 2344,
+          "end": 2380,
+          "line": 57,
+          "value": "one valid Bearer token is required"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.history.CommandKind",
+      "path": "src/main/java/factoryos/history/CommandKind.java",
+      "sha256": "215cac6ff72a533926aa73eeabf17c7e6941b15590a771155489b435de7138a3",
+      "literals": [
+        {
+          "offset": 647,
+          "end": 716,
+          "line": 16,
+          "value": "history command must be one nonblank line of at most 512 characters"
+        },
+        {
+          "offset": 776,
+          "end": 782,
+          "line": 18,
+          "value": "\\s+"
+        },
+        {
+          "offset": 846,
+          "end": 889,
+          "line": 20,
+          "value": "history requires a known mutation command"
+        },
+        {
+          "offset": 936,
+          "end": 939,
+          "line": 22,
+          "value": " "
+        },
+        {
+          "offset": 971,
+          "end": 985,
+          "line": 23,
+          "value": "material add"
+        },
+        {
+          "offset": 1020,
+          "end": 1037,
+          "line": 24,
+          "value": "purchase create"
+        },
+        {
+          "offset": 1075,
+          "end": 1093,
+          "line": 25,
+          "value": "purchase approve"
+        },
+        {
+          "offset": 1132,
+          "end": 1149,
+          "line": 26,
+          "value": "purchase cancel"
+        },
+        {
+          "offset": 1187,
+          "end": 1205,
+          "line": 27,
+          "value": "purchase receive"
+        },
+        {
+          "offset": 1244,
+          "end": 1263,
+          "line": 28,
+          "value": "production create"
+        },
+        {
+          "offset": 1303,
+          "end": 1323,
+          "line": 29,
+          "value": "production approve"
+        },
+        {
+          "offset": 1364,
+          "end": 1382,
+          "line": 30,
+          "value": "production issue"
+        },
+        {
+          "offset": 1421,
+          "end": 1440,
+          "line": 31,
+          "value": "production rework"
+        },
+        {
+          "offset": 1480,
+          "end": 1499,
+          "line": 32,
+          "value": "production cancel"
+        },
+        {
+          "offset": 1539,
+          "end": 1559,
+          "line": 33,
+          "value": "production quality"
+        },
+        {
+          "offset": 1600,
+          "end": 1621,
+          "line": 34,
+          "value": "production complete"
+        },
+        {
+          "offset": 1683,
+          "end": 1726,
+          "line": 35,
+          "value": "history requires a known mutation command"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.history.HistoryEntry",
+      "path": "src/main/java/factoryos/history/HistoryEntry.java",
+      "sha256": "58b7d24ac3e2b1aaa43ebf01723a5d40590fe740ade4762b4707ff8d27d7e778",
+      "literals": [
+        {
+          "offset": 263,
+          "end": 281,
+          "line": 8,
+          "value": "[1-9][0-9]{0,18}"
+        },
+        {
+          "offset": 729,
+          "end": 806,
+          "line": 23,
+          "value": "history entry requires a positive BIGINT sequence and matching command kind"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.history.HistoryPage",
+      "path": "src/main/java/factoryos/history/HistoryPage.java",
+      "sha256": "1be2d16b17d1adeae34a9d690abf4fd450cff0eba681fb46f4616912efd3ae45",
+      "literals": [
+        {
+          "offset": 971,
+          "end": 1054,
+          "line": 28,
+          "value": "history page must contain at most 100 increasing entries and an exact next cursor"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.history.HistoryQuery",
+      "path": "src/main/java/factoryos/history/HistoryQuery.java",
+      "sha256": "2d75200069cf8667a32acbb065ca7beff179ef77b4410b008474f5f07bca153c",
+      "literals": [
+        {
+          "offset": 374,
+          "end": 450,
+          "line": 10,
+          "value": "history requires kind, after in 0..9223372036854775807 and limit in 1..100"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.http.CommandServlet",
+      "path": "src/main/java/factoryos/http/CommandServlet.java",
+      "sha256": "e4dffd49a6b65a11b4808c61cf5ff2939813bcf5a4f5b881b74ef4ba5fe1f1ae",
+      "literals": [
+        {
+          "offset": 660,
+          "end": 673,
+          "line": 18,
+          "value": "application"
+        },
+        {
+          "offset": 855,
+          "end": 861,
+          "line": 24,
+          "value": "POST"
+        },
+        {
+          "offset": 897,
+          "end": 904,
+          "line": 25,
+          "value": "Allow"
+        },
+        {
+          "offset": 906,
+          "end": 912,
+          "line": 25,
+          "value": "POST"
+        },
+        {
+          "offset": 1023,
+          "end": 1038,
+          "line": 27,
+          "value": "INVALID_INPUT"
+        },
+        {
+          "offset": 1040,
+          "end": 1058,
+          "line": 27,
+          "value": "POST is required"
+        },
+        {
+          "offset": 1677,
+          "end": 1694,
+          "line": 42,
+          "value": "Idempotency-Key"
+        },
+        {
+          "offset": 2154,
+          "end": 2172,
+          "line": 55,
+          "value": "application/json"
+        },
+        {
+          "offset": 2213,
+          "end": 2220,
+          "line": 56,
+          "value": "UTF-8"
+        },
+        {
+          "offset": 2250,
+          "end": 2265,
+          "line": 57,
+          "value": "Cache-Control"
+        },
+        {
+          "offset": 2267,
+          "end": 2277,
+          "line": 57,
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.http.HttpPayload",
+      "path": "src/main/java/factoryos/http/HttpPayload.java",
+      "sha256": "cddb1db4bf8d0f4cf45b7c8d3c45938b330b30f8ac11ef51c7f5acc739a39b14",
+      "literals": [
+        {
+          "offset": 1562,
+          "end": 1603,
+          "line": 38,
+          "value": "request body must contain 1..2048 bytes"
+        },
+        {
+          "offset": 1985,
+          "end": 2019,
+          "line": 47,
+          "value": "request body must be valid UTF-8"
+        },
+        {
+          "offset": 2199,
+          "end": 2262,
+          "line": 53,
+          "value": "request body must be one JSON object without duplicate fields"
+        },
+        {
+          "offset": 2381,
+          "end": 2390,
+          "line": 56,
+          "value": "command"
+        },
+        {
+          "offset": 2408,
+          "end": 2417,
+          "line": 56,
+          "value": "command"
+        },
+        {
+          "offset": 2460,
+          "end": 2504,
+          "line": 57,
+          "value": "request must contain only a command string"
+        },
+        {
+          "offset": 2554,
+          "end": 2563,
+          "line": 59,
+          "value": "command"
+        },
+        {
+          "offset": 2739,
+          "end": 2795,
+          "line": 62,
+          "value": "command must be one nonblank line of 1..512 characters"
+        },
+        {
+          "offset": 3192,
+          "end": 3205,
+          "line": 74,
+          "value": "application"
+        },
+        {
+          "offset": 3671,
+          "end": 3680,
+          "line": 83,
+          "value": "STORAGE"
+        },
+        {
+          "offset": 3682,
+          "end": 3714,
+          "line": 83,
+          "value": "command storage is unavailable"
+        },
+        {
+          "offset": 3886,
+          "end": 3894,
+          "line": 89,
+          "value": "values"
+        },
+        {
+          "offset": 3956,
+          "end": 3996,
+          "line": 91,
+          "value": "exactly one Idempotency-Key is allowed"
+        },
+        {
+          "offset": 4182,
+          "end": 4193,
+          "line": 97,
+          "value": "rejection"
+        },
+        {
+          "offset": 4706,
+          "end": 4716,
+          "line": 108,
+          "value": "response"
+        },
+        {
+          "offset": 5140,
+          "end": 5185,
+          "line": 117,
+          "value": "response must contain a result or a refusal"
+        },
+        {
+          "offset": 5398,
+          "end": 5419,
+          "line": 125,
+          "value": "invalid HTTP status"
+        },
+        {
+          "offset": 5477,
+          "end": 5483,
+          "line": 127,
+          "value": "body"
+        },
+        {
+          "offset": 5626,
+          "end": 5676,
+          "line": 133,
+          "value": "Content-Type must be application/json with UTF-8"
+        },
+        {
+          "offset": 5732,
+          "end": 5735,
+          "line": 135,
+          "value": ";"
+        },
+        {
+          "offset": 5789,
+          "end": 5807,
+          "line": 136,
+          "value": "application/json"
+        },
+        {
+          "offset": 5858,
+          "end": 5908,
+          "line": 137,
+          "value": "Content-Type must be application/json with UTF-8"
+        },
+        {
+          "offset": 6034,
+          "end": 6073,
+          "line": 141,
+          "value": "(?i)charset\\s*=\\s*(UTF-8|\"UTF-8\")"
+        },
+        {
+          "offset": 6108,
+          "end": 6136,
+          "line": 142,
+          "value": "JSON charset must be UTF-8"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.http.ServletServer",
+      "path": "src/main/java/factoryos/http/ServletServer.java",
+      "sha256": "1d6d280b1c9218135ef5ee6a9d7822c2717b64735ee20e7c062248356330aac4",
+      "literals": [
+        {
+          "offset": 902,
+          "end": 915,
+          "line": 26,
+          "value": "application"
+        },
+        {
+          "offset": 1005,
+          "end": 1028,
+          "line": 28,
+          "value": "port must be 0..65535"
+        },
+        {
+          "offset": 1091,
+          "end": 1111,
+          "line": 30,
+          "value": "factoryos-servlet-"
+        },
+        {
+          "offset": 1310,
+          "end": 1319,
+          "line": 35,
+          "value": "address"
+        },
+        {
+          "offset": 1321,
+          "end": 1332,
+          "line": 35,
+          "value": "127.0.0.1"
+        },
+        {
+          "offset": 1369,
+          "end": 1388,
+          "line": 36,
+          "value": "connectionTimeout"
+        },
+        {
+          "offset": 1390,
+          "end": 1396,
+          "line": 36,
+          "value": "5000"
+        },
+        {
+          "offset": 1433,
+          "end": 1445,
+          "line": 37,
+          "value": "maxThreads"
+        },
+        {
+          "offset": 1447,
+          "end": 1451,
+          "line": 37,
+          "value": "16"
+        },
+        {
+          "offset": 1488,
+          "end": 1501,
+          "line": 38,
+          "value": "acceptCount"
+        },
+        {
+          "offset": 1503,
+          "end": 1507,
+          "line": 38,
+          "value": "32"
+        },
+        {
+          "offset": 1544,
+          "end": 1560,
+          "line": 39,
+          "value": "maxSwallowSize"
+        },
+        {
+          "offset": 1562,
+          "end": 1568,
+          "line": 39,
+          "value": "2048"
+        },
+        {
+          "offset": 1608,
+          "end": 1615,
+          "line": 40,
+          "value": "UTF-8"
+        },
+        {
+          "offset": 1694,
+          "end": 1700,
+          "line": 41,
+          "value": "root"
+        },
+        {
+          "offset": 1752,
+          "end": 1754,
+          "line": 42,
+          "value": ""
+        },
+        {
+          "offset": 1949,
+          "end": 1959,
+          "line": 45,
+          "value": "commands"
+        },
+        {
+          "offset": 2040,
+          "end": 2051,
+          "line": 46,
+          "value": "/commands"
+        },
+        {
+          "offset": 2053,
+          "end": 2063,
+          "line": 46,
+          "value": "commands"
+        },
+        {
+          "offset": 4010,
+          "end": 4060,
+          "line": 107,
+          "value": "FactoryOS Servlet listening on http://127.0.0.1:"
+        },
+        {
+          "offset": 4206,
+          "end": 4212,
+          "line": 113,
+          "value": "args"
+        },
+        {
+          "offset": 4350,
+          "end": 4362,
+          "line": 117,
+          "value": "[0-9]{1,5}"
+        },
+        {
+          "offset": 4414,
+          "end": 4454,
+          "line": 118,
+          "value": "expected one port argument in 1..65535"
+        },
+        {
+          "offset": 4600,
+          "end": 4623,
+          "line": 122,
+          "value": "port must be 1..65535"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.Identifiers",
+      "path": "src/main/java/factoryos/Identifiers.java",
+      "sha256": "e9aa5e1beb2cf34bcee8a53a0800aeca5ed9cabbd800c56fb851365603c3d844",
+      "literals": [
+        {
+          "offset": 200,
+          "end": 222,
+          "line": 9,
+          "value": "[A-Z][A-Z0-9-]{0,39}"
+        },
+        {
+          "offset": 323,
+          "end": 367,
+          "line": 11,
+          "value": "identifier must match [A-Z][A-Z0-9-]{0,39}"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.Inventory",
+      "path": "src/main/java/factoryos/Inventory.java",
+      "sha256": "891a9c7706c54cffe4416fa2212152dcfee716803ef40ca1ad3b882e55de643d",
+      "literals": [
+        {
+          "offset": 309,
+          "end": 319,
+          "line": 11,
+          "value": "material"
+        },
+        {
+          "offset": 451,
+          "end": 488,
+          "line": 14,
+          "value": "initial pieces must not be negative"
+        },
+        {
+          "offset": 1068,
+          "end": 1079,
+          "line": 31,
+          "value": "material="
+        },
+        {
+          "offset": 1100,
+          "end": 1114,
+          "line": 31,
+          "value": ", available="
+        },
+        {
+          "offset": 1163,
+          "end": 1177,
+          "line": 32,
+          "value": ", requested="
+        }
+      ]
+    },
+    {
+      "class": "factoryos.Material",
+      "path": "src/main/java/factoryos/Material.java",
+      "sha256": "db239d984e84184876cc4e90ffe90a6df1033fdb54ea0a005bd1d2917f8ca5ce",
+      "literals": [
+        {
+          "offset": 334,
+          "end": 372,
+          "line": 11,
+          "value": "material kind must be RAW or PRODUCT"
+        },
+        {
+          "offset": 562,
+          "end": 573,
+          "line": 18,
+          "value": "material "
+        },
+        {
+          "offset": 583,
+          "end": 594,
+          "line": 18,
+          "value": " must be "
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.CommandRequest",
+      "path": "src/main/java/factoryos/persistence/CommandRequest.java",
+      "sha256": "0b238bd22c86611dc385851d046d3bb8d3c23e2155c0c69c7afda3a948bed8fd",
+      "literals": [
+        {
+          "offset": 300,
+          "end": 334,
+          "line": 9,
+          "value": "[A-Za-z0-9][A-Za-z0-9._:-]{0,63}"
+        },
+        {
+          "offset": 365,
+          "end": 425,
+          "line": 10,
+          "value": "request key must contain 1..64 ASCII identifier characters"
+        },
+        {
+          "offset": 693,
+          "end": 754,
+          "line": 15,
+          "value": "command must be one valid Unicode line of 1..512 characters"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.CommandStore",
+      "path": "src/main/java/factoryos/persistence/CommandStore.java",
+      "sha256": "1f3daba84db793721b6d20a9424e3a9bdb1fe96081b356aa5eeed564c53338f1",
+      "literals": []
+    },
+    {
+      "class": "factoryos.persistence.DatabaseSettings",
+      "path": "src/main/java/factoryos/persistence/DatabaseSettings.java",
+      "sha256": "02c51b73f0d3fbd240a7027f1c36a049915a56e74e7bda938f88aacfe22bf9fb",
+      "literals": [
+        {
+          "offset": 368,
+          "end": 424,
+          "line": 12,
+          "value": "jdbc:mysql://(127\\.0\\.0\\.1|localhost):([0-9]{1,5})/"
+        },
+        {
+          "offset": 447,
+          "end": 492,
+          "line": 13,
+          "value": "([a-z][a-z0-9_]{0,63})(?:\\?([^\\r\\n#]*))?"
+        },
+        {
+          "offset": 565,
+          "end": 574,
+          "line": 15,
+          "value": "sslMode"
+        },
+        {
+          "offset": 576,
+          "end": 601,
+          "line": 15,
+          "value": "allowPublicKeyRetrieval"
+        },
+        {
+          "offset": 603,
+          "end": 623,
+          "line": 15,
+          "value": "connectionTimeZone"
+        },
+        {
+          "offset": 637,
+          "end": 653,
+          "line": 16,
+          "value": "connectTimeout"
+        },
+        {
+          "offset": 655,
+          "end": 670,
+          "line": 16,
+          "value": "socketTimeout"
+        },
+        {
+          "offset": 844,
+          "end": 903,
+          "line": 20,
+          "value": "configure a loopback JDBC URL, user and nonempty password"
+        },
+        {
+          "offset": 1062,
+          "end": 1082,
+          "line": 26,
+          "value": "FACTORYOS_JDBC_URL"
+        },
+        {
+          "offset": 1115,
+          "end": 1136,
+          "line": 27,
+          "value": "FACTORYOS_JDBC_USER"
+        },
+        {
+          "offset": 1153,
+          "end": 1178,
+          "line": 27,
+          "value": "FACTORYOS_JDBC_PASSWORD"
+        },
+        {
+          "offset": 1249,
+          "end": 1289,
+          "line": 32,
+          "value": "DatabaseSettings[credentials redacted]"
+        },
+        {
+          "offset": 1473,
+          "end": 1519,
+          "line": 38,
+          "value": "JDBC URL must identify one loopback database"
+        },
+        {
+          "offset": 1664,
+          "end": 1696,
+          "line": 42,
+          "value": "database port must be 1..65535"
+        },
+        {
+          "offset": 1886,
+          "end": 1889,
+          "line": 47,
+          "value": "&"
+        },
+        {
+          "offset": 1942,
+          "end": 1945,
+          "line": 48,
+          "value": "="
+        },
+        {
+          "offset": 2069,
+          "end": 2096,
+          "line": 50,
+          "value": "[A-Za-z0-9_./:+%-]{1,128}"
+        },
+        {
+          "offset": 2224,
+          "end": 2276,
+          "line": 52,
+          "value": "JDBC parameters must be known, explicit and unique"
+        },
+        {
+          "offset": 2352,
+          "end": 2368,
+          "line": 56,
+          "value": "connectTimeout"
+        },
+        {
+          "offset": 2370,
+          "end": 2376,
+          "line": 56,
+          "value": "2000"
+        },
+        {
+          "offset": 2410,
+          "end": 2425,
+          "line": 57,
+          "value": "socketTimeout"
+        },
+        {
+          "offset": 2427,
+          "end": 2433,
+          "line": 57,
+          "value": "8000"
+        },
+        {
+          "offset": 2480,
+          "end": 2496,
+          "line": 58,
+          "value": "connectTimeout"
+        },
+        {
+          "offset": 2551,
+          "end": 2566,
+          "line": 59,
+          "value": "socketTimeout"
+        },
+        {
+          "offset": 2617,
+          "end": 2626,
+          "line": 60,
+          "value": "sslMode"
+        },
+        {
+          "offset": 2668,
+          "end": 2678,
+          "line": 61,
+          "value": "DISABLED"
+        },
+        {
+          "offset": 2680,
+          "end": 2691,
+          "line": 61,
+          "value": "PREFERRED"
+        },
+        {
+          "offset": 2693,
+          "end": 2703,
+          "line": 61,
+          "value": "REQUIRED"
+        },
+        {
+          "offset": 2721,
+          "end": 2732,
+          "line": 62,
+          "value": "VERIFY_CA"
+        },
+        {
+          "offset": 2734,
+          "end": 2751,
+          "line": 62,
+          "value": "VERIFY_IDENTITY"
+        },
+        {
+          "offset": 2811,
+          "end": 2833,
+          "line": 63,
+          "value": "unknown JDBC sslMode"
+        },
+        {
+          "offset": 2891,
+          "end": 2916,
+          "line": 65,
+          "value": "allowPublicKeyRetrieval"
+        },
+        {
+          "offset": 2976,
+          "end": 2982,
+          "line": 66,
+          "value": "true"
+        },
+        {
+          "offset": 3008,
+          "end": 3015,
+          "line": 66,
+          "value": "false"
+        },
+        {
+          "offset": 3057,
+          "end": 3104,
+          "line": 67,
+          "value": "allowPublicKeyRetrieval must be true or false"
+        },
+        {
+          "offset": 3154,
+          "end": 3157,
+          "line": 69,
+          "value": "&"
+        },
+        {
+          "offset": 3237,
+          "end": 3240,
+          "line": 70,
+          "value": "="
+        },
+        {
+          "offset": 3287,
+          "end": 3302,
+          "line": 71,
+          "value": "jdbc:mysql://"
+        },
+        {
+          "offset": 3324,
+          "end": 3327,
+          "line": 71,
+          "value": ":"
+        },
+        {
+          "offset": 3337,
+          "end": 3340,
+          "line": 71,
+          "value": "/"
+        },
+        {
+          "offset": 3362,
+          "end": 3365,
+          "line": 71,
+          "value": "?"
+        },
+        {
+          "offset": 3491,
+          "end": 3508,
+          "line": 75,
+          "value": "[1-9][0-9]{0,4}"
+        },
+        {
+          "offset": 3593,
+          "end": 3655,
+          "line": 76,
+          "value": "JDBC timeouts must be positive and within the teaching limit"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.FileCommandStore",
+      "path": "src/main/java/factoryos/persistence/FileCommandStore.java",
+      "sha256": "53fbcbd083b18d7337f3b6e4dd015936e67fb170742cea2d7748eabdce7ba685",
+      "literals": [
+        {
+          "offset": 774,
+          "end": 798,
+          "line": 25,
+          "value": "FACTORYOS-COMMANDS 1\n"
+        },
+        {
+          "offset": 1194,
+          "end": 1205,
+          "line": 36,
+          "value": "stateFile"
+        },
+        {
+          "offset": 1377,
+          "end": 1406,
+          "line": 40,
+          "value": "state path must name a file"
+        },
+        {
+          "offset": 1487,
+          "end": 1497,
+          "line": 42,
+          "value": ".pending"
+        },
+        {
+          "offset": 1565,
+          "end": 1572,
+          "line": 43,
+          "value": ".lock"
+        },
+        {
+          "offset": 1967,
+          "end": 2000,
+          "line": 51,
+          "value": "state file already has a writer"
+        },
+        {
+          "offset": 2474,
+          "end": 2513,
+          "line": 63,
+          "value": "cannot acquire state-file writer lock"
+        },
+        {
+          "offset": 2886,
+          "end": 2918,
+          "line": 77,
+          "value": "state file exceeds 8 MiB limit"
+        },
+        {
+          "offset": 3320,
+          "end": 3324,
+          "line": 84,
+          "value": "\n"
+        },
+        {
+          "offset": 3420,
+          "end": 3472,
+          "line": 86,
+          "value": "state file has invalid version or incomplete lines"
+        },
+        {
+          "offset": 3916,
+          "end": 3952,
+          "line": 98,
+          "value": "cannot read valid UTF-8 state file"
+        },
+        {
+          "offset": 4349,
+          "end": 4353,
+          "line": 111,
+          "value": "\n"
+        },
+        {
+          "offset": 4367,
+          "end": 4371,
+          "line": 111,
+          "value": "\n"
+        },
+        {
+          "offset": 4857,
+          "end": 4891,
+          "line": 121,
+          "value": "command contains invalid Unicode"
+        },
+        {
+          "offset": 5004,
+          "end": 5036,
+          "line": 124,
+          "value": "state file exceeds 8 MiB limit"
+        },
+        {
+          "offset": 6084,
+          "end": 6119,
+          "line": 150,
+          "value": "cannot atomically save state file"
+        },
+        {
+          "offset": 6539,
+          "end": 6578,
+          "line": 168,
+          "value": "cannot release state-file writer lock"
+        },
+        {
+          "offset": 6866,
+          "end": 6929,
+          "line": 175,
+          "value": "stored command must be one nonblank line of 1..512 characters"
+        },
+        {
+          "offset": 7041,
+          "end": 7066,
+          "line": 181,
+          "value": "command store is closed"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.JdbcCommandStore",
+      "path": "src/main/java/factoryos/persistence/JdbcCommandStore.java",
+      "sha256": "02cac979865cba9eec3b8b62f6fb870a5faa8685ff747d78654ddd04afbf9920",
+      "literals": [
+        {
+          "offset": 1008,
+          "end": 1068,
+          "line": 29,
+          "value": "SELECT GET_LOCK(CONCAT('factoryos:', SHA1(DATABASE())), 2)"
+        },
+        {
+          "offset": 1293,
+          "end": 1335,
+          "line": 33,
+          "value": "another database writer owns the factory"
+        },
+        {
+          "offset": 1749,
+          "end": 1782,
+          "line": 46,
+          "value": "cannot acquire database factory"
+        },
+        {
+          "offset": 1993,
+          "end": 2060,
+          "line": 54,
+          "value": "SELECT command_text FROM command_journal ORDER BY sequence_number"
+        },
+        {
+          "offset": 2496,
+          "end": 2525,
+          "line": 65,
+          "value": "cannot read command journal"
+        },
+        {
+          "offset": 2728,
+          "end": 2799,
+          "line": 73,
+          "value": "INSERT INTO command_journal(command_text, command_kind) VALUES (?, ?)"
+        },
+        {
+          "offset": 3047,
+          "end": 3088,
+          "line": 78,
+          "value": "journal append affected unexpected rows"
+        },
+        {
+          "offset": 3183,
+          "end": 3255,
+          "line": 81,
+          "value": "cannot confirm command journal append; reopen and inspect before retry"
+        },
+        {
+          "offset": 3453,
+          "end": 3457,
+          "line": 87,
+          "value": "\n"
+        },
+        {
+          "offset": 3479,
+          "end": 3483,
+          "line": 87,
+          "value": "\r"
+        },
+        {
+          "offset": 3525,
+          "end": 3550,
+          "line": 88,
+          "value": "invalid journal command"
+        },
+        {
+          "offset": 3760,
+          "end": 3791,
+          "line": 97,
+          "value": "cannot close database factory"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.JdbcHistoryQuery",
+      "path": "src/main/java/factoryos/persistence/JdbcHistoryQuery.java",
+      "sha256": "a59e9f6a4a7a216fab3abe1358017794b3c8a507b5d410c9a88be52ade6dc39f",
+      "literals": [
+        {
+          "offset": 996,
+          "end": 1006,
+          "line": 29,
+          "value": "settings"
+        },
+        {
+          "offset": 1255,
+          "end": 1282,
+          "line": 36,
+          "value": "history query is required"
+        },
+        {
+          "offset": 1354,
+          "end": 1379,
+          "line": 39,
+          "value": "history query is closed"
+        },
+        {
+          "offset": 1464,
+          "end": 1515,
+          "line": 42,
+          "value": "history query capacity is four concurrent readers"
+        },
+        {
+          "offset": 1609,
+          "end": 1634,
+          "line": 46,
+          "value": "history query is closed"
+        },
+        {
+          "offset": 2029,
+          "end": 2103,
+          "line": 53,
+          "value": "SELECT sequence_number, command_kind, command_text FROM command_journal "
+        },
+        {
+          "offset": 2138,
+          "end": 2187,
+          "line": 54,
+          "value": "WHERE command_kind = ? AND sequence_number > ? "
+        },
+        {
+          "offset": 2222,
+          "end": 2256,
+          "line": 55,
+          "value": "ORDER BY sequence_number LIMIT ?"
+        },
+        {
+          "offset": 2737,
+          "end": 2781,
+          "line": 63,
+          "value": "history result exceeded its SQL page bound"
+        },
+        {
+          "offset": 3468,
+          "end": 3503,
+          "line": 77,
+          "value": "cannot read database history page"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.JdbcRequestService",
+      "path": "src/main/java/factoryos/persistence/JdbcRequestService.java",
+      "sha256": "424f9ecc9f9766ded4853141d27f9de56f96effae0b36d778c4e38f7568588d6",
+      "literals": [
+        {
+          "offset": 936,
+          "end": 996,
+          "line": 32,
+          "value": "SELECT GET_LOCK(CONCAT('factoryos:', SHA1(DATABASE())), 2)"
+        },
+        {
+          "offset": 1057,
+          "end": 1118,
+          "line": 34,
+          "value": "SELECT RELEASE_LOCK(CONCAT('factoryos:', SHA1(DATABASE())))"
+        },
+        {
+          "offset": 1720,
+          "end": 1730,
+          "line": 49,
+          "value": "settings"
+        },
+        {
+          "offset": 2774,
+          "end": 2785,
+          "line": 78,
+          "value": "FORBIDDEN"
+        },
+        {
+          "offset": 2787,
+          "end": 2832,
+          "line": 78,
+          "value": "governed requests require an explicit actor"
+        },
+        {
+          "offset": 3064,
+          "end": 3071,
+          "line": 85,
+          "value": "actor"
+        },
+        {
+          "offset": 3114,
+          "end": 3123,
+          "line": 86,
+          "value": "request"
+        },
+        {
+          "offset": 3232,
+          "end": 3243,
+          "line": 88,
+          "value": "FORBIDDEN"
+        },
+        {
+          "offset": 3245,
+          "end": 3296,
+          "line": 88,
+          "value": "teaching identity is unavailable in governed mode"
+        },
+        {
+          "offset": 3368,
+          "end": 3395,
+          "line": 91,
+          "value": "request service is closed"
+        },
+        {
+          "offset": 4244,
+          "end": 4255,
+          "line": 110,
+          "value": "FORBIDDEN"
+        },
+        {
+          "offset": 4685,
+          "end": 4699,
+          "line": 118,
+          "value": "KEY_CONFLICT"
+        },
+        {
+          "offset": 4966,
+          "end": 4980,
+          "line": 122,
+          "value": "KEY_CONFLICT"
+        },
+        {
+          "offset": 5564,
+          "end": 5569,
+          "line": 131,
+          "value": "OK "
+        },
+        {
+          "offset": 6198,
+          "end": 6207,
+          "line": 141,
+          "value": "SUCCESS"
+        },
+        {
+          "offset": 6210,
+          "end": 6228,
+          "line": 141,
+          "value": "BUSINESS_REFUSAL"
+        },
+        {
+          "offset": 6704,
+          "end": 6768,
+          "line": 151,
+          "value": "cannot confirm request commit; retry with the same request key"
+        },
+        {
+          "offset": 6795,
+          "end": 6828,
+          "line": 152,
+          "value": "cannot execute database request"
+        },
+        {
+          "offset": 7511,
+          "end": 7576,
+          "line": 167,
+          "value": "cannot confirm request cleanup; retry with the same request key"
+        },
+        {
+          "offset": 7969,
+          "end": 8038,
+          "line": 179,
+          "value": "database request connection failed; retry with the same request key"
+        },
+        {
+          "offset": 8961,
+          "end": 9013,
+          "line": 201,
+          "value": "database request lock timed out or was unavailable"
+        },
+        {
+          "offset": 9359,
+          "end": 9402,
+          "line": 210,
+          "value": "request did not release its database lock"
+        },
+        {
+          "offset": 9648,
+          "end": 9732,
+          "line": 218,
+          "value": "SELECT command_text, result_text, error_code, error_message, actor_id, actor_role "
+        },
+        {
+          "offset": 9759,
+          "end": 9802,
+          "line": 219,
+          "value": "FROM request_result WHERE request_key = ?"
+        },
+        {
+          "offset": 10164,
+          "end": 10175,
+          "line": 226,
+          "value": "FORBIDDEN"
+        },
+        {
+          "offset": 10177,
+          "end": 10215,
+          "line": 226,
+          "value": "request key belongs to another actor"
+        },
+        {
+          "offset": 10416,
+          "end": 10464,
+          "line": 230,
+          "value": "request key already belongs to another command"
+        },
+        {
+          "offset": 10840,
+          "end": 10874,
+          "line": 237,
+          "value": "stored request result is invalid"
+        },
+        {
+          "offset": 11170,
+          "end": 11237,
+          "line": 246,
+          "value": "SELECT command_text FROM command_journal ORDER BY sequence_number"
+        },
+        {
+          "offset": 11643,
+          "end": 11714,
+          "line": 257,
+          "value": "INSERT INTO command_journal(command_text, command_kind) VALUES (?, ?)"
+        },
+        {
+          "offset": 12009,
+          "end": 12050,
+          "line": 263,
+          "value": "journal append affected unexpected rows"
+        },
+        {
+          "offset": 12233,
+          "end": 12275,
+          "line": 267,
+          "value": "journal append has no generated sequence"
+        },
+        {
+          "offset": 12672,
+          "end": 12758,
+          "line": 279,
+          "value": "INSERT INTO production_outbox(event_id, production_id, product_code, product_pieces)"
+        },
+        {
+          "offset": 12785,
+          "end": 12807,
+          "line": 280,
+          "value": " VALUES (?, ?, ?, ?)"
+        },
+        {
+          "offset": 13113,
+          "end": 13153,
+          "line": 286,
+          "value": "outbox insert affected unexpected rows"
+        },
+        {
+          "offset": 13462,
+          "end": 13557,
+          "line": 296,
+          "value": "INSERT INTO request_result(request_key, command_text, result_text, error_code, error_message,"
+        },
+        {
+          "offset": 13584,
+          "end": 13637,
+          "line": 297,
+          "value": " actor_id, actor_role) VALUES (?, ?, ?, ?, ?, ?, ?)"
+        },
+        {
+          "offset": 14121,
+          "end": 14169,
+          "line": 306,
+          "value": "request result insert affected unexpected rows"
+        },
+        {
+          "offset": 14590,
+          "end": 14680,
+          "line": 317,
+          "value": "INSERT INTO request_audit(actor_id, actor_role, request_key, command_text, outcome_code,"
+        },
+        {
+          "offset": 14707,
+          "end": 14794,
+          "line": 318,
+          "value": " is_retry, result_text, error_code, error_message) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        },
+        {
+          "offset": 15306,
+          "end": 15353,
+          "line": 329,
+          "value": "request audit insert affected unexpected rows"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.MemoryCommandStore",
+      "path": "src/main/java/factoryos/persistence/MemoryCommandStore.java",
+      "sha256": "f48899e7b1309d1867ae47c440d67df8af1c9803f367f5330e4ed0413df92179",
+      "literals": [
+        {
+          "offset": 575,
+          "end": 579,
+          "line": 21,
+          "value": "\n"
+        },
+        {
+          "offset": 601,
+          "end": 605,
+          "line": 21,
+          "value": "\r"
+        },
+        {
+          "offset": 647,
+          "end": 672,
+          "line": 22,
+          "value": "invalid journal command"
+        },
+        {
+          "offset": 885,
+          "end": 910,
+          "line": 34,
+          "value": "command store is closed"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.MigrationTool",
+      "path": "src/main/java/factoryos/persistence/MigrationTool.java",
+      "sha256": "437a47df3c606979412776eef9d5227a07b8cf6542054f14fd21197b08102bbe",
+      "literals": [
+        {
+          "offset": 266,
+          "end": 336,
+          "line": 10,
+          "value": "migration tool accepts no arguments; configure migration environment"
+        },
+        {
+          "offset": 437,
+          "end": 467,
+          "line": 13,
+          "value": "FACTORYOS_MIGRATION_JDBC_URL"
+        },
+        {
+          "offset": 500,
+          "end": 531,
+          "line": 14,
+          "value": "FACTORYOS_MIGRATION_JDBC_USER"
+        },
+        {
+          "offset": 564,
+          "end": 599,
+          "line": 15,
+          "value": "FACTORYOS_MIGRATION_JDBC_PASSWORD"
+        },
+        {
+          "offset": 787,
+          "end": 803,
+          "line": 18,
+          "value": "SCHEMA CURRENT"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.RequestResult",
+      "path": "src/main/java/factoryos/persistence/RequestResult.java",
+      "sha256": "d9139334460859623892f986faf095ad3272af113709fe5273c06a21e4f3279f",
+      "literals": [
+        {
+          "offset": 502,
+          "end": 559,
+          "line": 11,
+          "value": "request result must contain success or business refusal"
+        },
+        {
+          "offset": 815,
+          "end": 824,
+          "line": 20,
+          "value": "refusal"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.SchemaBootstrap",
+      "path": "src/main/java/factoryos/persistence/SchemaBootstrap.java",
+      "sha256": "1d526db88f2fc9be9358bfc9d4ab766b85d44a8355ba04cd2b3b198febc2da3f",
+      "literals": [
+        {
+          "offset": 575,
+          "end": 585,
+          "line": 20,
+          "value": "settings"
+        },
+        {
+          "offset": 625,
+          "end": 631,
+          "line": 21,
+          "value": "mode"
+        },
+        {
+          "offset": 812,
+          "end": 836,
+          "line": 25,
+          "value": "classpath:db/migration"
+        },
+        {
+          "offset": 1223,
+          "end": 1291,
+          "line": 33,
+          "value": "database schema validation failed; run the explicit migration tool"
+        },
+        {
+          "offset": 1485,
+          "end": 1547,
+          "line": 37,
+          "value": "database schema must already contain every current migration"
+        },
+        {
+          "offset": 1739,
+          "end": 1796,
+          "line": 41,
+          "value": "database schema contains an unsupported migration state"
+        },
+        {
+          "offset": 1912,
+          "end": 1948,
+          "line": 45,
+          "value": "database schema preparation failed"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.persistence.StoreException",
+      "path": "src/main/java/factoryos/persistence/StoreException.java",
+      "sha256": "a83b8aac6d9af196f643e7a986048bbf301b7c38d984639028e0cab82236f6ab",
+      "literals": []
+    },
+    {
+      "class": "factoryos.Pieces",
+      "path": "src/main/java/factoryos/Pieces.java",
+      "sha256": "befe12eb949151d29e0df693a1038d8af3c72cc5a4147d5bddc3b37c09d45566",
+      "literals": [
+        {
+          "offset": 270,
+          "end": 314,
+          "line": 11,
+          "value": "pieces must be an integer in 1..2147483647"
+        },
+        {
+          "offset": 625,
+          "end": 658,
+          "line": 21,
+          "value": "stock exceeds 2147483647 pieces"
+        },
+        {
+          "offset": 954,
+          "end": 997,
+          "line": 30,
+          "value": "raw requirement exceeds 2147483647 pieces"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.ProductionCompleted",
+      "path": "src/main/java/factoryos/ProductionCompleted.java",
+      "sha256": "7cce34b9549e7ec5f7f8bf5c666ca0b1467d3b1c7cdf8d03c44f421f7f0df361",
+      "literals": []
+    },
+    {
+      "class": "factoryos.ProductionTask",
+      "path": "src/main/java/factoryos/ProductionTask.java",
+      "sha256": "0ee76d203ce2d20e2f6340ed37078e331d57bb4b0c774d023fd201422f649015",
+      "literals": [
+        {
+          "offset": 1313,
+          "end": 1322,
+          "line": 36,
+          "value": "product"
+        },
+        {
+          "offset": 1372,
+          "end": 1377,
+          "line": 37,
+          "value": "raw"
+        },
+        {
+          "offset": 1837,
+          "end": 1846,
+          "line": 48,
+          "value": "approve"
+        },
+        {
+          "offset": 2036,
+          "end": 2043,
+          "line": 55,
+          "value": "issue"
+        },
+        {
+          "offset": 2336,
+          "end": 2373,
+          "line": 64,
+          "value": "quality result must be PASS or FAIL"
+        },
+        {
+          "offset": 2423,
+          "end": 2439,
+          "line": 66,
+          "value": "record quality"
+        },
+        {
+          "offset": 2655,
+          "end": 2663,
+          "line": 72,
+          "value": "rework"
+        },
+        {
+          "offset": 3174,
+          "end": 3184,
+          "line": 87,
+          "value": "complete"
+        },
+        {
+          "offset": 3526,
+          "end": 3534,
+          "line": 98,
+          "value": "cancel"
+        },
+        {
+          "offset": 4304,
+          "end": 4313,
+          "line": 135,
+          "value": "cannot "
+        },
+        {
+          "offset": 4325,
+          "end": 4339,
+          "line": 135,
+          "value": " production "
+        },
+        {
+          "offset": 4347,
+          "end": 4355,
+          "line": 135,
+          "value": " from "
+        }
+      ]
+    },
+    {
+      "class": "factoryos.PurchaseOrder",
+      "path": "src/main/java/factoryos/PurchaseOrder.java",
+      "sha256": "1be994eb406341c2c8bbe219c9bcb633a00073854abd10690846c60b6256af03",
+      "literals": [
+        {
+          "offset": 869,
+          "end": 877,
+          "line": 26,
+          "value": "target"
+        },
+        {
+          "offset": 1175,
+          "end": 1184,
+          "line": 35,
+          "value": "approve"
+        },
+        {
+          "offset": 1406,
+          "end": 1415,
+          "line": 43,
+          "value": "receive"
+        },
+        {
+          "offset": 1672,
+          "end": 1680,
+          "line": 52,
+          "value": "cancel"
+        },
+        {
+          "offset": 2134,
+          "end": 2143,
+          "line": 75,
+          "value": "cannot "
+        },
+        {
+          "offset": 2155,
+          "end": 2167,
+          "line": 75,
+          "value": " purchase "
+        },
+        {
+          "offset": 2175,
+          "end": 2183,
+          "line": 75,
+          "value": " from "
+        }
+      ]
+    },
+    {
+      "class": "factoryos.web.CommandController",
+      "path": "src/main/java/factoryos/web/CommandController.java",
+      "sha256": "cc5264f0db492b6dfccbfd92fa9026947a75cb2dab903b825d43ad6d2881f158",
+      "literals": [
+        {
+          "offset": 1409,
+          "end": 1422,
+          "line": 36,
+          "value": "application"
+        },
+        {
+          "offset": 1494,
+          "end": 1510,
+          "line": 37,
+          "value": "authentication"
+        },
+        {
+          "offset": 1633,
+          "end": 1644,
+          "line": 42,
+          "value": "/commands"
+        },
+        {
+          "offset": 2021,
+          "end": 2027,
+          "line": 48,
+          "value": "POST"
+        },
+        {
+          "offset": 2367,
+          "end": 2384,
+          "line": 54,
+          "value": "Idempotency-Key"
+        },
+        {
+          "offset": 3205,
+          "end": 3214,
+          "line": 69,
+          "value": "STORAGE"
+        },
+        {
+          "offset": 3216,
+          "end": 3248,
+          "line": 69,
+          "value": "command storage is unavailable"
+        },
+        {
+          "offset": 3424,
+          "end": 3435,
+          "line": 76,
+          "value": "/commands"
+        },
+        {
+          "offset": 3778,
+          "end": 3793,
+          "line": 83,
+          "value": "INVALID_INPUT"
+        },
+        {
+          "offset": 3795,
+          "end": 3813,
+          "line": 83,
+          "value": "POST is required"
+        },
+        {
+          "offset": 4078,
+          "end": 4091,
+          "line": 89,
+          "value": "application"
+        },
+        {
+          "offset": 4093,
+          "end": 4099,
+          "line": 89,
+          "value": "json"
+        },
+        {
+          "offset": 4159,
+          "end": 4169,
+          "line": 90,
+          "value": "no-store"
+        },
+        {
+          "offset": 4301,
+          "end": 4307,
+          "line": 93,
+          "value": "POST"
+        },
+        {
+          "offset": 4413,
+          "end": 4421,
+          "line": 96,
+          "value": "Bearer"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.web.FactoryWeb",
+      "path": "src/main/java/factoryos/web/FactoryWeb.java",
+      "sha256": "45b16d7bf20a5b9d769969288b2d862f6d12de7f578b231d7920b20877d625ca",
+      "literals": [
+        {
+          "offset": 939,
+          "end": 952,
+          "line": 19,
+          "value": "server.port"
+        },
+        {
+          "offset": 1086,
+          "end": 1125,
+          "line": 22,
+          "value": "main requires server.port in 1..65535"
+        },
+        {
+          "offset": 1257,
+          "end": 1304,
+          "line": 25,
+          "value": "FactoryOS Boot listening on http://127.0.0.1:"
+        },
+        {
+          "offset": 1489,
+          "end": 1495,
+          "line": 30,
+          "value": "args"
+        },
+        {
+          "offset": 1773,
+          "end": 1798,
+          "line": 34,
+          "value": "factoryos-http-contract"
+        },
+        {
+          "offset": 1831,
+          "end": 1868,
+          "line": 35,
+          "value": "spring.mvc.dispatch-options-request"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.web.HistoryController",
+      "path": "src/main/java/factoryos/web/HistoryController.java",
+      "sha256": "dd48c88abaf96c1c1170fe366198114ab979c4abc871957870a3278a603058fe",
+      "literals": [
+        {
+          "offset": 1303,
+          "end": 1309,
+          "line": 33,
+          "value": "kind"
+        },
+        {
+          "offset": 1311,
+          "end": 1318,
+          "line": 33,
+          "value": "after"
+        },
+        {
+          "offset": 1320,
+          "end": 1327,
+          "line": 33,
+          "value": "limit"
+        },
+        {
+          "offset": 1757,
+          "end": 1766,
+          "line": 44,
+          "value": "history"
+        },
+        {
+          "offset": 1838,
+          "end": 1854,
+          "line": 45,
+          "value": "authentication"
+        },
+        {
+          "offset": 1966,
+          "end": 1976,
+          "line": 50,
+          "value": "/history"
+        },
+        {
+          "offset": 2384,
+          "end": 2389,
+          "line": 58,
+          "value": "GET"
+        },
+        {
+          "offset": 2586,
+          "end": 2599,
+          "line": 63,
+          "value": "UNSUPPORTED"
+        },
+        {
+          "offset": 2601,
+          "end": 2651,
+          "line": 63,
+          "value": "history requires mysql or reliable-mysql storage"
+        },
+        {
+          "offset": 3219,
+          "end": 3228,
+          "line": 73,
+          "value": "STORAGE"
+        },
+        {
+          "offset": 3230,
+          "end": 3262,
+          "line": 73,
+          "value": "history storage is unavailable"
+        },
+        {
+          "offset": 3387,
+          "end": 3397,
+          "line": 79,
+          "value": "/history"
+        },
+        {
+          "offset": 3688,
+          "end": 3727,
+          "line": 86,
+          "value": "history query parameters are required"
+        },
+        {
+          "offset": 4071,
+          "end": 4128,
+          "line": 92,
+          "value": "history parameters must be known and occur exactly once"
+        },
+        {
+          "offset": 4195,
+          "end": 4201,
+          "line": 95,
+          "value": "kind"
+        },
+        {
+          "offset": 4264,
+          "end": 4297,
+          "line": 97,
+          "value": "history requires a command kind"
+        },
+        {
+          "offset": 4369,
+          "end": 4376,
+          "line": 100,
+          "value": "after"
+        },
+        {
+          "offset": 4378,
+          "end": 4381,
+          "line": 100,
+          "value": "0"
+        },
+        {
+          "offset": 4429,
+          "end": 4436,
+          "line": 101,
+          "value": "limit"
+        },
+        {
+          "offset": 4438,
+          "end": 4442,
+          "line": 101,
+          "value": "50"
+        },
+        {
+          "offset": 4476,
+          "end": 4484,
+          "line": 102,
+          "value": "[0-9]+"
+        },
+        {
+          "offset": 4504,
+          "end": 4512,
+          "line": 102,
+          "value": "[0-9]+"
+        },
+        {
+          "offset": 4547,
+          "end": 4597,
+          "line": 103,
+          "value": "after and limit must contain only decimal digits"
+        },
+        {
+          "offset": 4947,
+          "end": 5004,
+          "line": 111,
+          "value": "kind, after or limit is outside the history query range"
+        },
+        {
+          "offset": 5496,
+          "end": 5511,
+          "line": 125,
+          "value": "INVALID_INPUT"
+        },
+        {
+          "offset": 5513,
+          "end": 5530,
+          "line": 125,
+          "value": "GET is required"
+        },
+        {
+          "offset": 5943,
+          "end": 5956,
+          "line": 135,
+          "value": "application"
+        },
+        {
+          "offset": 5958,
+          "end": 5964,
+          "line": 135,
+          "value": "json"
+        },
+        {
+          "offset": 6024,
+          "end": 6034,
+          "line": 136,
+          "value": "no-store"
+        },
+        {
+          "offset": 6156,
+          "end": 6161,
+          "line": 139,
+          "value": "GET"
+        },
+        {
+          "offset": 6257,
+          "end": 6265,
+          "line": 142,
+          "value": "Bearer"
+        }
+      ]
+    },
+    {
+      "class": "factoryos.web.WebConfiguration",
+      "path": "src/main/java/factoryos/web/WebConfiguration.java",
+      "sha256": "1cb760d002dde7fa131224ff6a841122ba27f5b5b565016bc77efd47fecf468e",
+      "literals": [
+        {
+          "offset": 1391,
+          "end": 1398,
+          "line": 32,
+          "value": "close"
+        },
+        {
+          "offset": 1576,
+          "end": 1593,
+          "line": 35,
+          "value": "factoryos.store"
+        },
+        {
+          "offset": 1595,
+          "end": 1603,
+          "line": 35,
+          "value": "memory"
+        },
+        {
+          "offset": 1652,
+          "end": 1668,
+          "line": 36,
+          "value": "factoryos.file"
+        },
+        {
+          "offset": 1696,
+          "end": 1702,
+          "line": 37,
+          "value": "file"
+        },
+        {
+          "offset": 1770,
+          "end": 1816,
+          "line": 38,
+          "value": "factoryos.file requires factoryos.store=file"
+        },
+        {
+          "offset": 1853,
+          "end": 1869,
+          "line": 40,
+          "value": "reliable-mysql"
+        },
+        {
+          "offset": 1982,
+          "end": 1998,
+          "line": 43,
+          "value": "governed-mysql"
+        },
+        {
+          "offset": 2149,
+          "end": 2186,
+          "line": 46,
+          "value": "governed authentication is required"
+        },
+        {
+          "offset": 2341,
+          "end": 2349,
+          "line": 50,
+          "value": "memory"
+        },
+        {
+          "offset": 2396,
+          "end": 2402,
+          "line": 51,
+          "value": "file"
+        },
+        {
+          "offset": 2517,
+          "end": 2558,
+          "line": 53,
+          "value": "file store requires factoryos.file=PATH"
+        },
+        {
+          "offset": 2669,
+          "end": 2676,
+          "line": 57,
+          "value": "mysql"
+        },
+        {
+          "offset": 2812,
+          "end": 2891,
+          "line": 59,
+          "value": "factoryos.store must be memory, file, mysql, reliable-mysql or governed-mysql"
+        },
+        {
+          "offset": 3175,
+          "end": 3195,
+          "line": 67,
+          "value": "factoryos.jdbc-url"
+        },
+        {
+          "offset": 3227,
+          "end": 3247,
+          "line": 68,
+          "value": "FACTORYOS_JDBC_URL"
+        },
+        {
+          "offset": 3265,
+          "end": 3286,
+          "line": 68,
+          "value": "FACTORYOS_JDBC_USER"
+        },
+        {
+          "offset": 3319,
+          "end": 3344,
+          "line": 69,
+          "value": "FACTORYOS_JDBC_PASSWORD"
+        },
+        {
+          "offset": 3438,
+          "end": 3445,
+          "line": 73,
+          "value": "close"
+        },
+        {
+          "offset": 3652,
+          "end": 3669,
+          "line": 76,
+          "value": "commandExecutor"
+        },
+        {
+          "offset": 3708,
+          "end": 3725,
+          "line": 77,
+          "value": "factoryos.store"
+        },
+        {
+          "offset": 3727,
+          "end": 3735,
+          "line": 77,
+          "value": "memory"
+        },
+        {
+          "offset": 3744,
+          "end": 3760,
+          "line": 77,
+          "value": "governed-mysql"
+        },
+        {
+          "offset": 4162,
+          "end": 4186,
+          "line": 87,
+          "value": "FACTORYOS_VIEWER_TOKEN"
+        },
+        {
+          "offset": 4219,
+          "end": 4245,
+          "line": 88,
+          "value": "FACTORYOS_OPERATOR_TOKEN"
+        },
+        {
+          "offset": 4262,
+          "end": 4287,
+          "line": 88,
+          "value": "FACTORYOS_MANAGER_TOKEN"
+        },
+        {
+          "offset": 4591,
+          "end": 4608,
+          "line": 95,
+          "value": "factoryos.store"
+        },
+        {
+          "offset": 4610,
+          "end": 4618,
+          "line": 95,
+          "value": "memory"
+        },
+        {
+          "offset": 4652,
+          "end": 4659,
+          "line": 96,
+          "value": "mysql"
+        },
+        {
+          "offset": 4676,
+          "end": 4692,
+          "line": 96,
+          "value": "reliable-mysql"
+        },
+        {
+          "offset": 4709,
+          "end": 4725,
+          "line": 96,
+          "value": "governed-mysql"
+        },
+        {
+          "offset": 4982,
+          "end": 4999,
+          "line": 103,
+          "value": "factoryos.store"
+        },
+        {
+          "offset": 5001,
+          "end": 5009,
+          "line": 103,
+          "value": "memory"
+        },
+        {
+          "offset": 5039,
+          "end": 5055,
+          "line": 104,
+          "value": "governed-mysql"
+        },
+        {
+          "offset": 5739,
+          "end": 5769,
+          "line": 124,
+          "value": "server.port must be 0..65535"
+        },
+        {
+          "offset": 5883,
+          "end": 5892,
+          "line": 127,
+          "value": "address"
+        },
+        {
+          "offset": 5894,
+          "end": 5905,
+          "line": 127,
+          "value": "127.0.0.1"
+        },
+        {
+          "offset": 5946,
+          "end": 5965,
+          "line": 128,
+          "value": "connectionTimeout"
+        },
+        {
+          "offset": 5967,
+          "end": 5973,
+          "line": 128,
+          "value": "5000"
+        },
+        {
+          "offset": 6014,
+          "end": 6026,
+          "line": 129,
+          "value": "maxThreads"
+        },
+        {
+          "offset": 6028,
+          "end": 6032,
+          "line": 129,
+          "value": "16"
+        },
+        {
+          "offset": 6073,
+          "end": 6086,
+          "line": 130,
+          "value": "acceptCount"
+        },
+        {
+          "offset": 6088,
+          "end": 6092,
+          "line": 130,
+          "value": "32"
+        },
+        {
+          "offset": 6133,
+          "end": 6149,
+          "line": 131,
+          "value": "maxSwallowSize"
+        },
+        {
+          "offset": 6151,
+          "end": 6157,
+          "line": 131,
+          "value": "2048"
+        },
+        {
+          "offset": 6201,
+          "end": 6208,
+          "line": 132,
+          "value": "UTF-8"
+        }
+      ]
+    }
+  ]
+}

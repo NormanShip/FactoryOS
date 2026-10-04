@@ -1,5 +1,7 @@
 package factoryos.persistence;
 
+import factoryos.application.port.CommandStore;
+import factoryos.application.port.StoreException;
 import factoryos.history.CommandKind;
 import java.sql.Connection;
 import java.sql.DriverManager;

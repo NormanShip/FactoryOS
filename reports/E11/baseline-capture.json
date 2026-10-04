@@ -1,0 +1,7 @@
+{
+  "command": "JDK21 jdeps -verbose:class -filter:none --ignore-missing-deps target/classes",
+  "exit_code": 0,
+  "java_home_version": "openjdk 21.0.12.1 2026-08-18 LTS",
+  "output": "reports/E11/baseline-jdeps.txt",
+  "captured_at": "2026-10-04T06:30:47.3248644Z"
+}

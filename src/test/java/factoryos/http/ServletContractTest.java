@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.FactoryApplication;
+import factoryos.application.FactoryApplication;
 import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.MemoryCommandStore;
 import java.io.IOException;

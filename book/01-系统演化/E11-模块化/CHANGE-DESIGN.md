@@ -1,0 +1,29 @@
+# E11 Change Design：以真实依赖和数据所有权收束包边界
+
+本文件先于E11代码修改。E10正在完成干净Git导出验收；真实era-10成立后才开始修改生产源码。当前49个生产类，Java21、单Maven工程；不增加依赖、不拆进程、不改数据库schema。
+
+## 旧行为、矛盾和本次最小变化
+
+实读FactoryOS/FactoryApplication/FactoryReplay/JdbcRequestService：FactoryOS.main负责具体存储装配，FactoryApplication调用FactoryReplay，Replay又创建FactoryOS；JdbcRequestService也依赖FactoryOS解析。入口与业务解析混在同一个类，形成真实类循环。governance.DatabaseSnapshotCli依赖persistence，而JdbcRequestService依赖governance，纯身份包也卷入基础设施循环。FactoryApplication和Replay直接依赖persistence.CommandStore/StoreException；HistoryController持有具体JdbcHistoryQuery，使读取契约归属SQL实现。
+
+先生成实际JDK jdeps编译依赖图并保留旧图；不是用目录数量代替反例。将普通Factory/Inventory/Material/PurchaseOrder/ProductionTask/FactoryException/ProductionCompleted/Identifiers/Pieces移入domain。把业务命令解析从FactoryOS提取成application.Commands；FactoryOS保持已经公开的CLI类和execute/run等兼容入口，具体装配仍在这里，Replay和JDBC不再依赖兼容入口。Commands保留现有输入验证顺序、输出和事件规则。
+
+将FactoryApplication、FactoryReplay、CommandOutcome、CommandRequest、RequestResult归application；已有CommandExecutor/CommandStore/StoreException归application.port。增加当前HTTP真正需要的HistoryReader.page(HistoryQuery)契约，JdbcHistoryQuery实现，Controller只依赖契约。history值类型与CommandKind原FQN保留；events保留三个公开值类型，JdbcCompletionConsumer/OutboxDispatcher移persistence.events。快照工具移operations，PowerShell操作入口保持。MigrationTool现有公开FQN保持为精确运维装配例外，不借例外放行整个包。
+
+## 不变量与数据所有权
+
+INV-01至INV-12、旧CLI/Servlet/Boot输出、角色授权、key身份归属、同connection事务和Outbox/receipt各自提交边界均保持。JdbcRequestService仍用一条connection共同写journal/request_result/request_audit/outbox，不把它拆为自行开连接的repository。旧JdbcCommandStore仅写journal；History只读journal；consumer只写receipt；dispatcher仅读outbox及UPDATE delivered_at；migration拥有DDL，snapshot只读六表。
+
+允许搬包、更新真正调用方/import、两个数字验证入口的可见性、提取Commands、引入已有业务需要的ports和自动边界工具。不生成领域转发兼容类、BaseService或全局上下文。标识符/数量规则仍单一权威，状态机不变。
+
+已发布V3 Java migration源码、包名、类名和自身字节码CRC32不能更改。CommandKind原FQN保留；Java21及编译配置保持。当前V3源码SHA-256为6709a983a30ba5ef7c06f7f47c5be7bdbd2282033ffb3d0922bb7b3cf3d55909，class为5e32c7e7afdaba2c2e7975bd587eb859f1d72184257f3b60c600aaf2af388dee、CRC32=1597029548。重建并真实REQUIRE_CURRENT检查，不以repair掩盖漂移。
+
+## 自动验证与阅读门
+
+JDK21 jdeps对实际class输出完整依赖，按明确允许矩阵检跨包依赖和强连通循环；装配例外只允许精确类。domain只依赖JDK；application不得依赖SQL/JDBC/web/operations；governance纯身份规则。对生产SQL写入目标和允许owner建立检查，覆盖限定名和同包引用而不只读import。校验器自身用真实禁止边/循环/越界写入负例验证；实际旧图应失败，新图应通过。
+
+执行Wrapper -Pmysql verify、旧14CLI、governed HTTP及fresh JVM恢复、Outbox新进程、恢复库只读确认、V3字节码/实际history checksum、架构正反例、出版检查、干净Git archive重编译和完整MySQL。所有实际结果再填reports/E11；未运行保持NOT_RUN。阅读图清楚说明入口→Commands→domain与应用port→具体SQL，事务所有权不被包拆分掩盖。
+
+## 暂不解决
+
+仍是模块化单体、一个Maven制品、合作锁和完整日志回放。包级可见性并非JVM强隔离，自动架构检查需列出盲区；单独进程、远程收件、网络失败模型仅在E12实验线验证。没有新增缓存、网关、注册中心或完整ERP能力。

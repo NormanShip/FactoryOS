@@ -1,5 +1,7 @@
 package factoryos.persistence;
 
+import factoryos.application.port.CommandStore;
+import factoryos.application.port.StoreException;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

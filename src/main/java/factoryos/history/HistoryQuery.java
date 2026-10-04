@@ -1,6 +1,6 @@
 package factoryos.history;
 
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 
 /** after是排他的既有序号；一页1..100条，不能用无界limit浏览全部事实。 */
 public record HistoryQuery(CommandKind kind, long after, int limit) {

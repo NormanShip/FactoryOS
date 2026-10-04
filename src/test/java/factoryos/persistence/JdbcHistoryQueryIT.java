@@ -1,5 +1,6 @@
 package factoryos.persistence;
 
+import factoryos.application.port.StoreException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -9,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTimeout;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import db.migration.V3__command_kind;
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import factoryos.FactoryOS;
 import factoryos.history.CommandKind;
 import factoryos.history.HistoryEntry;

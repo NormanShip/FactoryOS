@@ -8,12 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.FactoryApplication;
+import factoryos.application.FactoryApplication;
 import factoryos.http.HttpPayload;
 import factoryos.http.ServletServer;
 import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.MemoryCommandStore;
-import factoryos.persistence.StoreException;
+import factoryos.application.port.StoreException;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;

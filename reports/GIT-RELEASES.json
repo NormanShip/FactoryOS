@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T05:58:47.008873+00:00",
+  "recorded_utc": "2026-10-04T06:30:01.227836+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -137,6 +137,25 @@
         "reports/E09/cli-workflow.json",
         "reports/E09/book.json",
         "reports/E09/clean.json"
+      ]
+    },
+    {
+      "stage": "E10",
+      "tag": "era-10",
+      "commit": "969d6f3704524cbd808d70758aed13872d6896f0",
+      "tree": "7302d892981dad2c9400b195249a5f09512f0765",
+      "commit_date": "2026-10-04T14:30:00+08:00",
+      "clean_release_evidence": "reports/E10/clean.json",
+      "checks": [
+        "reports/E10/ci-mysql-current.json",
+        "reports/E10/governed-web.json",
+        "reports/E10/governed-restart.json",
+        "reports/E10/backup-current.json",
+        "reports/E10/restore.json",
+        "reports/E10/restored-function.json",
+        "reports/E10/restore-guard.json",
+        "reports/E10/book-final.json",
+        "reports/E10/clean.json"
       ]
     }
   ],

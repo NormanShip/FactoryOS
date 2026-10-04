@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E11",
+  "next_stage": "E12",
   "stages": [
     {
       "id": "E00",
@@ -166,13 +166,27 @@
         "reports/E10/book-final.json",
         "reports/E10/clean.json",
         "reports/E10-VERIFICATION.md"
-      ]
+      ],
+      "verified_commit": "969d6f3704524cbd808d70758aed13872d6896f0"
     },
     {
       "id": "E11",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-11",
+      "evidence": [
+        "reports/E11/mysql.json",
+        "reports/E11/cli-workflow.json",
+        "reports/E11/events-process.json",
+        "reports/E11/governed-inspect.json",
+        "reports/E11/governed-restart.json",
+        "reports/E11/migration-pin-restored.json",
+        "reports/E11/restored-snapshot-guard.json",
+        "reports/E11/architecture-current.json",
+        "reports/E11/architecture-mutation.json",
+        "reports/E11/tooling.json",
+        "reports/E11/book-release.json",
+        "reports/E11/clean.json"
+      ]
     },
     {
       "id": "E12",

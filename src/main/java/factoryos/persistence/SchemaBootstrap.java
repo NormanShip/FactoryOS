@@ -1,5 +1,6 @@
 package factoryos.persistence;
 
+import factoryos.application.port.StoreException;
 import java.util.Objects;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;

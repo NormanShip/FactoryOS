@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.FactoryException;
+import factoryos.domain.FactoryException;
 import factoryos.FactoryOS;
 import java.util.ArrayList;
 import java.util.EnumSet;

@@ -1,5 +1,6 @@
 package factoryos.persistence;
 
+import factoryos.application.port.StoreException;
 import static factoryos.persistence.GovernedDatabaseTestSupport.clear;
 import static factoryos.persistence.GovernedDatabaseTestSupport.count;
 import static factoryos.persistence.GovernedDatabaseTestSupport.scalar;
