@@ -1,0 +1,3 @@
+SNAPSHOT_OK schema=factoryos_restore_test tables=6
+SNAPSHOT_OK schema=factoryos_restore_test tables=6
+PASS actual existing-schema refusal; all six restored tables preserved exactly

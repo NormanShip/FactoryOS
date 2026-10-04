@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\verify_governed_http.py", line 82, in <module>
+    main()
+    ~~~~^^
+  File "E:\Code\FactoryOs\tools\verify_governed_http.py", line 54, in main
+    send("POST", "/commands", None, command, 401)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Code\FactoryOs\tools\verify_governed_http.py", line 31, in send
+    with http.client.HTTPConnection(address.hostname, address.port, timeout=10) as connection:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'http.client.HTTPConnection' object does not support the context manager protocol (missed __exit__ method)
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\verify_server_process.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "E:\Code\FactoryOs\tools\verify_server_process.py", line 54, in main
+    subprocess.run([sys.executable, args.http_check, "--base-url", f"http://127.0.0.1:{port}", *inspect],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=ROOT, check=True, timeout=60)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\scoop\apps\python\current\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\ProgramData\\scoop\\apps\\python\\current\\python.exe', 'tools/verify_governed_http.py', '--base-url', 'http://127.0.0.1:54046']' returned non-zero exit status 1.

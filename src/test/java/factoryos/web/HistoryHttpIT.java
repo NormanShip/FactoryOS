@@ -235,6 +235,7 @@ final class HistoryHttpIT {
                     settings.url(), settings.user(), settings.password());
                 var statement = connection.createStatement()) {
             statement.setQueryTimeout(5);
+            statement.executeUpdate("DELETE FROM request_audit");
             statement.executeUpdate("DELETE FROM production_completion_receipt");
             statement.executeUpdate("DELETE FROM production_outbox");
             statement.executeUpdate("DELETE FROM request_result");

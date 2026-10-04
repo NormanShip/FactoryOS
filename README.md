@@ -1,6 +1,6 @@
 # FactoryOS：从命令行到可验证工程
 
-当前已发布 E00—E08 九个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL持久化、Servlet HTTP、Boot装配、显式受控审批/领料/质检/返工，以及可靠MySQL请求事务/并发/幂等。E08先测再实现有界历史分页，真实迁移、117单元/37MySQL集成、阅读门和干净Git导出复验已通过，`era-08`为`777542a5ffd5c044744fa8e4887435901d24ca1f`；库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
+当前已实现 E00—E10 十一个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL持久化、Servlet HTTP、Boot装配、显式受控审批/领料/质检/返工、可靠MySQL请求事务/并发/幂等、有界历史分页，以及可恢复本地完工Outbox与收件去重。`era-09`为`44061c362d5bfb44a511b05e1f44dff1506fd757`；E10身份/审计/恢复已通过真实运行，正在完成干净导出发布门。库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
 
 ## 从哪里阅读
 
@@ -17,6 +17,7 @@
 | E06 业务模型 | [审批、领料与质检](book/01-系统演化/E06-业务模型/README.md) | `era-06` |
 | E07 可靠性 | [事务、并发与持久幂等](book/01-系统演化/E07-可靠性/README.md) | `era-07` |
 | E08 性能 | [实测与有界历史分页](book/01-系统演化/E08-性能/README.md) | `era-08` |
+| E09 事件 | [完工事实与可恢复收件](book/01-系统演化/E09-事件/README.md) | `era-09` |
 
 每课包含实际阅读符号、Change Design、正常与失败样例、练习/答案及独立阅读审查。当前源码在 `src/main/java/factoryos/`，从 `FactoryOS.main` → `run` → 命令解析 → 具体库存/单据动作读取。
 
@@ -65,4 +66,8 @@ E08实际比较100002有效命令、四SQL变体与360原样本，保留已有PR
 
 实时状态见 [progress.json](progress.json)，实际运行与局限见 [HANDOFF.md](HANDOFF.md)。每条运行记录保留命令、退出码、时间、源码哈希和输出；源码、测试和教材均经过审查，历史由真实Git对象核对。
 
+E09实际通过125单元、47真实MySQL集成、14CLI及五个fresh JVM创建/派送/重试/恢复80/10；真实Outbox、ledger、receipt与ack触发器覆盖分别提交与失败恢复，clean archive另重跑125+47+旧12CLI。见 [E09阅读审查](book/01-系统演化/E09-事件/REVIEW.md) 与 [干净复验](reports/E09/clean.json)。派送是显式人工批次，本地完整receipt按eventId/payload去重，未提供外部消息代理、后台循环或端到端exactly-once。
+
 输入ZIP和解压目录原样保留。实际使用的是包内已注明来源的提炼约束，没有取得缺失原稿正文，见 [工作区决定](docs/09-WORKSPACE-DECISIONS.md)。`SHA256SUMS.txt` 只属于输入包与初始Git基线。原包脚本遇到签名策略时采用显式javac/java验证，不改系统策略。
+
+E10治理入口使用显式governed-mysql，三个私有token固定viewer/operator/manager身份；受控单据审批、同key身份归属与共同事务审计已验证。140单元、69真实MySQL、14CLI、最小权限runtime HTTP/新JVM恢复，以及六表真实备份与全新恢复库比较和功能恢复通过。运行完整MySQL检查还需独立runtime/migration账号与token环境，见 tools/GOVERNANCE-OPERATIONS.md 和 reports/E10-VERIFICATION.md；默认内存入口保持可独立运行。

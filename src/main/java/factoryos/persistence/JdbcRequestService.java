@@ -7,6 +7,10 @@ import factoryos.FactoryException;
 import factoryos.FactoryOS;
 import factoryos.FactoryReplay;
 import factoryos.history.CommandKind;
+import factoryos.governance.AccessException;
+import factoryos.governance.AccessPolicy;
+import factoryos.governance.Actor;
+import factoryos.governance.Role;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -17,8 +21,6 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
-import org.flywaydb.core.Flyway;
-import org.flywaydb.core.api.FlywayException;
 
 /**
  * 每请求独立连接；合作锁保护最新事实，InnoDB事务同时确认命令与幂等结果。
@@ -31,16 +33,26 @@ public final class JdbcRequestService implements CommandExecutor {
     private static final String RELEASE_LOCK =
             "SELECT RELEASE_LOCK(CONCAT('factoryos:', SHA1(DATABASE())))";
     private final DatabaseSettings settings;
+    private final boolean governed;
+    private final AccessPolicy accessPolicy = new AccessPolicy();
     private volatile boolean closed;
 
     public JdbcRequestService(DatabaseSettings settings) {
+        this(settings, SchemaBootstrap.Mode.AUTO_LOCAL);
+    }
+
+    public JdbcRequestService(DatabaseSettings settings, SchemaBootstrap.Mode mode) {
+        this(settings, mode, false);
+    }
+
+    private JdbcRequestService(DatabaseSettings settings, SchemaBootstrap.Mode mode, boolean governed) {
         this.settings = Objects.requireNonNull(settings, "settings");
-        try {
-            Flyway.configure().dataSource(settings.url(), settings.user(), settings.password())
-                    .locations("classpath:db/migration").load().migrate();
-        } catch (FlywayException migrationFailure) {
-            throw new StoreException("database migration failed", migrationFailure);
-        }
+        this.governed = governed;
+        SchemaBootstrap.prepare(settings, mode);
+    }
+
+    public static JdbcRequestService governed(DatabaseSettings settings) {
+        return new JdbcRequestService(settings, SchemaBootstrap.Mode.REQUIRE_CURRENT, true);
     }
 
     @Override
@@ -53,10 +65,28 @@ public final class JdbcRequestService implements CommandExecutor {
         return execute(new CommandRequest(requestKey, command)).valueOrThrow();
     }
 
+    @Override
+    public String execute(Actor actor, String requestKey, String command) {
+        return execute(actor, new CommandRequest(requestKey == null
+                ? UUID.randomUUID().toString() : requestKey, command)).valueOrThrow();
+    }
+
     // region reliable-request
     /** 先取得锁，再建立读取快照；等待锁之前不得读取旧工厂事实。 */
     public RequestResult execute(CommandRequest request) {
+        if (governed) {
+            throw new AccessException(403, "FORBIDDEN", "governed requests require an explicit actor");
+        }
+        return execute(Actor.localTeaching(), request);
+    }
+
+    /** 授权先于旧结果复用；审计与本次确认共享事务，token不进入持久层。 */
+    public RequestResult execute(Actor actor, CommandRequest request) {
+        Objects.requireNonNull(actor, "actor");
         Objects.requireNonNull(request, "request");
+        if (governed && actor.role() == Role.LOCAL_TEACHING) {
+            throw new AccessException(403, "FORBIDDEN", "teaching identity is unavailable in governed mode");
+        }
         if (closed) {
             throw new StoreException("request service is closed");
         }
@@ -66,27 +96,55 @@ public final class JdbcRequestService implements CommandExecutor {
             boolean transaction = false;
             boolean committing = false;
             RuntimeException operationFailure = null;
+            RuntimeException confirmedRefusal = null;
+            RequestResult result = null;
             try {
                 acquireLock(connection);
                 locked = true;
                 connection.setAutoCommit(false);
                 transaction = true;
-                RequestResult result = savedResult(connection, request);
-                if (result == null) {
-                    FactoryOS factory = FactoryReplay.restore(loadCommands(connection));
-                    Decision decision = decide(factory, request.command());
-                    result = decision.result();
-                    if (result.code() == null && result.result().startsWith("OK ")) {
-                        long sequence = appendCommand(connection, request.command());
-                        if (decision.productionCompleted().isPresent()) {
-                            appendOutbox(connection, sequence, decision.productionCompleted().orElseThrow());
-                        }
+                try {
+                    accessPolicy.authorize(actor, request.command());
+                } catch (AccessException forbidden) {
+                    confirmedRefusal = forbidden;
+                    appendAudit(connection, actor, request, "FORBIDDEN", false,
+                            null, forbidden.code(), forbidden.getMessage());
+                }
+                if (confirmedRefusal == null) {
+                    try {
+                        result = savedResult(connection, actor, request);
+                    } catch (AccessException wrongActor) {
+                        confirmedRefusal = wrongActor;
+                        appendAudit(connection, actor, request, "KEY_CONFLICT", false,
+                                null, wrongActor.code(), wrongActor.getMessage());
+                    } catch (FactoryException conflict) {
+                        confirmedRefusal = conflict;
+                        appendAudit(connection, actor, request, "KEY_CONFLICT", false,
+                                null, conflict.code().name(), conflict.getMessage());
                     }
-                    saveResult(connection, request, result);
+                    if (confirmedRefusal == null) {
+                        boolean retry = result != null;
+                        if (!retry) {
+                            FactoryOS factory = FactoryReplay.restore(loadCommands(connection));
+                            Decision decision = decide(factory, request.command());
+                            result = decision.result();
+                            if (result.code() == null && result.result().startsWith("OK ")) {
+                                long sequence = appendCommand(connection, request.command());
+                                if (decision.productionCompleted().isPresent()) {
+                                    appendOutbox(connection, sequence,
+                                            decision.productionCompleted().orElseThrow());
+                                }
+                            }
+                            saveResult(connection, actor, request, result);
+                        }
+                        appendAudit(connection, actor, request,
+                                result.code() == null ? "SUCCESS" : "BUSINESS_REFUSAL", retry,
+                                result.result(), result.code() == null ? null : result.code().name(),
+                                result.message());
+                    }
                 }
                 committing = true;
                 connection.commit();
-                return result;
             } catch (SQLException sqlFailure) {
                 rollback(connection, transaction, sqlFailure);
                 operationFailure = new StoreException(committing
@@ -112,6 +170,11 @@ public final class JdbcRequestService implements CommandExecutor {
                     }
                 }
             }
+            // 拒绝尝试的审计已确认；不能把它与未确认事务的失败混为一谈。
+            if (confirmedRefusal != null) {
+                throw confirmedRefusal;
+            }
+            return result;
         } catch (SQLException connectionFailure) {
             throw new StoreException("database request connection failed; retry with the same request key",
                     connectionFailure);
@@ -149,15 +212,18 @@ public final class JdbcRequestService implements CommandExecutor {
         }
     }
 
-    private static RequestResult savedResult(Connection connection, CommandRequest request)
+    private static RequestResult savedResult(Connection connection, Actor actor, CommandRequest request)
             throws SQLException {
         try (PreparedStatement query = query(connection,
-                "SELECT command_text, result_text, error_code, error_message "
+                "SELECT command_text, result_text, error_code, error_message, actor_id, actor_role "
                         + "FROM request_result WHERE request_key = ?")) {
             query.setString(1, request.requestKey());
             try (ResultSet row = query.executeQuery()) {
                 if (!row.next()) {
                     return null;
+                }
+                if (!actor.id().equals(row.getString(5)) || !actor.role().name().equals(row.getString(6))) {
+                    throw new AccessException(403, "FORBIDDEN", "request key belongs to another actor");
                 }
                 if (!request.command().equals(row.getString(1))) {
                     throw new FactoryException(FactoryException.Code.STATE_CONFLICT,
@@ -223,21 +289,48 @@ public final class JdbcRequestService implements CommandExecutor {
     }
     // endregion transactional-outbox
 
-    private static void saveResult(Connection connection, CommandRequest request, RequestResult result)
+    private static void saveResult(Connection connection, Actor actor, CommandRequest request,
+            RequestResult result)
             throws SQLException {
         try (PreparedStatement insert = query(connection,
-                "INSERT INTO request_result(request_key, command_text, result_text, error_code, error_message)"
-                        + " VALUES (?, ?, ?, ?, ?)")) {
+                "INSERT INTO request_result(request_key, command_text, result_text, error_code, error_message,"
+                        + " actor_id, actor_role) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
             insert.setString(1, request.requestKey());
             insert.setString(2, request.command());
             insert.setString(3, result.result());
             insert.setString(4, result.code() == null ? null : result.code().name());
             insert.setString(5, result.message());
+            insert.setString(6, actor.id());
+            insert.setString(7, actor.role().name());
             if (insert.executeUpdate() != 1) {
                 throw new SQLException("request result insert affected unexpected rows");
             }
         }
     }
+
+    // region transactional-actor-audit
+    /** 不引用ledger外键：越权及key冲突只有尝试，没有新的业务确认。 */
+    private static void appendAudit(Connection connection, Actor actor, CommandRequest request,
+            String outcome, boolean retry, String result, String errorCode, String errorMessage)
+            throws SQLException {
+        try (PreparedStatement insert = query(connection,
+                "INSERT INTO request_audit(actor_id, actor_role, request_key, command_text, outcome_code,"
+                        + " is_retry, result_text, error_code, error_message) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+            insert.setString(1, actor.id());
+            insert.setString(2, actor.role().name());
+            insert.setString(3, request.requestKey());
+            insert.setString(4, request.command());
+            insert.setString(5, outcome);
+            insert.setBoolean(6, retry);
+            insert.setString(7, result);
+            insert.setString(8, errorCode);
+            insert.setString(9, errorMessage);
+            if (insert.executeUpdate() != 1) {
+                throw new SQLException("request audit insert affected unexpected rows");
+            }
+        }
+    }
+    // endregion transactional-actor-audit
 
     private static PreparedStatement query(Connection connection, String sql) throws SQLException {
         PreparedStatement statement = connection.prepareStatement(sql);

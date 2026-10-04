@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\verify_governed_http.py", line 83, in <module>
+    main()
+    ~~~~^^
+  File "E:\Code\FactoryOs\tools\verify_governed_http.py", line 55, in main
+    send("POST", "/commands", None, command, 401)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Code\FactoryOs\tools\verify_governed_http.py", line 46, in send
+    assert response.status == status, f"expected {status}, actual {response.status}: {value}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: expected 401, actual 200: {'result': 'OK material WOOD-BOARD RAW', 'code': None, 'message': None}
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\verify_server_process.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "E:\Code\FactoryOs\tools\verify_server_process.py", line 54, in main
+    subprocess.run([sys.executable, args.http_check, "--base-url", f"http://127.0.0.1:{port}", *inspect],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=ROOT, check=True, timeout=60)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\scoop\apps\python\current\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\ProgramData\\scoop\\apps\\python\\current\\python.exe', 'tools/verify_governed_http.py', '--base-url', 'http://127.0.0.1:57804']' returned non-zero exit status 1.

@@ -398,6 +398,7 @@ final class OutboxContractIT {
         for (String trigger : FAULT_TRIGGERS) {
             executeSql("DROP TRIGGER IF EXISTS " + trigger);
         }
+        executeSql("DELETE FROM request_audit");
         executeSql("DELETE FROM production_completion_receipt");
         executeSql("DELETE FROM production_outbox");
         executeSql("DELETE FROM request_result");

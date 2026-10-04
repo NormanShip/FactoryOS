@@ -1,0 +1,8 @@
+Set-Acl : The 'Set-Acl' command was found in the module 'Microsoft.PowerShell.Security', but the module could not be lo
+aded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.
+At E:\Code\FactoryOs\tools\governance-common.ps1:43 char:5
++     Set-Acl -LiteralPath $script:GovernanceDirectory -AclObject $perm ...
++     ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Set-Acl:String) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule
+ 

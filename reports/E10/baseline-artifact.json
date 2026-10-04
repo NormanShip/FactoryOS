@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-10-04T06:09:22.544224+00:00",
+  "artifact": "target/factoryos-0.1.0-web.jar",
+  "sha256": "f5dde7063ade539e1c06eb0a0072e4440b7246921be474fbfbb2fe08d2684b65",
+  "bytes": 24511063,
+  "source_release": "44061c362d5bfb44a511b05e1f44dff1506fd757",
+  "execution": "reports/E10/baseline-no-identity-contract.json",
+  "scope": "The E09 jar actually executed; recorder worktree source hashes include E10 changes and are not its compiled source."
+}

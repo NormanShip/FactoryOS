@@ -14,8 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Semaphore;
-import org.flywaydb.core.Flyway;
-import org.flywaydb.core.api.FlywayException;
 
 /** 单次短连接的历史页；四个slot之外立即拒绝，不排无界队列或取得业务写锁。 */
 public final class JdbcHistoryQuery implements AutoCloseable {
@@ -24,13 +22,12 @@ public final class JdbcHistoryQuery implements AutoCloseable {
     private volatile boolean closed;
 
     public JdbcHistoryQuery(DatabaseSettings settings) {
+        this(settings, SchemaBootstrap.Mode.AUTO_LOCAL);
+    }
+
+    public JdbcHistoryQuery(DatabaseSettings settings, SchemaBootstrap.Mode mode) {
         this.settings = Objects.requireNonNull(settings, "settings");
-        try {
-            Flyway.configure().dataSource(settings.url(), settings.user(), settings.password())
-                    .locations("classpath:db/migration").load().migrate();
-        } catch (FlywayException migrationFailure) {
-            throw new StoreException("database migration failed", migrationFailure);
-        }
+        SchemaBootstrap.prepare(settings, mode);
     }
 
     // region bounded-history-page

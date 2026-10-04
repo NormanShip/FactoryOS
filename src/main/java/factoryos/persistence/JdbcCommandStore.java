@@ -8,20 +8,17 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import org.flywaydb.core.Flyway;
-import org.flywaydb.core.api.FlywayException;
 
 /** E03数据库仍是单写者：会话锁保护整次CLI运行，不能宣称并发业务已解决。 */
 public final class JdbcCommandStore implements CommandStore {
     private final Connection connection;
 
     public JdbcCommandStore(DatabaseSettings settings) {
-        try {
-            Flyway.configure().dataSource(settings.url(), settings.user(), settings.password())
-                    .locations("classpath:db/migration").load().migrate();
-        } catch (FlywayException failure) {
-            throw new StoreException("database migration failed", failure);
-        }
+        this(settings, SchemaBootstrap.Mode.AUTO_LOCAL);
+    }
+
+    public JdbcCommandStore(DatabaseSettings settings, SchemaBootstrap.Mode mode) {
+        SchemaBootstrap.prepare(settings, mode);
         connection = acquire(settings);
     }
 

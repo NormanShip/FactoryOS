@@ -94,3 +94,7 @@ E08已发布，进入E09。E09已先行记录Change Design；最小矛盾是本�
 ## E09 实际续交付
 
 E09在同一源码加入成功完工typed事实、journal/outbox/请求结果同事务、本地独立收件去重与有界人工dispatcher。125单元、47真实MySQL集成、14CLI、5独立JVM投递/恢复已PASS；Git树6f9a757509c5027b30e110eb16df9644b916e334干净导出重跑125+47+12CLI通过，出版10课/50文档/10源码块和阅读门通过。真实标签/完整SHA由reports/GIT-RELEASES.json记录。入口book/01-系统演化/E09-事件/README.md；完整证据reports/E09-VERIFICATION.md。下一项E10身份/权限/审计与备份恢复。两dispatcher同时派送和远程通知尚未执行，旧未支持说明以本节后续交付为准。
+
+## E10本轮执行与后续
+
+实际CI140单元+69真实MySQL+14CLI、治理Web JAR及第二JVM80/10、有限migration V4→V5与runtime许可拒绝、audit真实trigger回滚通过。六表backup-current/restore逐值canonical相等、restored-function恢复原key/receipt/pending通过；重复恢复明确拒绝且六表不变。详见reports/E10-VERIFICATION.md与E10全部原始JSON/txt，失败输出保留。当前正执行E10阅读/干净Git树发布门，之后立即推进E11模块边界与E12独立收件进程实验。原正常教学库保持，fresh恢复测试库及ignored备份保留；未做Linux、远程CI、公网或PITR。

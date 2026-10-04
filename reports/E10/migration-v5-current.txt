@@ -1,0 +1,9 @@
+SCHEMA CURRENT
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.058s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 4
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "5 - request actor audit"
+INFO o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema `factoryos_teaching_test`, now at version v5 (execution time 00:00.107s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)

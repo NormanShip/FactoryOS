@@ -2,6 +2,8 @@ package factoryos.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import factoryos.FactoryException;
+import factoryos.governance.AccessException;
+import factoryos.governance.TokenAuthenticator;
 import factoryos.history.CommandKind;
 import factoryos.history.HistoryPage;
 import factoryos.history.HistoryQuery;
@@ -11,10 +13,12 @@ import factoryos.persistence.StoreException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -28,25 +32,40 @@ public final class HistoryController {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Set<String> PARAMETERS = Set.of("kind", "after", "limit");
     private final Optional<JdbcHistoryQuery> history;
+    private final Optional<TokenAuthenticator> authentication;
 
     public HistoryController(Optional<JdbcHistoryQuery> history) {
+        this(history, Optional.empty());
+    }
+
+    @Autowired
+    public HistoryController(Optional<JdbcHistoryQuery> history,
+            Optional<TokenAuthenticator> authentication) {
         this.history = Objects.requireNonNull(history, "history");
+        this.authentication = Objects.requireNonNull(authentication, "authentication");
     }
 
     // region history-http
     /** nextAfter为null只说明本次读取到可见末页，不提供跨请求快照。 */
     @RequestMapping(path = "/history")
     public ResponseEntity<byte[]> history(HttpServletRequest request) throws IOException {
-        if (!request.getMethod().equals("GET")) {
-            return getRequired();
-        }
         try {
+            if (authentication.isPresent()) {
+                // 三个认证角色都可读取；此短连接查询暂不承诺持久访问审计。
+                authentication.orElseThrow()
+                        .authenticate(Collections.list(request.getHeaders(HttpHeaders.AUTHORIZATION)));
+            }
+            if (!request.getMethod().equals("GET")) {
+                return getRequired();
+            }
             HistoryQuery query = query(request.getParameterMap());
             if (history.isEmpty()) {
                 return refusal(501, "UNSUPPORTED", "history requires mysql or reliable-mysql storage");
             }
             HistoryPage page = history.orElseThrow().page(query);
             return response(200, JSON.writeValueAsBytes(page));
+        } catch (AccessException refused) {
+            return refusal(refused.status(), refused.code(), refused.getMessage());
         } catch (FactoryException invalidRequest) {
             HttpPayload.Outcome outcome = HttpPayload.refusal(invalidRequest);
             return response(outcome.status(), HttpPayload.encode(outcome.body()));
@@ -58,8 +77,8 @@ public final class HistoryController {
 
     /** 显式OPTIONS映射避免Spring自动200与既有方法拒绝边界分叉。 */
     @RequestMapping(path = "/history", method = RequestMethod.OPTIONS)
-    public ResponseEntity<byte[]> options() throws IOException {
-        return getRequired();
+    public ResponseEntity<byte[]> options(HttpServletRequest request) throws IOException {
+        return history(request);
     }
 
     static HistoryQuery query(Map<String, String[]> parameters) {
@@ -118,6 +137,9 @@ public final class HistoryController {
         headers.setContentLength(body.length);
         if (status == 405) {
             headers.set(HttpHeaders.ALLOW, "GET");
+        }
+        if (status == 401) {
+            headers.set(HttpHeaders.WWW_AUTHENTICATE, "Bearer");
         }
         return ResponseEntity.status(status).headers(headers).body(body);
     }

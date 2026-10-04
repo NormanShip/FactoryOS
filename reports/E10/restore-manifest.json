@@ -1,0 +1,43 @@
+{
+  "ownership": "factoryos-governance-restore-v1",
+  "source_schema": "factoryos_teaching_test",
+  "restored_schema": "factoryos_restore_test",
+  "restored_utc": "2026-10-04T06:25:24.9485101Z",
+  "server_version": "8.4.11",
+  "dump_sha256": "c3feb26e9966735de05f779ac92cf1402f904a42e18036cda98e0ae16e6e28f0",
+  "source_snapshot_sha256": "6b4ef14b4627af8eabfb1a9ece4c01507cf6112a44e28678abafeadbe0766102",
+  "restored_snapshot_sha256": "60d300d4161f75461d7a8fff5564ebe047973188ae5e11ee34c349b4b5d00b54",
+  "tables": [
+    {
+      "name": "command_journal",
+      "rows": 20,
+      "sha256": "071d169469d5e54f0c87e2a35a7a0fe509eddd4f6ffde467b0d1ee59a3842fb0"
+    },
+    {
+      "name": "flyway_schema_history",
+      "rows": 5,
+      "sha256": "33e6dade51db0652c70d38442e207b5f068ad330d6b03549eecbb50119a894db"
+    },
+    {
+      "name": "production_completion_receipt",
+      "rows": 1,
+      "sha256": "3e1c4a37347ce2491faccd7801d0f11bbd33fc61c274ef94d88e1c3129a1b461"
+    },
+    {
+      "name": "production_outbox",
+      "rows": 2,
+      "sha256": "ac4fd19fc01b90790be1f064ec5f6f734bb6242dc1023aafd66a64dd2484d503"
+    },
+    {
+      "name": "request_audit",
+      "rows": 40,
+      "sha256": "0aa1a3a951a1c6cdfe6d76248f5e07c4a47325c16affff0960b74d54fa561b36"
+    },
+    {
+      "name": "request_result",
+      "rows": 32,
+      "sha256": "8c504904cdd078286cd532379b2756c3c126015c59414fdb90e786c8b6204942"
+    }
+  ],
+  "validation": "all six tables: columns, primary key, auto increment and every value equal"
+}

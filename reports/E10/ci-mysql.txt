@@ -1,0 +1,280 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< factoryos:factoryos >-------------------------
+[INFO] Building FactoryOS teaching source 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ factoryos ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ factoryos ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ factoryos ---
+[INFO] skip non existing resourceDirectory E:\Code\FactoryOs\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ factoryos ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ factoryos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running factoryos.CliContractTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.448 s -- in factoryos.CliContractTest
+[INFO] Running factoryos.events.EventValueTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in factoryos.events.EventValueTest
+[INFO] Running factoryos.events.ProductionOutcomeTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in factoryos.events.ProductionOutcomeTest
+[INFO] Running factoryos.governance.AccessPolicyTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in factoryos.governance.AccessPolicyTest
+[INFO] Running factoryos.governance.TokenAuthenticatorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in factoryos.governance.TokenAuthenticatorTest
+[INFO] Running factoryos.history.HistoryRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in factoryos.history.HistoryRulesTest
+[INFO] Running factoryos.http.ServletContractTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.756 s -- in factoryos.http.ServletContractTest
+[INFO] Running factoryos.ObjectRulesTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in factoryos.ObjectRulesTest
+[INFO] Running factoryos.persistence.FileCommandStoreTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.654 s -- in factoryos.persistence.FileCommandStoreTest
+[INFO] Running factoryos.persistence.ReliableInputTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in factoryos.persistence.ReliableInputTest
+[INFO] Running factoryos.persistence.StoreContractTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.378 s -- in factoryos.persistence.StoreContractTest
+[INFO] Running factoryos.ReliableEntryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in factoryos.ReliableEntryTest
+[INFO] Running factoryos.web.BootContractTest
+[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 15.84 s <<< FAILURE! -- in factoryos.web.BootContractTest
+[ERROR] factoryos.web.BootContractTest.explicitStoreConfigurationFailsRatherThanFallingBackToMemory -- Time elapsed: 0.233 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <factoryos.store must be memory, file, mysql or reliable-mysql> but was: <factoryos.store must be memory, file, mysql, reliable-mysql or governed-mysql>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at factoryos.web.BootContractTest.startupFailure(BootContractTest.java:383)
+	at factoryos.web.BootContractTest.explicitStoreConfigurationFailsRatherThanFallingBackToMemory(BootContractTest.java:282)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running factoryos.web.HistoryControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.863 s -- in factoryos.web.HistoryControllerTest
+[INFO] Running factoryos.WorkflowRulesTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in factoryos.WorkflowRulesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BootContractTest.explicitStoreConfigurationFailsRatherThanFallingBackToMemory:282->startupFailure:383 expected: <factoryos.store must be memory, file, mysql or reliable-mysql> but was: <factoryos.store must be memory, file, mysql, reliable-mysql or governed-mysql>
+[INFO] 
+[ERROR] Tests run: 140, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  36.966 s
+[INFO] Finished at: 2026-10-04T14:16:27+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project factoryos: There are test failures.
+[ERROR] 
+[ERROR] See E:\Code\FactoryOs\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+10月 04, 2026 2:16:04 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-1"]
+10月 04, 2026 2:16:04 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:04 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-1-62498"]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-1-62498"]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:05 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-1-62498"]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-1-62498"]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-2"]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-2-62521"]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-2-62521"]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:05 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-2-62521"]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-2-62521"]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-3"]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:05 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:05 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-3-62529"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-3-62529"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-3-62529"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-3-62529"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-4"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-4-62533"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-4-62533"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-4-62533"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-4-62533"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-5"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-5-62538"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-5-62538"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-5-62538"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-5-62538"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-6"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-6-62541"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-6-62541"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-6-62541"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-6-62541"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-7"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-7-62545"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-7-62545"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-7-62545"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-7-62545"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-8"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-8-62551"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-8-62551"]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-8-62551"]
+10月 04, 2026 2:16:06 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-8-62551"]
+10月 04, 2026 2:16:07 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-9"]
+10月 04, 2026 2:16:07 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:16:07 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:16:07 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-9-62554"]
+10月 04, 2026 2:16:07 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-9-62554"]
+10月 04, 2026 2:16:07 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:16:07 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:16:07 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:16:07 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-9-62554"]
+10月 04, 2026 2:16:07 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-9-62554"]
+Exception: E:\Code\FactoryOs\tools\ci-verify.ps1:13
+Line |
+  13 |      if ($LASTEXITCODE -ne 0) { throw 'Maven verification failed' }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Maven verification failed

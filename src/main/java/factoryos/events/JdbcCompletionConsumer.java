@@ -4,27 +4,25 @@ import factoryos.FactoryException;
 import factoryos.ProductionCompleted;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.StoreException;
+import factoryos.persistence.SchemaBootstrap;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Objects;
-import org.flywaydb.core.Flyway;
-import org.flywaydb.core.api.FlywayException;
 
 /** 真实本地收件台账；一行完整事实同时是可查询副作用和稳定去重凭据。 */
 public final class JdbcCompletionConsumer {
     private final DatabaseSettings settings;
 
     public JdbcCompletionConsumer(DatabaseSettings settings) {
+        this(settings, SchemaBootstrap.Mode.AUTO_LOCAL);
+    }
+
+    public JdbcCompletionConsumer(DatabaseSettings settings, SchemaBootstrap.Mode mode) {
         this.settings = Objects.requireNonNull(settings, "settings");
-        try {
-            Flyway.configure().dataSource(settings.url(), settings.user(), settings.password())
-                    .locations("classpath:db/migration").load().migrate();
-        } catch (FlywayException failure) {
-            throw new StoreException("completion receipt migration failed", failure);
-        }
+        SchemaBootstrap.prepare(settings, mode);
     }
 
     // region completion-consume

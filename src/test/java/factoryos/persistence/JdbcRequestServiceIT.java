@@ -424,6 +424,7 @@ final class JdbcRequestServiceIT {
         executeSql("DROP TRIGGER IF EXISTS e07_refuse_request");
         executeSql("DROP TABLE IF EXISTS e07_uncoordinated_issues");
         executeSql("DROP TABLE IF EXISTS e07_uncoordinated_stock");
+        executeSql("DELETE FROM request_audit");
         executeSql("DELETE FROM production_completion_receipt");
         executeSql("DELETE FROM production_outbox");
         executeSql("DELETE FROM request_result");

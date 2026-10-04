@@ -1,0 +1,922 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< factoryos:factoryos >-------------------------
+[INFO] Building FactoryOS teaching source 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ factoryos ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ factoryos ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 49 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ factoryos ---
+[INFO] skip non existing resourceDirectory C:\Users\0Z\AppData\Local\Temp\factoryos-clean-7f3u4n2o\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ factoryos ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 27 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ factoryos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running factoryos.CliContractTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.870 s -- in factoryos.CliContractTest
+[INFO] Running factoryos.events.EventValueTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in factoryos.events.EventValueTest
+[INFO] Running factoryos.events.ProductionOutcomeTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in factoryos.events.ProductionOutcomeTest
+[INFO] Running factoryos.governance.AccessPolicyTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in factoryos.governance.AccessPolicyTest
+[INFO] Running factoryos.governance.TokenAuthenticatorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in factoryos.governance.TokenAuthenticatorTest
+[INFO] Running factoryos.history.HistoryRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.367 s -- in factoryos.history.HistoryRulesTest
+[INFO] Running factoryos.http.ServletContractTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.801 s -- in factoryos.http.ServletContractTest
+[INFO] Running factoryos.ObjectRulesTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in factoryos.ObjectRulesTest
+[INFO] Running factoryos.persistence.FileCommandStoreTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.846 s -- in factoryos.persistence.FileCommandStoreTest
+[INFO] Running factoryos.persistence.ReliableInputTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in factoryos.persistence.ReliableInputTest
+[INFO] Running factoryos.persistence.StoreContractTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.263 s -- in factoryos.persistence.StoreContractTest
+[INFO] Running factoryos.ReliableEntryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in factoryos.ReliableEntryTest
+[INFO] Running factoryos.web.BootContractTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.35 s -- in factoryos.web.BootContractTest
+[INFO] Running factoryos.web.HistoryControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.878 s -- in factoryos.web.HistoryControllerTest
+[INFO] Running factoryos.WorkflowRulesTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in factoryos.WorkflowRulesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 140, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ factoryos ---
+[INFO] Building jar: C:\Users\0Z\AppData\Local\Temp\factoryos-clean-7f3u4n2o\target\factoryos-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.7:repackage (default) @ factoryos ---
+[INFO] Attaching repackaged archive C:\Users\0Z\AppData\Local\Temp\factoryos-clean-7f3u4n2o\target\factoryos-0.1.0-web.jar with classifier web
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (default) @ factoryos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running factoryos.events.OutboxContractIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.329 s -- in factoryos.events.OutboxContractIT
+[INFO] Running factoryos.persistence.GovernedRequestServiceIT
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.597 s -- in factoryos.persistence.GovernedRequestServiceIT
+[INFO] Running factoryos.persistence.JdbcHistoryQueryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.310 s -- in factoryos.persistence.JdbcHistoryQueryIT
+[INFO] Running factoryos.persistence.JdbcRequestServiceIT
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.378 s -- in factoryos.persistence.JdbcRequestServiceIT
+[INFO] Running factoryos.persistence.RuntimePermissionIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.829 s -- in factoryos.persistence.RuntimePermissionIT
+[INFO] Running factoryos.persistence.SchemaBootstrapIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.319 s -- in factoryos.persistence.SchemaBootstrapIT
+[INFO] Running factoryos.persistence.StoreContractIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.407 s -- in factoryos.persistence.StoreContractIT
+[INFO] Running factoryos.web.GovernedHttpIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.19 s -- in factoryos.web.GovernedHttpIT
+[INFO] Running factoryos.web.HistoryHttpIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.187 s -- in factoryos.web.HistoryHttpIT
+[INFO] Running factoryos.web.ReliableHttpIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.848 s -- in factoryos.web.ReliableHttpIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (default) @ factoryos ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:43 min
+[INFO] Finished at: 2026-10-04T14:29:07+08:00
+[INFO] ------------------------------------------------------------------------
+10月 04, 2026 2:27:45 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-1"]
+10月 04, 2026 2:27:45 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:45 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:45 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-1-53194"]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-1-53194"]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:46 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-1-53194"]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-1-53194"]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-2"]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-2-51127"]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-2-51127"]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:46 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-2-51127"]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-2-51127"]
+10月 04, 2026 2:27:46 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-3"]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:46 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-3-51135"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-3-51135"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-3-51135"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-3-51135"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-4"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-4-51139"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-4-51139"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-4-51139"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-4-51139"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-5"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-5-51144"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-5-51144"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-5-51144"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-5-51144"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-6"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-6-53472"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-6-53472"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-6-53472"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-6-53472"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-7"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-7-53476"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-7-53476"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-7-53476"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-7-53476"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-8"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-8-53482"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-8-53482"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-8-53482"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-8-53482"]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol init
+信息: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-9"]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardService startInternal
+信息: Starting service [Tomcat]
+10月 04, 2026 2:27:47 下午 org.apache.catalina.core.StandardEngine startInternal
+信息: Starting Servlet engine: [Apache Tomcat/10.1.48]
+10月 04, 2026 2:27:47 下午 org.apache.coyote.AbstractProtocol start
+信息: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-9-53485"]
+10月 04, 2026 2:27:48 下午 org.apache.coyote.AbstractProtocol pause
+信息: Pausing ProtocolHandler ["http-nio-127.0.0.1-auto-9-53485"]
+10月 04, 2026 2:27:48 下午 org.apache.catalina.core.StandardService stopInternal
+信息: Stopping service [Tomcat]
+10月 04, 2026 2:27:48 下午 org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+警告: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+10月 04, 2026 2:27:48 下午 org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+警告: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+10月 04, 2026 2:27:48 下午 org.apache.coyote.AbstractProtocol stop
+信息: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-9-53485"]
+10月 04, 2026 2:27:48 下午 org.apache.coyote.AbstractProtocol destroy
+信息: Destroying ProtocolHandler ["http-nio-127.0.0.1-auto-9-53485"]
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.057s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.016s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.012s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.014s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.014s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.012s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.012s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.012s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.012s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.004s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.c.i.s.JdbcTableSchemaHistory - Schema history table `factoryos_teaching_test`.`flyway_schema_history` does not exist yet
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.c.i.s.JdbcTableSchemaHistory - Schema history table `factoryos_teaching_test`.`flyway_schema_history` does not exist yet
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table `factoryos_teaching_test`.`flyway_schema_history` ...
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: << Empty Schema >>
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "1 - command journal"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "2 - request result"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "3 - command kind"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "4 - production outbox"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "5 - request actor audit"
+INFO o.f.core.internal.command.DbMigrate - Successfully applied 5 migrations to schema `factoryos_teaching_test`, now at version v5 (execution time 00:00.276s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.c.i.s.JdbcTableSchemaHistory - Schema history table `factoryos_teaching_test`.`flyway_schema_history` does not exist yet
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table `factoryos_teaching_test`.`flyway_schema_history` ...
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: << Empty Schema >>
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "1 - command journal"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "2 - request result"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "3 - command kind"
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "4 - production outbox"
+INFO o.f.core.internal.command.DbMigrate - Successfully applied 4 migrations to schema `factoryos_teaching_test`, now at version v4 (execution time 00:00.185s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 4
+INFO o.f.core.internal.command.DbMigrate - Migrating schema `factoryos_teaching_test` to version "5 - request actor audit"
+INFO o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema `factoryos_teaching_test`, now at version v5 (execution time 00:00.055s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO o.f.core.internal.command.DbMigrate - Current version of schema `factoryos_teaching_test`: 5
+INFO o.f.core.internal.command.DbMigrate - Schema `factoryos_teaching_test` is up to date. No migration necessary.
+PASS golden_path (INV-04, INV-06)
+PASS refusal_preserves_state (INV-01, INV-05, INV-07, INV-08)
+PASS positive_quantity_and_integer_limit (INV-02, INV-08)
+PASS identifier_validation (INV-03, INV-08)
+PASS syntax_and_arity (INV-02, INV-08)
+PASS duplicate_identifiers_preserve_original (INV-03, INV-04, INV-08)
+PASS unknown_references_leave_no_order (INV-03, INV-08)
+PASS wrong_material_kind (INV-03, INV-08)
+PASS receipt_overflow_preserves_stock_and_open_order (INV-02, INV-04, INV-08)
+PASS multiplication_overflow_does_not_create_task (INV-02, INV-08)
+PASS product_overflow_preserves_both_stocks_and_task (INV-02, INV-06, INV-08)
+PASS receipt_changes_only_target_material (INV-04)
+CLI scenarios: 12 passed, 0 failed; each used a fresh JVM
+PASS clean Git tree 3adb3383c21c25147d2f9ca42c6956fedabe2afd; source came only from git archive

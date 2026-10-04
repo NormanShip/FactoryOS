@@ -287,6 +287,7 @@ final class JdbcHistoryQueryIT {
     }
 
     private void clearTestData() throws SQLException {
+        executeSql("DELETE FROM request_audit");
         executeSql("DELETE FROM production_completion_receipt");
         executeSql("DELETE FROM production_outbox");
         executeSql("DELETE FROM request_result");

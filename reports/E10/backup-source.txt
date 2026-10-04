@@ -1,0 +1,10 @@
+PASS backup source: 80/10 original facts, one durable receipt and one pending completion; writers quiescent
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.106s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.016s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)

@@ -279,7 +279,7 @@ final class BootContractTest {
 
     @Test
     void explicitStoreConfigurationFailsRatherThanFallingBackToMemory() {
-        startupFailure("factoryos.store must be memory, file, mysql or reliable-mysql", "--factoryos.store=unknown");
+        startupFailure("factoryos.store must be memory, file, mysql, reliable-mysql or governed-mysql", "--factoryos.store=unknown");
         startupFailure("file store requires factoryos.file=PATH", "--factoryos.store=file");
         startupFailure("file store requires factoryos.file=PATH",
                 "--factoryos.store=file", "--factoryos.file=");

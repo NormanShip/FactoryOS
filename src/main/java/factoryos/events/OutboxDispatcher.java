@@ -4,6 +4,7 @@ import factoryos.FactoryException;
 import factoryos.ProductionCompleted;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.StoreException;
+import factoryos.persistence.SchemaBootstrap;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -19,8 +20,12 @@ public final class OutboxDispatcher {
     private final JdbcCompletionConsumer consumer;
 
     public OutboxDispatcher(DatabaseSettings settings) {
+        this(settings, SchemaBootstrap.Mode.AUTO_LOCAL);
+    }
+
+    public OutboxDispatcher(DatabaseSettings settings, SchemaBootstrap.Mode mode) {
         this.settings = Objects.requireNonNull(settings, "settings");
-        consumer = new JdbcCompletionConsumer(settings);
+        consumer = new JdbcCompletionConsumer(settings, mode);
     }
 
     // region outbox-dispatch
