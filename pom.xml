@@ -14,9 +14,20 @@
         <junit.version>5.14.4</junit.version>
         <mysql.version>9.4.0</mysql.version>
         <flyway.version>11.20.0</flyway.version>
+        <tomcat.version>10.1.48</tomcat.version>
+        <jackson.version>2.19.1</jackson.version>
         <project.build.outputTimestamp>2026-10-04T00:00:00Z</project.build.outputTimestamp>
     </properties>
     <dependencies>
+        <!-- E04真实Servlet网络入口；JSON库仅负责边界格式。 -->
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-core</artifactId>
+            <version>${tomcat.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
         <!-- E03 JDBC与迁移仅在存储边界；领域对象不认识数据库。 -->
         <dependency>
             <groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId>

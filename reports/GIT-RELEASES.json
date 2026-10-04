@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T00:56:59.385246+00:00",
+  "recorded_utc": "2026-10-04T04:19:34.362178+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -24,6 +24,20 @@
       "tree": "d6337a796873595c0989c53845d7ac7c349fe4c4",
       "commit_date": "2026-10-04T08:55:22+08:00",
       "clean_release_evidence": "reports/releases/era02-clean.json"
+    },
+    {
+      "stage": "E03",
+      "tag": "era-03",
+      "commit": "a806b6c461f2e070f524533869c0fb0d44fe55d0",
+      "tree": "001864c71417d90cfae04a91998f6b00f615cb6c",
+      "commit_date": "2026-10-04T12:19:34+08:00",
+      "clean_release_evidence": "reports/E03/clean.json",
+      "checks": [
+        "reports/E03/mysql.json",
+        "reports/E03/cli.json",
+        "reports/E03/book.json",
+        "reports/E03/clean.json"
+      ]
     }
   ],
   "published_book_evidence": "reports/releases/published-book.json",

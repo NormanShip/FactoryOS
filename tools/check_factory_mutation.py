@@ -27,14 +27,14 @@ def source_hashes(source: Path) -> dict[str, str]:
             for path in sorted(source.rglob("*.java"))}
 
 
-def compile_sources(source: Path, classes: Path, javac: str) -> None:
+def compile_sources(source: Path, classes: Path, javac: str, classpath: str) -> None:
     sources = sorted(source.rglob("*.java"))
     if not sources:
         raise RuntimeError("FactoryOS Java sources are missing")
     classes.mkdir(exist_ok=True)
     compiled = subprocess.run(
         [javac, "--release", "21", "-encoding", "UTF-8", "-Xlint:all", "-Werror",
-         "-d", str(classes), *map(str, sources)],
+         "-cp", classpath or str(classes), "-d", str(classes), *map(str, sources)],
         capture_output=True, text=True, encoding="utf-8", timeout=45, check=False)
     if compiled.returncode != 0:
         raise RuntimeError("Compilation failed; a compiler failure does not detect a business bug\n"
@@ -59,7 +59,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--java", default="java", help="Java executable (default: PATH java)")
     parser.add_argument("--javac", default="javac", help="Java compiler (default: PATH javac)")
+    parser.add_argument("--classpath", help="Fixed runtime dependencies; defaults to target/classpath.txt if present")
     args = parser.parse_args()
+    dependency_file = ROOT / "target" / "classpath.txt"
+    classpath = args.classpath if args.classpath is not None else (
+        dependency_file.read_text().strip() if dependency_file.is_file() else "")
     java, javac = shutil.which(args.java), shutil.which(args.javac)
     if java is None or javac is None:
         parser.error("--java and --javac must identify installed JDK executables")
@@ -72,13 +76,13 @@ def main() -> int:
         copied_source = work / "src"
         shutil.copytree(source, copied_source)
         classes = work / "classes"
-        compile_sources(copied_source, classes, javac)
+        compile_sources(copied_source, classes, javac, classpath)
         for case in cases:
             run_scenario(case, classes, java)
         print(f"PASS original source: {len(cases)} CLI scenarios; compiler --release 21 -Xlint:all -Werror")
 
         mutated_file, guard = remove_stock_guard(copied_source)
-        compile_sources(copied_source, classes, javac)
+        compile_sources(copied_source, classes, javac, classpath)
         print(f"Mutation in temporary {mutated_file}: {guard} -> {MUTATION}")
         print("PASS mutated source compiles; compiler failure is excluded as the detection signal")
         mutated = subprocess.run(

@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import io
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+import tarfile
 
 from verify_pack import (
     ValidationError, contained_path, extract_region, load_json, prose_lines,
@@ -50,20 +52,16 @@ def release_snapshot(root: Path, code_ref: str, destination: Path) -> str:
     commit = git_bytes(
         root, "rev-parse", "--verify", f"refs/tags/{code_ref}^{{commit}}",
     ).decode("ascii").strip()
-    entries = git_bytes(root, "ls-tree", "-rz", "--full-tree", commit)
-    for entry in entries.split(b"\0"):
-        if not entry:
-            continue
-        header, raw_path = entry.split(b"\t", 1)
-        mode, kind, _object_id = header.decode("ascii").split()
-        relative = raw_path.decode("utf-8")
-        target = (destination / relative).resolve()
-        if not target.is_relative_to(destination.resolve()):
-            raise ValidationError(f"Git path escapes snapshot: {relative}")
-        if kind != "blob" or mode not in {"100644", "100755"}:
-            raise ValidationError(f"Unsupported Git entry in lesson snapshot: {relative}")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(git_bytes(root, "show", f"{commit}:{relative}"))
+    # 一个Git归档保留真实blob；逐文件启动git show在13个阶段时成本显著。
+    archive = git_bytes(root, "-c", "core.autocrlf=false", "archive", "--format=tar", commit)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+        for member in files.getmembers():
+            target = (destination / member.name).resolve()
+            if not target.is_relative_to(destination.resolve()):
+                raise ValidationError(f"Git path escapes snapshot: {member.name}")
+            if not (member.isfile() or member.isdir()):
+                raise ValidationError(f"Unsupported Git entry in lesson snapshot: {member.name}")
+        files.extractall(destination, filter="data")
     return commit
 
 

@@ -1,0 +1,7 @@
+E00: TAG era-00 49a10d8a7392968d23dba662dce22dd7f718b92c
+E01: TAG era-01 520648bb9cde1644e95f38caeee6e08db5a46e6c
+E02: TAG era-02 d2b06ab2317458b06fd09e0cb5418b18a6e92509
+E03: TAG era-03 a806b6c461f2e070f524533869c0fb0d44fe55d0
+E04: PENDING worktree (era-04)
+PASS 5 lessons; 25 era Markdown files; 5 source blocks
+SCOPE: publication references and excerpts; business checks run separately

@@ -1,0 +1,2 @@
+PASS real HTTP Golden Path and duplicate refusals; final stock 80/10
+PASS owned JVM factoryos.http.ServletServer; startup and actual HTTP exercised

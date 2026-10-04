@@ -26,11 +26,11 @@ def main() -> int:
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
                           text=True, check=False).stdout.strip()
     sources = {}
-    for folder in ("src", "test", "fixtures"):
+    for folder in ("src", "test", "fixtures", "tools"):
         for path in sorted(Path(folder).rglob("*")):
-            if path.is_file():
+            if path.is_file() and "__pycache__" not in path.parts:
                 sources[path.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
-    for name in ("pom.xml", ".java-version", "mvnw", "mvnw.cmd", "run.ps1", "test.ps1",
+    for name in ("pom.xml", ".java-version", "mvnw", "mvnw.cmd", "run.ps1", "serve.ps1", "test.ps1",
                  ".mvn/maven.config", ".mvn/wrapper/maven-wrapper.properties"):
         path = Path(name)
         if path.is_file():

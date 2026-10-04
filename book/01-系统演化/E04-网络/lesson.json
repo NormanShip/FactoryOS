@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E04-SERVLET-HTTP",
+  "stage": "E04",
+  "depends_on": ["E03"],
+  "status": "verified",
+  "code_ref": "era-04",
+  "entrypoint": "src/main/java/factoryos/http/ServletServer.java#main",
+  "reading_order": [
+    "src/main/java/factoryos/http/ServletServer.java#main",
+    "src/main/java/factoryos/http/CommandServlet.java#service",
+    "src/main/java/factoryos/http/CommandServlet.java#doPost",
+    "src/main/java/factoryos/http/HttpPayload.java#command",
+    "src/main/java/factoryos/http/HttpPayload.java#execute",
+    "src/main/java/factoryos/http/HttpPayload.java#refusal",
+    "src/main/java/factoryos/FactoryApplication.java#execute",
+    "src/main/java/factoryos/PurchaseOrder.java#receive",
+    "src/test/java/factoryos/http/ServletContractTest.java#goldenFixtureUsesExactlyTheCliResultsOverRealHttp",
+    "src/test/java/factoryos/http/ServletContractTest.java#rejectsMalformedSchemasBeforeChangingTheFactory",
+    "src/test/java/factoryos/http/ServletContractTest.java#realFilesystemAppendFailureBecomes503WithoutSuccessOrPartialState",
+    "tools/verify_http.py",
+    "tools/verify_server_process.py"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B verify",
+    "pwsh -NoProfile -File serve.ps1 -Port 8080",
+    "python tools/verify_http.py --base-url http://127.0.0.1:8080",
+    "./mvnw.cmd -q compile dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'",
+    "python tools/verify_server_process.py",
+    "./mvnw.cmd -B -Pmysql verify",
+    "python tools/verify_book.py --pending E04"
+  ],
+  "golden_input": "fixtures/golden-input.txt",
+  "golden_output": "fixtures/golden-output.txt",
+  "failure_cases": [
+    "invalid media type, UTF-8 or strict JSON is rejected before application execution",
+    "unknown business references return 404",
+    "duplicate business actions return 409 and preserve stock",
+    "storage refusal returns 503 without exposing internal details",
+    "non-POST methods return 405 with Allow POST"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09"],
+  "source_regions": [
+    {"path":"src/main/java/factoryos/http/CommandServlet.java","region":"servlet-command"},
+    {"path":"src/main/java/factoryos/http/HttpPayload.java","region":"http-request"},
+    {"path":"src/main/java/factoryos/http/ServletServer.java","region":"servlet-start"}
+  ],
+  "change_design": "book/01-系统演化/E04-网络/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E04-网络/REVIEW.md",
+  "evidence": [
+    "reports/E04/mysql.json",
+    "reports/E04/http-process.json",
+    "reports/E04/cli.json",
+    "reports/E04/tooling.json",
+    "book/01-系统演化/E04-网络/REVIEW.md"
+  ]
+}
