@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T06:50:22.530343+00:00",
+  "recorded_utc": "2026-10-04T07:14:33.178492+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -179,8 +179,34 @@
         "reports/E11/book-release.json",
         "reports/E11/clean.json"
       ]
+    },
+    {
+      "stage": "E12",
+      "tag": "era-12",
+      "commit": "669ad1c180990278f02429679f98b7fc6bec7c34",
+      "tree": "70ed5217cbf058f6917dc0a6b03757362f65a6ce",
+      "commit_date": "tag era-12\nTagger: NormanShip <143939081+NormanShip@users.noreply.github.com>\n\nE12 verified isolated receiver, timeout, response loss and recovery\n2026-10-04T15:14:02+08:00",
+      "clean_release_evidence": "reports/E12/clean.json",
+      "checks": [
+        "reports/E12/maven-current.json",
+        "reports/E12/ci-complete.json",
+        "reports/E12/distributed.json",
+        "reports/E12/cli-workflow.json",
+        "reports/E12/tooling.json",
+        "reports/E12/architecture-current.json",
+        "reports/E12/architecture-mutation.json",
+        "reports/E12/events-local-process.json",
+        "reports/E12/governed-inspect.json",
+        "reports/E12/governed-restart.json",
+        "reports/E12/migration-pin-restored.json",
+        "reports/E12/restored-snapshot-guard.json",
+        "reports/E12/book-release.json",
+        "reports/E12/clean.json",
+        "reports/E12/source-match-clean.json"
+      ]
     }
   ],
-  "published_book_evidence": "reports/releases/published-book.json",
-  "policy": "Tags are immutable; corrections need a new tag. No push or public repository was created."
+  "published_book_evidence": "reports/E12/book-release.json",
+  "policy": "Tags are immutable; corrections need a new tag. No push or public repository was created.",
+  "release_integrity_evidence": "reports/releases/all-stages-current.json"
 }

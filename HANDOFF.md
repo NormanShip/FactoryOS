@@ -4,7 +4,7 @@
 
 ## 当前交付状态
 
-E00—E12 已通过行为、阅读、教材和干净 Git 导出验收。E12 正常网络实现、独立 JVM 入口和隔离故障实验已完成，以下结果均实际执行；发布身份随后用真实Git解析记录。历史结果不能替代这一轮的实际运行：
+E00—E12 已通过行为、阅读、教材和干净 Git 导出验收，十三个不可重用标签均真实建立。E12 正常网络实现、独立 JVM 入口和隔离故障实验已完成，以下结果均实际执行。历史结果不能替代这一轮的实际运行：
 
 | 最终检查 | 当前记录 |
 |---|---|
@@ -13,9 +13,11 @@ E00—E12 已通过行为、阅读、教材和干净 Git 导出验收。E12 正�
 | CLI / 工具 / 架构 | 14 CLI、46 工具测试、架构 0 违规及真实禁止边变异检出通过。[CLI](reports/E12/cli-workflow.json) / [工具](reports/E12/tooling.json) / [架构](reports/E12/architecture-current.json) / [变异](reports/E12/architecture-mutation.json) |
 | 统一 CI / 教材出版 / 独立阅读 | 140/71、网络550/12/7、14CLI、架构与13课/65文档/13源码块全部PASS，独立八项阅读维度PASS。[CI](reports/E12/ci-complete.json) / [出版](reports/E12/book-final.json) / [阅读](book/01-系统演化/E12-分布式实验/REVIEW.md) |
 | 干净 Git archive 重建及网络复验 | Git树317d037d56c78e1afa175ac2df8bb095cf2b0374重新编译52生产/27测试、140/71、架构、网络550/12/7及旧12CLI全部PASS；14CLI由统一CI另证明。[clean](reports/E12/clean.json) |
-| E12 发布 | 未发布；待实际 `era-12` 完整 SHA 与发布清单记录 |
+| E12 发布 | `era-12`＝`669ad1c180990278f02429679f98b7fc6bec7c34`；实际Git解析，源码/工具与clean树一致。完整清单见 [GIT-RELEASES](reports/GIT-RELEASES.json) |
 
-十三阶段的阅读顺序和 `era-00` 至 `era-12` 名称见 [README](README.md)。实际已存在的完整 commit、tree、证据与不可移动标签以 [reports/GIT-RELEASES.json](reports/GIT-RELEASES.json) 为准；机器可读验收状态在 [progress.json](progress.json)。目前清单含 E00—E11，不把计划的 `era-12` 当成已经存在的 Git 证据。
+十三阶段的阅读顺序和 `era-00` 至 `era-12` 见 [README](README.md)。完整commit、tree、证据与不可移动标签以 [reports/GIT-RELEASES.json](reports/GIT-RELEASES.json) 为准；机器可读状态在 [progress.json](progress.json)，下一阶段为null。`tools/verify_releases.py`逐个解析真实标签，核对十三阶段的状态、SHA/tree及成功clean记录；它检查记录一致性，不代替行为与阅读门。
+
+发布后整书实际从十三个标签核对13课/65文档/13源码块，见 [book-release](reports/E12/book-release.json)。发布记录辅助检查器修复了E00—E02早期清单读取：保留 [首次失败](reports/releases/all-stages.json)，[修复后实际核对](reports/releases/all-stages-current.json)全部通过；只修辅助工具，核心/实验/构建/CI/clean未改。修订另建`era-12-r1`，没有移动阶段标签，见 [修订记录](reports/releases/RELEASE-CHECK-CORRECTION.md)。
 
 ## 本轮交付内容与阅读地图
 
@@ -66,8 +68,9 @@ pwsh -NoProfile -File tools/ci-verify.ps1 -MySql -Distributed
 ./mvnw.cmd -B dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'
 python tools/verify_distributed.py --report-dir target/distributed-evidence
 
-# 仅在 era-12 已实际发布后执行。
+# 从已经发布的真实标签重新构建。
 python tools/verify_clean.py --ref era-12 --maven --mysql --architecture --distributed
+python tools/verify_releases.py
 ```
 
 新机器不会从 Git 获得 `.tools/` 凭据；先按 [治理操作说明](tools/GOVERNANCE-OPERATIONS.md) 配置自有隔离实例和独立账号，再用 `initialize-receipt-experiment.ps1` 创建收件账号。既有 owned 配置使用 `-ReuseExisting`，不得删除私有 metadata 后盲目重建。整套测试保留维护 `FACTORYOS_JDBC_*`，runtime/migration/receipt 各使用自己的前缀；不要把 runtime 映射覆盖维护变量后运行故障测试。
@@ -78,7 +81,7 @@ python tools/verify_clean.py --ref era-12 --maven --mysql --architecture --distr
 
 ## 已发布证据与保留的失败
 
-最近已发布 E11 的实际结果为 140 单元、69 真实 MySQL、14 CLI、46 工具测试，并通过 compiled 架构、禁止 JDBC 边反例、V3 指纹、事件/治理新 JVM 和干净导出；见 [E11验证](reports/E11-VERIFICATION.md)。E10 六表备份与全新库恢复逐值比较、功能恢复及拒绝已有恢复库见 [E10验证](reports/E10-VERIFICATION.md)。这两组历史结果不冒充 E12 结果。
+E11历史结果为140单元、69真实MySQL、14CLI、46工具，并通过架构、禁止JDBC边、V3指纹、事件/治理新JVM和干净导出，见 [E11验证](reports/E11-VERIFICATION.md)。E10六表备份与全新库恢复逐值比较、功能恢复及拒绝已有恢复库见 [E10验证](reports/E10-VERIFICATION.md)。当前E12结果见 [E12完整验证](reports/E12-VERIFICATION.md)，不把历史测试数相加成当前测试数。
 
 | 保留记录 | 说明 |
 |---|---|
@@ -101,6 +104,8 @@ python tools/verify_clean.py --ref era-12 --maven --mysql --architecture --distr
 E12 只实验独立收件 JVM，两个进程仍共享同一 MySQL 实例/schema。客户端约束完整响应的时间与字节数；有限服务端线程/队列及请求字节数不能证明慢 body 读取时间有界。网络失败不转为 ACK，receipt 按事件 ID 与完整事实去重；不宣称端到端 exactly-once、数据库故障隔离或独立扩容收益。核心未知提交的精确断网实验，不能由收件 commit 后响应丢失实验代替。
 
 Linux/macOS、远程 CI、跨机公网/TLS、独立数据库、外部消息代理、线上热备及 PITR 均未执行或未支持。金额、单位换算与完整制造业务未建模。故障注入只在隔离实验入口，默认入口不存在教学故意错误。
+
+没有阻塞本冻结主线的剩余项。原参照Windows脚本的签名策略BLOCKED保留，已用显式javac/java验证同源码，不放宽系统策略；它不是FactoryOS阶段验收。MySQL本机自有进程仍在运行，按reports/runtime/SETUP.md的已提供入口启停，不安装系统服务。普通教学库、既有恢复库和私有备份保留；本轮仅串行管理明确合成测试事实。
 
 ## 下一项具体工作
 

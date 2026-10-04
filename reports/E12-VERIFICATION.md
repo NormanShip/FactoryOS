@@ -40,3 +40,5 @@ ci-complete.json实际通过统一入口：140单元、71真实MySQL、隔离网
 clean.json只从真实Git树317d037d56c78e1afa175ac2df8bb095cf2b0374的archive导出到全新临时目录，严格重新编译52生产/27测试、140单元/71MySQL（失败/错误/跳过0）、真实架构0违规，再分开编译4实验main/5test并重新执行550断言/12场景/7receiver JVM/0skip，最后旧12个fresh CLI场景全部PASS。14CLI由cli-workflow和统一CI另证明，不能把clean的12写成14。后续只同步教材/状态/证据，源码、构建及执行工具不再改动。
 
 所有必需执行门和阅读门通过；真实era-12与十三阶段一致性由reports/GIT-RELEASES.json、progress.json及发布后tools/verify_releases.py解析，不在源码提交内猜测自身SHA。
+
+发布后book-release.json实际从十三个标签核对13课/65文档/13源码块。最后新增的发布记录检查器曾未兼容E00—E02早期清单，all-stages.json保留失败；仅修正该辅助工具，all-stages-current.json实际十三阶段通过，详见reports/releases/RELEASE-CHECK-CORRECTION.md及独立era-12-r1修订。主线、实验、构建及CI/clean执行工具与clean树未改；不将辅助检查器修正说成重新执行业务测试。

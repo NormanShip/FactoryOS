@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E12",
+  "next_stage": null,
   "stages": [
     {
       "id": "E00",
@@ -192,12 +192,27 @@
     },
     {
       "id": "E12",
-      "status": "in_progress",
-      "code_ref": null,
+      "status": "verified",
+      "code_ref": "era-12",
       "evidence": [
-        "book/01-系统演化/E12-分布式实验/CHANGE-DESIGN.md",
-        "reports/E12/baseline-artifact.json"
-      ]
+        "reports/E12/maven-current.json",
+        "reports/E12/ci-complete.json",
+        "reports/E12/distributed.json",
+        "reports/E12/cli-workflow.json",
+        "reports/E12/tooling.json",
+        "reports/E12/architecture-current.json",
+        "reports/E12/architecture-mutation.json",
+        "reports/E12/events-local-process.json",
+        "reports/E12/governed-inspect.json",
+        "reports/E12/governed-restart.json",
+        "reports/E12/migration-pin-restored.json",
+        "reports/E12/restored-snapshot-guard.json",
+        "reports/E12/book-release.json",
+        "reports/E12/clean.json",
+        "reports/E12/source-match-clean.json",
+        "reports/E12-VERIFICATION.md"
+      ],
+      "verified_commit": "669ad1c180990278f02429679f98b7fc6bec7c34"
     }
   ],
   "release_manifest": "reports/GIT-RELEASES.json"

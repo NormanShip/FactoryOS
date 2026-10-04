@@ -29,9 +29,13 @@ def main() -> None:
                 or stage["status"] != "verified" or stage["code_ref"] != tag
                 or stage["verified_commit"] != commit):
             raise ValueError(f"actual Git identity or acceptance differs: {tag}")
-        if release["clean_release_evidence"] not in release["checks"]:
+        # E00..E02早于record_release，原清单只记录clean；保留原格式和真实历史。
+        checks = release.get("checks")
+        if checks is None and release["stage"] in {"E00", "E01", "E02"}:
+            checks = [release["clean_release_evidence"]]
+        if not isinstance(checks, list) or release["clean_release_evidence"] not in checks:
             raise ValueError(f"missing clean release evidence: {tag}")
-        for reference in release["checks"]:
+        for reference in checks:
             path = (ROOT / reference).resolve()
             if not path.is_relative_to(ROOT) or not path.is_file():
                 raise ValueError(f"missing local check: {reference}")

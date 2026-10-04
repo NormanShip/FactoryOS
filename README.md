@@ -2,7 +2,7 @@
 
 FactoryOS 用一份 Java 21 源码演示 E00—E12 十三个语义阶段：从命令行工厂到有明确模块边界的单体，再隔离一个独立收件进程实验。每阶段通过真实 Git 标签保存，配套正常与失败样例、Change Design、阅读路线、练习、答案和执行证据。
 
-当前 E00—E11 已验收发布；E12 源码与实验已落地，最终验收数字、干净导出结果及 `era-12` 标签待主任务补齐。最终状态以 [progress.json](progress.json)、[交接说明](HANDOFF.md) 与 [真实发布清单](reports/GIT-RELEASES.json) 为准。库存风格参照 `reference-style/` 是独立小例子，FactoryOS 也没有承诺完整 ERP。
+E00—E12 均已验收，`era-00` 至 `era-12` 十三个真实标签已建立。最终阶段实际通过140项单元、71项真实MySQL集成，独立网络实验550条断言/12场景/7收件JVM，以及干净Git导出、独立阅读和整书核对。状态见 [progress.json](progress.json)、[交接说明](HANDOFF.md) 与 [真实发布清单](reports/GIT-RELEASES.json)。库存风格参照 `reference-style/` 是独立小例子，FactoryOS 也没有承诺完整 ERP。
 
 ## 阅读入口与历史版本
 
@@ -22,9 +22,11 @@ FactoryOS 用一份 Java 21 源码演示 E00—E12 十三个语义阶段：从�
 | E09 事件 | [完工事实与可恢复收件](book/01-系统演化/E09-事件/README.md) | `era-09` |
 | E10 治理 | [身份、审计与恢复](book/01-系统演化/E10-治理/README.md) | `era-10` |
 | E11 模块化 | [边界与数据所有权](book/01-系统演化/E11-模块化/README.md) | `era-11` |
-| E12 分布式实验 | [独立收件进程](book/01-系统演化/E12-分布式实验/README.md) | `era-12` 待实际发布 |
+| E12 分布式实验 | [独立收件进程](book/01-系统演化/E12-分布式实验/README.md) | `era-12` |
 
 完整 commit、tree 与干净复验索引集中记录在 [GIT-RELEASES.json](reports/GIT-RELEASES.json)，不在本文复制另一套 SHA 清单。标签不可移动，勘误应新增修订标签。
+
+`era-12-r1`只修订发布记录检查器对早期清单的读取；阶段仍为十三个，默认业务与网络实验未改。修订原因和实际失败/重跑见 [发布检查修订](reports/releases/RELEASE-CHECK-CORRECTION.md)。
 
 当前默认流程从 `FactoryOS.main` → `application.Commands` → `domain.Factory` → 库存与单据动作阅读。持久化看 `application.FactoryApplication` 和 `persistence.JdbcRequestService`；HTTP 看 `web.FactoryWeb`、`WebConfiguration` 与两个 Controller；事件看 `persistence.events.OutboxDispatcher`。E12 的网络实现与故障入口仅在 `experiments/distributed/`，默认 Maven 制品仍可独立运行。
 
@@ -84,10 +86,11 @@ CI 在默认主线验证之后手工编译隔离实验，并保存 `target/distr
 python tools/verify_distributed.py --report-dir target/distributed-evidence
 ```
 
-`-Distributed` 必须同时指定 `-MySql`。从真正发布的 Git 树重新构建并执行同一实验，在 `era-12` 实际发布后使用：
+`-Distributed` 必须同时指定 `-MySql`。从真实发布的 Git 树重新构建并执行同一实验：
 
 ```powershell
 python tools/verify_clean.py --ref era-12 --maven --mysql --architecture --distributed
+python tools/verify_releases.py
 ```
 
 历史教材检查依赖原仓库的 `.git` 和阶段标签；无 Git 历史的 ZIP/archive 可运行 Maven、业务与独立实验，教材历史引用核对须回到原仓库。干净导出工具会继承当前进程的上述私有环境。
