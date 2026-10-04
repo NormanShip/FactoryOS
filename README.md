@@ -16,14 +16,18 @@
 
 ## 运行与验证
 
-在项目根目录用 PowerShell7运行。脚本自动使用现有项目内 `.tools/jdk21`；新机器先准备 JDK21、PowerShell7和Python3，并为当前进程设置 JAVA_HOME/PATH。Wrapper首次运行需要联网，固定Maven3.9.16并验证SHA-256。
+在项目根目录用 PowerShell7运行。脚本自动使用现有项目内 `.tools/jdk21`；新机器先准备 JDK21、PowerShell7、Python3.12+和Git，并为当前进程设置 JAVA_HOME/PATH。Wrapper首次运行需要联网，固定Maven3.9.16并验证SHA-256。
 
 ```powershell
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt
 pwsh -NoProfile -File test.ps1
 ```
 
-第一个命令只依赖JDK，最终库存 WOOD-BOARD=80、SHELF=10。第二个执行Wrapper编译/23个JUnit/构建、12个真实JVM CLI场景及绑定历史标签的教材检查。也可直接使用工程入口：
+第一个命令只依赖JDK，最终库存 WOOD-BOARD=80、SHELF=10。第二个执行Wrapper编译/23个JUnit/构建、12个真实JVM CLI场景及绑定历史标签的教材检查。
+
+完整 `test.ps1` 必须在带 `.git` 与 `era-00`、`era-01`、`era-02` 标签的仓库中执行。`git archive` 或ZIP导出的源码没有Git历史，可使用 `run.ps1`、下面的Maven入口和 `tools/verify_cli.py` 验证业务；历史教材检查需回到原仓库。
+
+直接使用工程入口：
 
 ```powershell
 . ./tools/java-env.ps1
