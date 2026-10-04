@@ -17,7 +17,8 @@ import tempfile
 
 from verify_cli import ROOT, assert_cli_result, run_scenario, scenarios
 
-GUARD = "if (requiredRaw > availableRaw)"
+E00_GUARD = "if (requiredRaw > availableRaw)"
+OBJECT_GUARD = "if (requestedPieces > availablePieces)"
 MUTATION = "if (false)"
 
 
@@ -38,6 +39,20 @@ def compile_sources(source: Path, classes: Path, javac: str) -> None:
     if compiled.returncode != 0:
         raise RuntimeError("Compilation failed; a compiler failure does not detect a business bug\n"
                            + compiled.stdout + compiled.stderr)
+
+
+def remove_stock_guard(source: Path) -> tuple[str, str]:
+    inventory = source / "factoryos" / "Inventory.java"
+    if inventory.is_file():
+        target, guard = inventory, OBJECT_GUARD
+    else:
+        target, guard = source / "factoryos" / "FactoryOS.java", E00_GUARD
+    text = target.read_text(encoding="utf-8")
+    if text.count(guard) != 1:
+        raise RuntimeError("Expected exactly one stock guard; review the mutation after source evolution")
+    # In E01, both ProductionTask's preflight and Inventory.issue use this guard.
+    target.write_text(text.replace(guard, MUTATION), encoding="utf-8", newline="\n")
+    return target.name, guard
 
 
 def main() -> int:
@@ -62,13 +77,9 @@ def main() -> int:
             run_scenario(case, classes, java)
         print(f"PASS original source: {len(cases)} CLI scenarios; compiler --release 21 -Xlint:all -Werror")
 
-        factory = copied_source / "factoryos" / "FactoryOS.java"
-        text = factory.read_text(encoding="utf-8")
-        if text.count(GUARD) != 1:
-            raise RuntimeError("Expected exactly one E00 stock guard; review the mutation after source evolution")
-        factory.write_text(text.replace(GUARD, MUTATION), encoding="utf-8", newline="\n")
+        mutated_file, guard = remove_stock_guard(copied_source)
         compile_sources(copied_source, classes, javac)
-        print(f"Mutation in temporary copy: {GUARD} -> {MUTATION}")
+        print(f"Mutation in temporary {mutated_file}: {guard} -> {MUTATION}")
         print("PASS mutated source compiles; compiler failure is excluded as the detection signal")
         mutated = subprocess.run(
             [java, "-Dfile.encoding=UTF-8", "-cp", str(classes), "factoryos.FactoryOS"],

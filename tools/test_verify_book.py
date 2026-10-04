@@ -1,0 +1,101 @@
+"""Real temporary Git histories prove publication checks use the declared era."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+from verify_book import ValidationError, validate_book
+
+
+class EraPublishingTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory(prefix="factoryos-book-test-")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.lesson_directory = "book/01-system/E00-cli"
+        self.git("init", "--quiet")
+        self.write_source(1)
+        self.write(f"{self.lesson_directory}/README.md",
+                   "# E00\n\n[Input](../../../fixtures/input.txt)\n\n"
+                   "<!-- code: ../../../src/Main.java#behavior -->\n"
+                   "```java\npublic static int main() { return 1; }\n"
+                   "```\n<!-- /code -->\n")
+        self.write(f"{self.lesson_directory}/CHANGE-DESIGN.md", "# Change Design\n")
+        self.write(f"{self.lesson_directory}/REVIEW.md", "# Review\n")
+        self.write("fixtures/input.txt", "stock WOOD\n")
+        self.write("fixtures/output.txt", "0\n")
+        self.write("reports/E00.md", "# Evidence\nActually checked in this test fixture.\n")
+        self.lesson = {
+            "stage": "E00", "code_ref": "era-00",
+            "entrypoint": "src/Main.java#main",
+            "reading_order": ["src/Main.java#main", "fixtures/input.txt"],
+            "commands": ["java Main"],
+            "golden_input": "fixtures/input.txt", "golden_output": "fixtures/output.txt",
+            "change_design": f"{self.lesson_directory}/CHANGE-DESIGN.md",
+            "review": f"{self.lesson_directory}/REVIEW.md",
+            "evidence": ["reports/E00.md"],
+            "source_regions": [{"path": "src/Main.java", "region": "behavior"}],
+        }
+        self.write_lesson()
+
+    def git(self, *arguments: str) -> None:
+        result = subprocess.run(
+            ["git", *arguments], cwd=self.root, capture_output=True,
+            text=True, encoding="utf-8", check=False,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def write(self, name: str, text: str) -> None:
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+
+    def write_source(self, value: int) -> None:
+        self.write("src/Main.java", "public final class Main {\n"
+                   "    // region behavior\n"
+                   f"    public static int main() {{ return {value}; }}\n"
+                   "    // endregion behavior\n}\n")
+
+    def write_lesson(self) -> None:
+        self.write(f"{self.lesson_directory}/lesson.json",
+                   json.dumps(self.lesson, ensure_ascii=False, indent=2) + "\n")
+
+    def publish(self) -> None:
+        self.git("add", ".")
+        self.git("-c", "user.name=Publishing Test", "-c",
+                 "user.email=publishing-test@example.invalid", "commit", "--quiet", "-m", "E00")
+        self.git("tag", "era-00")
+
+    def test_historical_lesson_survives_current_source_and_fixture_changes(self) -> None:
+        self.publish()
+        self.write_source(2)
+        (self.root / "fixtures/input.txt").unlink()
+        result = validate_book(self.root)
+        self.assertEqual(1, result.lessons)
+        self.assertEqual(1, result.source_blocks)
+        self.assertIn("TAG era-00", result.references[0])
+        with self.assertRaisesRegex(ValidationError, "Missing path"):
+            validate_book(self.root, {"E00"})
+
+    def test_pending_source_drift_is_rejected(self) -> None:
+        self.publish()
+        self.write_source(2)
+        with self.assertRaisesRegex(ValidationError, "Source/document drift"):
+            validate_book(self.root, {"E00"})
+
+    def test_missing_release_tag_is_rejected(self) -> None:
+        with self.assertRaisesRegex(ValidationError, "Git reference check failed"):
+            validate_book(self.root)
+
+    def test_missing_declared_method_is_rejected(self) -> None:
+        self.lesson["entrypoint"] = "src/Main.java#notDeclared"
+        self.write_lesson()
+        with self.assertRaisesRegex(ValidationError, "Missing Java method or region"):
+            validate_book(self.root, {"E00"})
+
+
+if __name__ == "__main__":
+    unittest.main()

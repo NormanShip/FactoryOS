@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E01-OBJECT-RESPONSIBILITY",
+  "stage": "E01",
+  "depends_on": [
+    "E00"
+  ],
+  "status": "verified",
+  "code_ref": "era-01",
+  "entrypoint": "src/factoryos/FactoryOS.java#main",
+  "reading_order": [
+    "src/factoryos/FactoryOS.java#run",
+    "src/factoryos/FactoryOS.java#productionCommand",
+    "src/factoryos/Factory.java#createProduction",
+    "src/factoryos/Material.java",
+    "src/factoryos/ProductionTask.java#complete",
+    "src/factoryos/Inventory.java#requireCanIssue",
+    "src/factoryos/Inventory.java#requireCanReceive",
+    "src/factoryos/PurchaseOrder.java#receive",
+    "src/factoryos/Pieces.java",
+    "src/factoryos/Identifiers.java",
+    "test/factoryos/ObjectRulesTest.java",
+    "tools/verify_cli.py"
+  ],
+  "commands": [
+    "pwsh -NoProfile -File test.ps1",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/failures-input.txt"
+  ],
+  "golden_input": "fixtures/golden-input.txt",
+  "golden_output": "fixtures/golden-output.txt",
+  "failure_cases": [
+    "E00 CLI scenarios unchanged",
+    "invalid object construction",
+    "inventory quantity boundary and overflow",
+    "purchase receipt state and unchanged rejected state",
+    "production prechecks preserve both inventories and task state"
+  ],
+  "invariants": [
+    "INV-01",
+    "INV-02",
+    "INV-03",
+    "INV-04",
+    "INV-05",
+    "INV-06",
+    "INV-07",
+    "INV-08"
+  ],
+  "source_regions": [
+    {
+      "path": "src/factoryos/ProductionTask.java",
+      "region": "production-complete"
+    },
+    {
+      "path": "src/factoryos/Inventory.java",
+      "region": "inventory-issue"
+    }
+  ],
+  "change_design": "book/01-系统演化/E01-对象职责/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E01-对象职责/REVIEW.md",
+  "evidence": [
+    "reports/E01-VERIFICATION.md",
+    "reports/E01/object-and-cli.json",
+    "reports/E01/mutation.json"
+  ]
+}

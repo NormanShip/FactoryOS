@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Check lesson references against their real release tags, or an explicit pending stage.
+
+This is a small publishing check, not a Java parser or a business test runner.
+Historical lessons are read with their historical sources: today's refactoring
+must not make an accurate earlier chapter appear to have source drift.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+from verify_pack import (
+    ValidationError, contained_path, extract_region, load_json, prose_lines,
+    read_text, validate_markdown,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGES = {f"E{number:02}" for number in range(13)}
+
+
+@dataclass(frozen=True)
+class BookValidation:
+    lessons: int
+    documents: int
+    source_blocks: int
+    references: tuple[str, ...]
+
+
+def git_bytes(root: Path, *arguments: str) -> bytes:
+    result = subprocess.run(
+        ["git", *arguments], cwd=root, capture_output=True, timeout=30,
+        check=False,
+    )
+    if result.returncode != 0:
+        reason = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ValidationError(f"Git reference check failed: {reason}")
+    return result.stdout
+
+
+def release_snapshot(root: Path, code_ref: str, destination: Path) -> str:
+    """Resolve an actual tag and materialize its blobs without touching the checkout."""
+    if not code_ref or code_ref.startswith("-") or any(char.isspace() for char in code_ref):
+        raise ValidationError(f"Invalid release tag: {code_ref!r}")
+    commit = git_bytes(
+        root, "rev-parse", "--verify", f"refs/tags/{code_ref}^{{commit}}",
+    ).decode("ascii").strip()
+    entries = git_bytes(root, "ls-tree", "-rz", "--full-tree", commit)
+    for entry in entries.split(b"\0"):
+        if not entry:
+            continue
+        header, raw_path = entry.split(b"\t", 1)
+        mode, kind, _object_id = header.decode("ascii").split()
+        relative = raw_path.decode("utf-8")
+        target = (destination / relative).resolve()
+        if not target.is_relative_to(destination.resolve()):
+            raise ValidationError(f"Git path escapes snapshot: {relative}")
+        if kind != "blob" or mode not in {"100644", "100755"}:
+            raise ValidationError(f"Unsupported Git entry in lesson snapshot: {relative}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(git_bytes(root, "show", f"{commit}:{relative}"))
+    return commit
+
+
+def required_text(value: object, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValidationError(f"Lesson field must be a nonempty string: {field}")
+    return value
+
+
+def required_strings(value: object, field: str) -> list[str]:
+    if not isinstance(value, list) or not value:
+        raise ValidationError(f"Lesson field must be a nonempty list: {field}")
+    return [required_text(item, field) for item in value]
+
+
+def lesson_path(root: Path, reference: str) -> Path:
+    """References are root-relative files, optionally followed by a Java method or region."""
+    relative, separator, symbol = reference.partition("#")
+    path = contained_path(root, root, relative)
+    if not path.is_file():
+        raise ValidationError(f"Lesson reference must name a file: {reference}")
+    if not separator:
+        return path
+    if not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$-]*", symbol):
+        raise ValidationError(f"Invalid lesson symbol: {reference}")
+    text = read_text(path)
+    if f"// region {symbol}" in text:
+        extract_region(path, symbol)
+        return path
+    # This intentionally checks a named declaration, not arbitrary call sites.
+    declarations = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.DOTALL)
+    method = (r"^\s*(?:public|protected|private)\s+"
+              r"(?:[\w$<>\[\],.?]+\s+)*" + re.escape(symbol) + r"\s*\(")
+    if path.suffix != ".java" or not re.search(method, declarations, re.MULTILINE):
+        raise ValidationError(f"Missing Java method or region: {reference}")
+    return path
+
+
+def validate_lesson(root: Path, lesson_file: Path) -> tuple[int, int]:
+    lesson = load_json(lesson_file)
+    lesson_path(root, required_text(lesson.get("entrypoint"), "entrypoint"))
+    for reference in required_strings(lesson.get("reading_order"), "reading_order"):
+        lesson_path(root, reference)
+    required_strings(lesson.get("commands"), "commands")
+    for field in ("golden_input", "golden_output", "change_design", "review"):
+        lesson_path(root, required_text(lesson.get(field), field))
+    for reference in required_strings(lesson.get("evidence"), "evidence"):
+        lesson_path(root, reference)
+    regions = lesson.get("source_regions", [])
+    if not isinstance(regions, list):
+        raise ValidationError("Lesson source_regions must be a list")
+    for region in regions:
+        if not isinstance(region, dict):
+            raise ValidationError("Lesson source region must be an object")
+        path = required_text(region.get("path"), "source_regions.path")
+        name = required_text(region.get("region"), "source_regions.region")
+        source = lesson_path(root, path)
+        extract_region(source, name)
+    if not (lesson_file.parent / "README.md").is_file():
+        raise ValidationError(f"Lesson reading entry missing: {lesson_file.parent / 'README.md'}")
+    documents = sorted(lesson_file.parent.rglob("*.md"))
+    return len(documents), sum(validate_markdown(root, document) for document in documents)
+
+
+def validate_book(root: Path, pending: set[str] | None = None) -> BookValidation:
+    root = root.resolve()
+    pending = set() if pending is None else pending
+    if not pending <= STAGES:
+        raise ValidationError(f"Unknown pending stages: {sorted(pending - STAGES)}")
+    lesson_files = sorted((root / "book").rglob("lesson.json"))
+    if not lesson_files:
+        raise ValidationError("No implemented lesson.json under book/")
+    # Current chapters may describe earlier sources. Only prose structure is
+    # checked here; source blocks and local links are checked in their own era.
+    for document in sorted((root / "book").rglob("*.md")):
+        if sum(line.startswith("# ") for line in prose_lines(read_text(document))) != 1:
+            raise ValidationError(f"Expected exactly one H1: {document}")
+    documents = source_blocks = 0
+    references: list[str] = []
+    seen_stages: set[str] = set()
+    with tempfile.TemporaryDirectory(prefix="factoryos-book-") as temp:
+        snapshots: dict[str, tuple[Path, str]] = {}
+        for lesson_file in lesson_files:
+            current = load_json(lesson_file)
+            stage = required_text(current.get("stage"), "stage")
+            if stage not in STAGES:
+                raise ValidationError(f"Unknown lesson stage: {stage}")
+            seen_stages.add(stage)
+            code_ref = required_text(current.get("code_ref"), "code_ref")
+            if stage in pending:
+                snapshot_root = root
+                references.append(f"{stage}: PENDING worktree ({code_ref})")
+            else:
+                if code_ref not in snapshots:
+                    snapshot_root = Path(temp) / str(len(snapshots))
+                    snapshot_root.mkdir()
+                    commit = release_snapshot(root, code_ref, snapshot_root)
+                    snapshots[code_ref] = (snapshot_root, commit)
+                snapshot_root, commit = snapshots[code_ref]
+                references.append(f"{stage}: TAG {code_ref} {commit}")
+            snapshot_lesson = contained_path(
+                snapshot_root, snapshot_root, lesson_file.relative_to(root).as_posix(),
+            )
+            frozen = load_json(snapshot_lesson)
+            if frozen.get("stage") != stage or frozen.get("code_ref") != code_ref:
+                raise ValidationError(f"Lesson/tag identity mismatch: {lesson_file}")
+            lesson_documents, lesson_blocks = validate_lesson(snapshot_root, snapshot_lesson)
+            documents += lesson_documents
+            source_blocks += lesson_blocks
+    if pending - seen_stages:
+        raise ValidationError(f"Pending stage has no lesson: {sorted(pending - seen_stages)}")
+    return BookValidation(len(lesson_files), documents, source_blocks, tuple(references))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pending", action="append", default=[], metavar="E00",
+                        help="Check an untagged stage in the worktree (repeatable)")
+    arguments = parser.parse_args()
+    try:
+        result = validate_book(ROOT, set(arguments.pending))
+        for reference in result.references:
+            print(reference)
+        print(f"PASS {result.lessons} lessons; {result.documents} era Markdown files; "
+              f"{result.source_blocks} source blocks")
+        print("SCOPE: publication references and excerpts; business checks run separately")
+        return 0
+    except (ValidationError, OSError, UnicodeError, subprocess.TimeoutExpired) as error:
+        print(f"FAIL {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

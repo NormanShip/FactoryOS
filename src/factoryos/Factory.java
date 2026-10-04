@@ -1,0 +1,74 @@
+package factoryos;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** 工厂拥有对象目录，保证各类ID唯一并将单据连接到已管理库存。 */
+public final class Factory {
+    private final Map<String, Inventory> inventories = new LinkedHashMap<>();
+    private final Map<String, PurchaseOrder> purchases = new LinkedHashMap<>();
+    private final Map<String, ProductionTask> productions = new LinkedHashMap<>();
+
+    public void addMaterial(String code, Material.Kind kind) {
+        Material material = new Material(code, kind);
+        requireNewId(inventories, code);
+        inventories.put(code, new Inventory(material, 0));
+    }
+
+    public void createPurchase(String id, String code, int pieces) {
+        Identifiers.requireValid(id);
+        requireNewId(purchases, id);
+        PurchaseOrder purchase = new PurchaseOrder(id, inventory(code), pieces);
+        purchases.put(id, purchase);
+    }
+
+    public void createProduction(
+            String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
+        Identifiers.requireValid(id);
+        requireNewId(productions, id);
+        ProductionTask production = new ProductionTask(
+                id, inventory(productCode), inventory(rawCode), productPieces, rawPerProduct);
+        productions.put(id, production);
+    }
+
+    public int stockPieces(String code) {
+        return inventory(code).availablePieces();
+    }
+
+    public PurchaseOrder purchase(String id) {
+        Identifiers.requireValid(id);
+        PurchaseOrder purchase = purchases.get(id);
+        if (purchase == null) {
+            throw new FactoryException(FactoryException.Code.NOT_FOUND,
+                    "purchase not found: " + id);
+        }
+        return purchase;
+    }
+
+    public ProductionTask production(String id) {
+        Identifiers.requireValid(id);
+        ProductionTask production = productions.get(id);
+        if (production == null) {
+            throw new FactoryException(FactoryException.Code.NOT_FOUND,
+                    "production not found: " + id);
+        }
+        return production;
+    }
+
+    private Inventory inventory(String code) {
+        Identifiers.requireValid(code);
+        Inventory inventory = inventories.get(code);
+        if (inventory == null) {
+            throw new FactoryException(FactoryException.Code.NOT_FOUND,
+                    "material not found: " + code);
+        }
+        return inventory;
+    }
+
+    private static void requireNewId(Map<String, ?> entries, String id) {
+        if (entries.containsKey(id)) {
+            throw new FactoryException(FactoryException.Code.DUPLICATE_ID,
+                    "duplicate id: " + id);
+        }
+    }
+}

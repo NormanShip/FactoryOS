@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E01",
+  "next_stage": "E02",
   "stages": [
     {
       "id": "E00",
@@ -17,9 +17,14 @@
     },
     {
       "id": "E01",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-01",
+      "evidence": [
+        "reports/E01-VERIFICATION.md",
+        "reports/E01/object-and-cli.json",
+        "reports/E01/mutation.json",
+        "book/01-系统演化/E01-对象职责/REVIEW.md"
+      ]
     },
     {
       "id": "E02",
