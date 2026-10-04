@@ -13,6 +13,7 @@ import factoryos.domain.ProductionCompleted;
 import factoryos.application.CommandRequest;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.JdbcRequestService;
+import factoryos.persistence.SchemaBootstrap;
 import factoryos.application.RequestResult;
 import factoryos.application.port.StoreException;
 import java.sql.Connection;
@@ -310,6 +311,37 @@ final class OutboxContractIT {
         assertEquals(FactoryException.Code.INVALID_INPUT, nullEvent.code());
         assertEquals(before, snapshot());
         assertEquals(new DispatchResult(0, 0, 0, 0), dispatcher.dispatchBatch(100));
+    }
+
+    @Test
+    void injectedNullReceiptNeverAcknowledgesTheRealPendingEvent() throws SQLException {
+        try (JdbcRequestService service = new JdbcRequestService(settings)) {
+            readyLegacyTask(service);
+            service.execute("DONE", "production complete T10");
+        }
+        Snapshot before = snapshot();
+        assertThrows(NullPointerException.class,
+                () -> new OutboxDispatcher(settings, SchemaBootstrap.Mode.REQUIRE_CURRENT, null));
+        OutboxDispatcher dispatcher = new OutboxDispatcher(settings,
+                SchemaBootstrap.Mode.REQUIRE_CURRENT, event -> null);
+        assertThrows(StoreException.class, () -> dispatcher.dispatchBatch(1));
+        assertEquals(before, snapshot());
+        assertEquals(new DispatchResult(1, 1, 0, 1), new OutboxDispatcher(settings).dispatchBatch(1));
+    }
+
+    @Test
+    void injectedSinkFailureLeavesCoreFactsAndPendingConfirmationUnchanged() throws SQLException {
+        try (JdbcRequestService service = new JdbcRequestService(settings)) {
+            readyLegacyTask(service);
+            service.execute("DONE", "production complete T10");
+        }
+        Snapshot before = snapshot();
+        OutboxDispatcher dispatcher = new OutboxDispatcher(settings,
+                SchemaBootstrap.Mode.REQUIRE_CURRENT, event -> {
+                    throw new StoreException("isolated sink refusal");
+                });
+        assertThrows(StoreException.class, () -> dispatcher.dispatchBatch(1));
+        assertEquals(before, snapshot());
     }
 
     private static void readyLegacyTask(JdbcRequestService service) {

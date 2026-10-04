@@ -1,0 +1,786 @@
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.057s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK actual-account-row PASS
+CHECK actual-authenticated-account PASS
+CHECK actual-account-row PASS
+CHECK actual-authenticated-account PASS
+CHECK actual-account-row PASS
+CHECK actual-authenticated-account PASS
+CHECK receipt-account-cannot-read-journal-sql-state PASS
+CHECK receipt-account-cannot-read-journal-privilege-code PASS
+CHECK receipt-account-cannot-read-journal-denied PASS
+CHECK receipt-account-cannot-update-effect-sql-state PASS
+CHECK receipt-account-cannot-update-effect-privilege-code PASS
+CHECK receipt-account-cannot-update-effect-denied PASS
+CHECK receipt-account-cannot-delete-dedup-sql-state PASS
+CHECK receipt-account-cannot-delete-dedup-privilege-code PASS
+CHECK receipt-account-cannot-delete-dedup-denied PASS
+COORDINATOR pid=26852
+SCENARIO_BEGIN normal-independent-jvm-and-protocol
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.011s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK normal-independent-jvm-and-protocol-before-receipt-count PASS
+CHECK normal-independent-jvm-and-protocol-before-pending-count PASS
+CHECK normal-independent-jvm-and-protocol-before-journal PASS
+CHECK normal-independent-jvm-and-protocol-before-raw-80 PASS
+CHECK normal-independent-jvm-and-protocol-before-product-10 PASS
+CHECK normal-independent-jvm-and-protocol-before-task-completed PASS
+FACTS normal-independent-jvm-and-protocol-before receipts=0 pending=1 raw=80 product=10
+PROCESS_START pid=17988 main=factoryos.experiment.distributed.ReceiverMain
+CHILD pid=17988 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=17988 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.080s)
+CHILD pid=17988 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=17988 READY 64341
+CHECK real-http-POST-401 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-401 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-401 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-GET-405 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-404 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-413 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK real-http-POST-400 PASS
+CHECK error-response-is-bounded PASS
+CHECK invalid-protocol-no-receipt-or-ack-receipt-count PASS
+CHECK invalid-protocol-no-receipt-or-ack-pending-count PASS
+CHECK invalid-protocol-no-receipt-or-ack-journal PASS
+CHECK invalid-protocol-no-receipt-or-ack-raw-80 PASS
+CHECK invalid-protocol-no-receipt-or-ack-product-10 PASS
+CHECK invalid-protocol-no-receipt-or-ack-task-completed PASS
+FACTS invalid-protocol-no-receipt-or-ack receipts=0 pending=1 raw=80 product=10
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK network-dispatch-auth-refusal-storage-refusal PASS
+CHECK network-dispatch-auth-refusal-bounded-completion PASS
+DEADLINE network-dispatch-auth-refusal elapsedMillis=152 configuredMillis=1500
+CHECK network-dispatch-auth-refusal-worker-terminated PASS
+CHECK auth-failure-does-not-ack-receipt-count PASS
+CHECK auth-failure-does-not-ack-pending-count PASS
+CHECK auth-failure-does-not-ack-journal PASS
+CHECK auth-failure-does-not-ack-raw-80 PASS
+CHECK auth-failure-does-not-ack-product-10 PASS
+CHECK auth-failure-does-not-ack-task-completed PASS
+FACTS auth-failure-does-not-ack receipts=0 pending=1 raw=80 product=10
+CHECK first-real-network-receipt PASS
+CHECK network-recorded-before-ack-receipt-count PASS
+CHECK network-recorded-before-ack-pending-count PASS
+CHECK network-recorded-before-ack-journal PASS
+CHECK network-recorded-before-ack-raw-80 PASS
+CHECK network-recorded-before-ack-product-10 PASS
+CHECK network-recorded-before-ack-task-completed PASS
+CHECK network-recorded-before-ack-receipt-exists PASS
+CHECK network-recorded-before-ack-receipt-payload PASS
+FACTS network-recorded-before-ack receipts=1 pending=1 raw=80 product=10
+CHECK same-id-different-pieces-storage-refusal PASS
+CHECK same-id-different-pieces-bounded-completion PASS
+DEADLINE same-id-different-pieces elapsedMillis=48 configuredMillis=1500
+CHECK same-id-different-pieces-worker-terminated PASS
+CHECK same-id-different-production-storage-refusal PASS
+CHECK same-id-different-production-bounded-completion PASS
+DEADLINE same-id-different-production elapsedMillis=23 configuredMillis=1500
+CHECK same-id-different-production-worker-terminated PASS
+CHECK same-id-different-product-storage-refusal PASS
+CHECK same-id-different-product-bounded-completion PASS
+DEADLINE same-id-different-product elapsedMillis=27 configuredMillis=1500
+CHECK same-id-different-product-worker-terminated PASS
+CHECK payload-conflicts-do-not-ack-receipt-count PASS
+CHECK payload-conflicts-do-not-ack-pending-count PASS
+CHECK payload-conflicts-do-not-ack-journal PASS
+CHECK payload-conflicts-do-not-ack-raw-80 PASS
+CHECK payload-conflicts-do-not-ack-product-10 PASS
+CHECK payload-conflicts-do-not-ack-task-completed PASS
+CHECK payload-conflicts-do-not-ack-receipt-exists PASS
+CHECK payload-conflicts-do-not-ack-receipt-payload PASS
+FACTS payload-conflicts-do-not-ack receipts=1 pending=1 raw=80 product=10
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.013s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK network-replay-dedup-and-ack PASS
+CHECK direct-complete-payload-replay PASS
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK second-batch-empty PASS
+CHECK normal-independent-jvm-receipt-count PASS
+CHECK normal-independent-jvm-pending-count PASS
+CHECK normal-independent-jvm-journal PASS
+CHECK normal-independent-jvm-raw-80 PASS
+CHECK normal-independent-jvm-product-10 PASS
+CHECK normal-independent-jvm-task-completed PASS
+CHECK normal-independent-jvm-receipt-exists PASS
+CHECK normal-independent-jvm-receipt-payload PASS
+FACTS normal-independent-jvm receipts=1 pending=0 raw=80 product=10
+CHECK normal-receiver-still-alive PASS
+PROCESS_EXIT pid=17988 exit=1 action=closed
+CHECK normal-independent-jvm-and-protocol-producer-still-alive PASS
+CHECK cleanup-ownership-receipt-count PASS
+CHECK cleanup-ownership-pending-count PASS
+CHECK cleanup-ownership-journal PASS
+CHECK cleanup-ownership-raw-80 PASS
+CHECK cleanup-ownership-product-10 PASS
+CHECK cleanup-ownership-task-completed PASS
+CHECK cleanup-ownership-receipt-exists PASS
+CHECK cleanup-ownership-receipt-payload PASS
+FACTS cleanup-ownership receipts=1 pending=0 raw=80 product=10
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS normal-independent-jvm-and-protocol
+SCENARIO_BEGIN stopped-receiver-and-recovery
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK stopped-receiver-and-recovery-before-receipt-count PASS
+CHECK stopped-receiver-and-recovery-before-pending-count PASS
+CHECK stopped-receiver-and-recovery-before-journal PASS
+CHECK stopped-receiver-and-recovery-before-raw-80 PASS
+CHECK stopped-receiver-and-recovery-before-product-10 PASS
+CHECK stopped-receiver-and-recovery-before-task-completed PASS
+FACTS stopped-receiver-and-recovery-before receipts=0 pending=1 raw=80 product=10
+PROCESS_START pid=12152 main=factoryos.experiment.distributed.ReceiverMain
+CHILD pid=12152 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=12152 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.059s)
+CHILD pid=12152 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=12152 READY 60814
+PROCESS_EXIT pid=12152 exit=1 action=killed
+CHECK stopped-receiver-exited PASS
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK stopped-receiver-not-acked-storage-refusal PASS
+CHECK stopped-receiver-not-acked-bounded-completion PASS
+DEADLINE stopped-receiver-not-acked elapsedMillis=69 configuredMillis=1500
+CHECK stopped-receiver-not-acked-worker-terminated PASS
+CHECK receiver-stopped-receipt-count PASS
+CHECK receiver-stopped-pending-count PASS
+CHECK receiver-stopped-journal PASS
+CHECK receiver-stopped-raw-80 PASS
+CHECK receiver-stopped-product-10 PASS
+CHECK receiver-stopped-task-completed PASS
+FACTS receiver-stopped receipts=0 pending=1 raw=80 product=10
+PROCESS_START pid=23660 main=factoryos.experiment.distributed.ReceiverMain
+CHILD pid=23660 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=23660 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.070s)
+CHILD pid=23660 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=23660 READY 60814
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK same-endpoint-recovery PASS
+CHECK recovery-full-payload PASS
+CHECK stopped-receiver-recovered-receipt-count PASS
+CHECK stopped-receiver-recovered-pending-count PASS
+CHECK stopped-receiver-recovered-journal PASS
+CHECK stopped-receiver-recovered-raw-80 PASS
+CHECK stopped-receiver-recovered-product-10 PASS
+CHECK stopped-receiver-recovered-task-completed PASS
+CHECK stopped-receiver-recovered-receipt-exists PASS
+CHECK stopped-receiver-recovered-receipt-payload PASS
+FACTS stopped-receiver-recovered receipts=1 pending=0 raw=80 product=10
+PROCESS_EXIT pid=23660 exit=1 action=closed
+CHECK stopped-receiver-and-recovery-producer-still-alive PASS
+CHECK cleanup-ownership-receipt-count PASS
+CHECK cleanup-ownership-pending-count PASS
+CHECK cleanup-ownership-journal PASS
+CHECK cleanup-ownership-raw-80 PASS
+CHECK cleanup-ownership-product-10 PASS
+CHECK cleanup-ownership-task-completed PASS
+CHECK cleanup-ownership-receipt-exists PASS
+CHECK cleanup-ownership-receipt-payload PASS
+FACTS cleanup-ownership receipts=1 pending=0 raw=80 product=10
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS stopped-receiver-and-recovery
+SCENARIO_BEGIN received-before-commit-timeout
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.003s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK received-before-commit-timeout-before-receipt-count PASS
+CHECK received-before-commit-timeout-before-pending-count PASS
+CHECK received-before-commit-timeout-before-journal PASS
+CHECK received-before-commit-timeout-before-raw-80 PASS
+CHECK received-before-commit-timeout-before-product-10 PASS
+CHECK received-before-commit-timeout-before-task-completed PASS
+FACTS received-before-commit-timeout-before receipts=0 pending=1 raw=80 product=10
+PROCESS_START pid=9104 main=factoryos.experiment.distributed.FaultReceiverMain
+CHILD pid=9104 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=9104 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.066s)
+CHILD pid=9104 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=9104 READY 49570
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.008s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=9104 RECEIVED 237
+CHECK actual-received-signal PASS
+CHECK received-but-not-committed-receipt-count PASS
+CHECK received-but-not-committed-pending-count PASS
+CHECK received-but-not-committed-journal PASS
+CHECK received-but-not-committed-raw-80 PASS
+CHECK received-but-not-committed-product-10 PASS
+CHECK received-but-not-committed-task-completed PASS
+FACTS received-but-not-committed receipts=0 pending=1 raw=80 product=10
+CHECK received-gate-whole-request-timeout-storage-refusal PASS
+CHECK received-gate-whole-request-timeout-bounded-completion PASS
+DEADLINE received-gate-whole-request-timeout elapsedMillis=1603 configuredMillis=1500
+CHECK received-gate-whole-request-timeout-worker-terminated PASS
+CHECK blocked-receiver-alive-after-client-timeout PASS
+PROCESS_EXIT pid=9104 exit=1 action=killed
+CHECK received-fault-child-exited PASS
+PROCESS_START pid=33576 main=factoryos.experiment.distributed.ReceiverMain
+CHILD pid=33576 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=33576 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.066s)
+CHILD pid=33576 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=33576 READY 50630
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK received-timeout-recovery PASS
+CHECK received-timeout-recovered-receipt-count PASS
+CHECK received-timeout-recovered-pending-count PASS
+CHECK received-timeout-recovered-journal PASS
+CHECK received-timeout-recovered-raw-80 PASS
+CHECK received-timeout-recovered-product-10 PASS
+CHECK received-timeout-recovered-task-completed PASS
+CHECK received-timeout-recovered-receipt-exists PASS
+CHECK received-timeout-recovered-receipt-payload PASS
+FACTS received-timeout-recovered receipts=1 pending=0 raw=80 product=10
+PROCESS_EXIT pid=33576 exit=1 action=closed
+CHECK received-before-commit-timeout-producer-still-alive PASS
+CHECK cleanup-ownership-receipt-count PASS
+CHECK cleanup-ownership-pending-count PASS
+CHECK cleanup-ownership-journal PASS
+CHECK cleanup-ownership-raw-80 PASS
+CHECK cleanup-ownership-product-10 PASS
+CHECK cleanup-ownership-task-completed PASS
+CHECK cleanup-ownership-receipt-exists PASS
+CHECK cleanup-ownership-receipt-payload PASS
+FACTS cleanup-ownership receipts=1 pending=0 raw=80 product=10
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS received-before-commit-timeout
+SCENARIO_BEGIN committed-response-lost-and-dedup
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.007s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK committed-response-lost-and-dedup-before-receipt-count PASS
+CHECK committed-response-lost-and-dedup-before-pending-count PASS
+CHECK committed-response-lost-and-dedup-before-journal PASS
+CHECK committed-response-lost-and-dedup-before-raw-80 PASS
+CHECK committed-response-lost-and-dedup-before-product-10 PASS
+CHECK committed-response-lost-and-dedup-before-task-completed PASS
+FACTS committed-response-lost-and-dedup-before receipts=0 pending=1 raw=80 product=10
+PROCESS_START pid=30200 main=factoryos.experiment.distributed.FaultReceiverMain
+CHILD pid=30200 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=30200 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.059s)
+CHILD pid=30200 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=30200 READY 64164
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.006s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=30200 COMMITTED 247
+CHECK actual-committed-signal PASS
+CHECK actual-db-commit-before-kill PASS
+CHECK actual-pending-before-kill PASS
+PROCESS_EXIT pid=30200 exit=1 action=killed
+CHECK committed-fault-child-exited PASS
+CHECK committed-response-lost-storage-refusal PASS
+CHECK committed-response-lost-bounded-completion PASS
+DEADLINE committed-response-lost elapsedMillis=140 configuredMillis=8000
+CHECK committed-response-lost-worker-terminated PASS
+CHECK committed-but-response-lost-receipt-count PASS
+CHECK committed-but-response-lost-pending-count PASS
+CHECK committed-but-response-lost-journal PASS
+CHECK committed-but-response-lost-raw-80 PASS
+CHECK committed-but-response-lost-product-10 PASS
+CHECK committed-but-response-lost-task-completed PASS
+CHECK committed-but-response-lost-receipt-exists PASS
+CHECK committed-but-response-lost-receipt-payload PASS
+FACTS committed-but-response-lost receipts=1 pending=1 raw=80 product=10
+PROCESS_START pid=9620 main=factoryos.experiment.distributed.ReceiverMain
+CHILD pid=9620 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=9620 INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.068s)
+CHILD pid=9620 INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHILD pid=9620 READY 50908
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK restart-deduplicates-and-acks-original-event PASS
+CHECK commit-loss-recovered-receipt-count PASS
+CHECK commit-loss-recovered-pending-count PASS
+CHECK commit-loss-recovered-journal PASS
+CHECK commit-loss-recovered-raw-80 PASS
+CHECK commit-loss-recovered-product-10 PASS
+CHECK commit-loss-recovered-task-completed PASS
+CHECK commit-loss-recovered-receipt-exists PASS
+CHECK commit-loss-recovered-receipt-payload PASS
+FACTS commit-loss-recovered receipts=1 pending=0 raw=80 product=10
+PROCESS_EXIT pid=9620 exit=1 action=closed
+CHECK committed-response-lost-and-dedup-producer-still-alive PASS
+CHECK cleanup-ownership-receipt-count PASS
+CHECK cleanup-ownership-pending-count PASS
+CHECK cleanup-ownership-journal PASS
+CHECK cleanup-ownership-raw-80 PASS
+CHECK cleanup-ownership-product-10 PASS
+CHECK cleanup-ownership-task-completed PASS
+CHECK cleanup-ownership-receipt-exists PASS
+CHECK cleanup-ownership-receipt-payload PASS
+FACTS cleanup-ownership receipts=1 pending=0 raw=80 product=10
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS committed-response-lost-and-dedup
+SCENARIO_BEGIN in-process-response-WRONG_ID
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-WRONG_ID-before-receipt-count PASS
+CHECK in-process-response-WRONG_ID-before-pending-count PASS
+CHECK in-process-response-WRONG_ID-before-journal PASS
+CHECK in-process-response-WRONG_ID-before-raw-80 PASS
+CHECK in-process-response-WRONG_ID-before-product-10 PASS
+CHECK in-process-response-WRONG_ID-before-task-completed PASS
+FACTS in-process-response-WRONG_ID-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=WRONG_ID port=50989
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-WRONG_ID-storage-refusal PASS
+CHECK reject-response-WRONG_ID-bounded-completion PASS
+DEADLINE reject-response-WRONG_ID elapsedMillis=105 configuredMillis=1500
+CHECK reject-response-WRONG_ID-worker-terminated PASS
+CHECK bad-response-WRONG_ID-receipt-count PASS
+CHECK bad-response-WRONG_ID-pending-count PASS
+CHECK bad-response-WRONG_ID-journal PASS
+CHECK bad-response-WRONG_ID-raw-80 PASS
+CHECK bad-response-WRONG_ID-product-10 PASS
+CHECK bad-response-WRONG_ID-task-completed PASS
+FACTS bad-response-WRONG_ID receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-WRONG_ID-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-WRONG_ID
+SCENARIO_BEGIN in-process-response-OVERSIZED
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-OVERSIZED-before-receipt-count PASS
+CHECK in-process-response-OVERSIZED-before-pending-count PASS
+CHECK in-process-response-OVERSIZED-before-journal PASS
+CHECK in-process-response-OVERSIZED-before-raw-80 PASS
+CHECK in-process-response-OVERSIZED-before-product-10 PASS
+CHECK in-process-response-OVERSIZED-before-task-completed PASS
+FACTS in-process-response-OVERSIZED-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=OVERSIZED port=52082
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-OVERSIZED-storage-refusal PASS
+CHECK reject-response-OVERSIZED-bounded-completion PASS
+DEADLINE reject-response-OVERSIZED elapsedMillis=60 configuredMillis=1500
+CHECK reject-response-OVERSIZED-worker-terminated PASS
+CHECK bad-response-OVERSIZED-receipt-count PASS
+CHECK bad-response-OVERSIZED-pending-count PASS
+CHECK bad-response-OVERSIZED-journal PASS
+CHECK bad-response-OVERSIZED-raw-80 PASS
+CHECK bad-response-OVERSIZED-product-10 PASS
+CHECK bad-response-OVERSIZED-task-completed PASS
+FACTS bad-response-OVERSIZED receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-OVERSIZED-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-OVERSIZED
+SCENARIO_BEGIN in-process-response-DUPLICATE_FIELD
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.005s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-DUPLICATE_FIELD-before-receipt-count PASS
+CHECK in-process-response-DUPLICATE_FIELD-before-pending-count PASS
+CHECK in-process-response-DUPLICATE_FIELD-before-journal PASS
+CHECK in-process-response-DUPLICATE_FIELD-before-raw-80 PASS
+CHECK in-process-response-DUPLICATE_FIELD-before-product-10 PASS
+CHECK in-process-response-DUPLICATE_FIELD-before-task-completed PASS
+FACTS in-process-response-DUPLICATE_FIELD-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=DUPLICATE_FIELD port=52146
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.003s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-DUPLICATE_FIELD-storage-refusal PASS
+CHECK reject-response-DUPLICATE_FIELD-bounded-completion PASS
+DEADLINE reject-response-DUPLICATE_FIELD elapsedMillis=36 configuredMillis=1500
+CHECK reject-response-DUPLICATE_FIELD-worker-terminated PASS
+CHECK bad-response-DUPLICATE_FIELD-receipt-count PASS
+CHECK bad-response-DUPLICATE_FIELD-pending-count PASS
+CHECK bad-response-DUPLICATE_FIELD-journal PASS
+CHECK bad-response-DUPLICATE_FIELD-raw-80 PASS
+CHECK bad-response-DUPLICATE_FIELD-product-10 PASS
+CHECK bad-response-DUPLICATE_FIELD-task-completed PASS
+FACTS bad-response-DUPLICATE_FIELD receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-DUPLICATE_FIELD-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-DUPLICATE_FIELD
+SCENARIO_BEGIN in-process-response-TRAILING_JSON
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.002s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-TRAILING_JSON-before-receipt-count PASS
+CHECK in-process-response-TRAILING_JSON-before-pending-count PASS
+CHECK in-process-response-TRAILING_JSON-before-journal PASS
+CHECK in-process-response-TRAILING_JSON-before-raw-80 PASS
+CHECK in-process-response-TRAILING_JSON-before-product-10 PASS
+CHECK in-process-response-TRAILING_JSON-before-task-completed PASS
+FACTS in-process-response-TRAILING_JSON-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=TRAILING_JSON port=52210
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.002s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-TRAILING_JSON-storage-refusal PASS
+CHECK reject-response-TRAILING_JSON-bounded-completion PASS
+DEADLINE reject-response-TRAILING_JSON elapsedMillis=33 configuredMillis=1500
+CHECK reject-response-TRAILING_JSON-worker-terminated PASS
+CHECK bad-response-TRAILING_JSON-receipt-count PASS
+CHECK bad-response-TRAILING_JSON-pending-count PASS
+CHECK bad-response-TRAILING_JSON-journal PASS
+CHECK bad-response-TRAILING_JSON-raw-80 PASS
+CHECK bad-response-TRAILING_JSON-product-10 PASS
+CHECK bad-response-TRAILING_JSON-task-completed PASS
+FACTS bad-response-TRAILING_JSON receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-TRAILING_JSON-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-TRAILING_JSON
+SCENARIO_BEGIN in-process-response-INVALID_UTF8
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.002s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-INVALID_UTF8-before-receipt-count PASS
+CHECK in-process-response-INVALID_UTF8-before-pending-count PASS
+CHECK in-process-response-INVALID_UTF8-before-journal PASS
+CHECK in-process-response-INVALID_UTF8-before-raw-80 PASS
+CHECK in-process-response-INVALID_UTF8-before-product-10 PASS
+CHECK in-process-response-INVALID_UTF8-before-task-completed PASS
+FACTS in-process-response-INVALID_UTF8-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=INVALID_UTF8 port=52277
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.003s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-INVALID_UTF8-storage-refusal PASS
+CHECK reject-response-INVALID_UTF8-bounded-completion PASS
+DEADLINE reject-response-INVALID_UTF8 elapsedMillis=39 configuredMillis=1500
+CHECK reject-response-INVALID_UTF8-worker-terminated PASS
+CHECK bad-response-INVALID_UTF8-receipt-count PASS
+CHECK bad-response-INVALID_UTF8-pending-count PASS
+CHECK bad-response-INVALID_UTF8-journal PASS
+CHECK bad-response-INVALID_UTF8-raw-80 PASS
+CHECK bad-response-INVALID_UTF8-product-10 PASS
+CHECK bad-response-INVALID_UTF8-task-completed PASS
+FACTS bad-response-INVALID_UTF8 receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-INVALID_UTF8-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-INVALID_UTF8
+SCENARIO_BEGIN in-process-response-UNKNOWN_RECEIPT
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.003s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-before-receipt-count PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-before-pending-count PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-before-journal PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-before-raw-80 PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-before-product-10 PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-before-task-completed PASS
+FACTS in-process-response-UNKNOWN_RECEIPT-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=UNKNOWN_RECEIPT port=52341
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.003s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-UNKNOWN_RECEIPT-storage-refusal PASS
+CHECK reject-response-UNKNOWN_RECEIPT-bounded-completion PASS
+DEADLINE reject-response-UNKNOWN_RECEIPT elapsedMillis=44 configuredMillis=1500
+CHECK reject-response-UNKNOWN_RECEIPT-worker-terminated PASS
+CHECK bad-response-UNKNOWN_RECEIPT-receipt-count PASS
+CHECK bad-response-UNKNOWN_RECEIPT-pending-count PASS
+CHECK bad-response-UNKNOWN_RECEIPT-journal PASS
+CHECK bad-response-UNKNOWN_RECEIPT-raw-80 PASS
+CHECK bad-response-UNKNOWN_RECEIPT-product-10 PASS
+CHECK bad-response-UNKNOWN_RECEIPT-task-completed PASS
+FACTS bad-response-UNKNOWN_RECEIPT receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-UNKNOWN_RECEIPT-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-UNKNOWN_RECEIPT
+SCENARIO_BEGIN in-process-response-ERROR_STATUS
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.003s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-ERROR_STATUS-before-receipt-count PASS
+CHECK in-process-response-ERROR_STATUS-before-pending-count PASS
+CHECK in-process-response-ERROR_STATUS-before-journal PASS
+CHECK in-process-response-ERROR_STATUS-before-raw-80 PASS
+CHECK in-process-response-ERROR_STATUS-before-product-10 PASS
+CHECK in-process-response-ERROR_STATUS-before-task-completed PASS
+FACTS in-process-response-ERROR_STATUS-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=ERROR_STATUS port=52405
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.009s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK reject-response-ERROR_STATUS-storage-refusal PASS
+CHECK reject-response-ERROR_STATUS-bounded-completion PASS
+DEADLINE reject-response-ERROR_STATUS elapsedMillis=96 configuredMillis=1500
+CHECK reject-response-ERROR_STATUS-worker-terminated PASS
+CHECK bad-response-ERROR_STATUS-receipt-count PASS
+CHECK bad-response-ERROR_STATUS-pending-count PASS
+CHECK bad-response-ERROR_STATUS-journal PASS
+CHECK bad-response-ERROR_STATUS-raw-80 PASS
+CHECK bad-response-ERROR_STATUS-product-10 PASS
+CHECK bad-response-ERROR_STATUS-task-completed PASS
+FACTS bad-response-ERROR_STATUS receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-ERROR_STATUS-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-ERROR_STATUS
+SCENARIO_BEGIN in-process-response-STALL_BODY
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK seed-command-0 PASS
+CHECK seed-command-1 PASS
+CHECK seed-command-2 PASS
+CHECK seed-command-3 PASS
+CHECK seed-command-4 PASS
+CHECK seed-command-5 PASS
+CHECK seed-command-6 PASS
+CHECK seed-command-7 PASS
+CHECK seed-command-8 PASS
+CHECK seed-command-9 PASS
+CHECK seed-journal PASS
+CHECK seed-ledger PASS
+CHECK seed-audit PASS
+CHECK seed-outbox PASS
+CHECK in-process-response-STALL_BODY-before-receipt-count PASS
+CHECK in-process-response-STALL_BODY-before-pending-count PASS
+CHECK in-process-response-STALL_BODY-before-journal PASS
+CHECK in-process-response-STALL_BODY-before-raw-80 PASS
+CHECK in-process-response-STALL_BODY-before-product-10 PASS
+CHECK in-process-response-STALL_BODY-before-task-completed PASS
+FACTS in-process-response-STALL_BODY-before receipts=0 pending=1 raw=80 product=10
+FAULT_SERVER in_process mode=STALL_BODY port=57271
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+INFO o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.010s)
+INFO org.flywaydb.core.FlywayExecutor - Database: jdbc:mysql://127.0.0.1:13306/factoryos_teaching_test?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&connectTimeout=2000&socketTimeout=8000 (MySQL 8.4)
+CHECK actual-headers-and-partial-body PASS
+CHECK reject-response-STALL_BODY-storage-refusal PASS
+CHECK reject-response-STALL_BODY-bounded-completion PASS
+DEADLINE reject-response-STALL_BODY elapsedMillis=1619 configuredMillis=1500
+CHECK reject-response-STALL_BODY-worker-terminated PASS
+CHECK bad-response-STALL_BODY-receipt-count PASS
+CHECK bad-response-STALL_BODY-pending-count PASS
+CHECK bad-response-STALL_BODY-journal PASS
+CHECK bad-response-STALL_BODY-raw-80 PASS
+CHECK bad-response-STALL_BODY-product-10 PASS
+CHECK bad-response-STALL_BODY-task-completed PASS
+FACTS bad-response-STALL_BODY receipts=0 pending=1 raw=80 product=10
+CHECK same-original-event-still-pending PASS
+CHECK in-process-response-STALL_BODY-producer-still-alive PASS
+RESET owned E12 synthetic facts; migration history retained
+SCENARIO_PASS in-process-response-STALL_BODY
+RESULT {"checks":550,"scenarios":12,"skipped":0,"childJvmCount":7}

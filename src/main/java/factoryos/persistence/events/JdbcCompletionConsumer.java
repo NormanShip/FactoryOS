@@ -2,6 +2,7 @@ package factoryos.persistence.events;
 
 import factoryos.events.OutboxEvent;
 import factoryos.events.ReceiptResult;
+import factoryos.events.CompletionSink;
 import factoryos.domain.FactoryException;
 import factoryos.domain.ProductionCompleted;
 import factoryos.persistence.DatabaseSettings;
@@ -15,7 +16,7 @@ import java.sql.SQLException;
 import java.util.Objects;
 
 /** 真实本地收件台账；一行完整事实同时是可查询副作用和稳定去重凭据。 */
-public final class JdbcCompletionConsumer {
+public final class JdbcCompletionConsumer implements CompletionSink {
     private final DatabaseSettings settings;
 
     public JdbcCompletionConsumer(DatabaseSettings settings) {
@@ -29,6 +30,7 @@ public final class JdbcCompletionConsumer {
 
     // region completion-consume
     /** 独立连接提交收件；同ID同事实重投返回原收件，ID碰撞到不同事实明确拒绝。 */
+    @Override
     public ReceiptResult accept(OutboxEvent event) {
         if (event == null) {
             throw new FactoryException(FactoryException.Code.INVALID_INPUT, "event must not be null");

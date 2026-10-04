@@ -1,8 +1,10 @@
 param(
     [switch] $MySql,
+    [switch] $Distributed,
     [ValidatePattern('^E(0[0-9]|1[0-2])$')] [string] $PendingStage
 )
 $ErrorActionPreference = 'Stop'
+if ($Distributed -and -not $MySql) { throw '-Distributed requires -MySql and explicit isolated experiment credentials' }
 $projectDirectory = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $projectDirectory
 try {
@@ -11,6 +13,13 @@ try {
     if ($MySql) { $arguments = @('-B', '-Pmysql', 'verify') }
     if ($IsWindows) { & ./mvnw.cmd @arguments } else { & bash ./mvnw @arguments }
     if ($LASTEXITCODE -ne 0) { throw 'Maven verification failed' }
+    if ($Distributed) {
+        $classpathArguments = @('-B', 'dependency:build-classpath', '-Dmdep.outputFile=target/classpath.txt')
+        if ($IsWindows) { & ./mvnw.cmd @classpathArguments } else { & bash ./mvnw @classpathArguments }
+        if ($LASTEXITCODE -ne 0) { throw 'Experiment dependency classpath failed' }
+        & python tools/verify_distributed.py --report-dir target/distributed-evidence
+        if ($LASTEXITCODE -ne 0) { throw 'Isolated distributed experiment failed' }
+    }
     & python tools/verify_architecture.py --report target/architecture.json
     if ($LASTEXITCODE -ne 0) { throw 'Architecture boundaries failed' }
     & python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow

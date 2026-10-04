@@ -1,0 +1,4 @@
+ACTUAL old dispatcher constructor [class factoryos.persistence.DatabaseSettings]
+ACTUAL old dispatcher constructor [class factoryos.persistence.DatabaseSettings, class factoryos.persistence.SchemaBootstrap$Mode]
+ACTUAL old consumer field type factoryos.persistence.events.JdbcCompletionConsumer
+FAIL new experiment requirement: accepted E11 artifact only wires a concrete local consumer

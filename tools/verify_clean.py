@@ -25,8 +25,11 @@ def main() -> int:
     parser.add_argument("--maven", action="store_true")
     parser.add_argument("--mysql", action="store_true", help="Run mandatory real database integration profile")
     parser.add_argument("--architecture", action="store_true", help="Check actual compiled module and SQL ownership boundaries")
+    parser.add_argument("--distributed", action="store_true", help="Run isolated real JVM/HTTP/MySQL experiment after core verification")
     parser.add_argument("--repo", type=Path)
     args = parser.parse_args()
+    if args.distributed and not (args.maven and args.mysql):
+        parser.error("--distributed requires --maven --mysql and explicit isolated credentials")
     root = Path(__file__).resolve().parents[1]
     archive = subprocess.run(["git", "archive", "--format=tar", args.ref], cwd=root,
                              capture_output=True, check=True).stdout
@@ -44,6 +47,14 @@ def main() -> int:
             classes = clean / "target/classes"
             if args.architecture:
                 checked([sys.executable, "tools/verify_architecture.py", "--report", "target/architecture.json"], clean)
+            if args.distributed:
+                dependency_command = ["cmd", "/c", "mvnw.cmd", "-B", "dependency:build-classpath",
+                                      "-Dmdep.outputFile=target/classpath.txt"]
+                if args.repo:
+                    dependency_command.insert(-2, f"-Dmaven.repo.local={args.repo.resolve()}")
+                checked(dependency_command, clean)
+                checked([sys.executable, "tools/verify_distributed.py", "--report-dir",
+                         "target/distributed-evidence"], clean)
         else:
             classes = clean / "out/classes"
             classes.mkdir(parents=True)

@@ -1,0 +1,1 @@
+CREATED loopback-only independent receipt SELECT/INSERT and Flyway SELECT identity; private token, no global/schema-wide grants

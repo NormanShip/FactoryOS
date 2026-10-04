@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T06:30:01.227836+00:00",
+  "recorded_utc": "2026-10-04T06:50:22.530343+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -156,6 +156,28 @@
         "reports/E10/restore-guard.json",
         "reports/E10/book-final.json",
         "reports/E10/clean.json"
+      ]
+    },
+    {
+      "stage": "E11",
+      "tag": "era-11",
+      "commit": "ef5a50d6cdbddeb23672b22d5e10ff2e32bdcde1",
+      "tree": "bf1a82b67f5557a3e8df3545cd9b51d55eea6145",
+      "commit_date": "2026-10-04T14:50:22+08:00",
+      "clean_release_evidence": "reports/E11/clean.json",
+      "checks": [
+        "reports/E11/mysql.json",
+        "reports/E11/cli-workflow.json",
+        "reports/E11/events-process.json",
+        "reports/E11/governed-inspect.json",
+        "reports/E11/governed-restart.json",
+        "reports/E11/migration-pin-restored.json",
+        "reports/E11/restored-snapshot-guard.json",
+        "reports/E11/architecture-current.json",
+        "reports/E11/architecture-mutation.json",
+        "reports/E11/tooling.json",
+        "reports/E11/book-release.json",
+        "reports/E11/clean.json"
       ]
     }
   ],

@@ -37,6 +37,7 @@ MIGRATION_TOOL_TARGETS = {
 }
 PUBLIC_EVENTS = {
     "factoryos.events.OutboxEvent", "factoryos.events.ReceiptResult", "factoryos.events.DispatchResult",
+    "factoryos.events.CompletionSink",
 }
 ALLOWED_MODULES: dict[str, set[str]] = {
     "domain": {"domain"},
@@ -108,7 +109,7 @@ def dependency_violations(edges: list[Dependency]) -> list[Violation]:
         if module_of(name) == "unknown":
             violations.append(Violation("CLASS_LOCATION", name, "", "class has no declared E11 owner"))
         if name.startswith("factoryos.events.") and name not in PUBLIC_EVENTS:
-            violations.append(Violation("EVENT_API", name, "", "events package contains only the three public value types"))
+            violations.append(Violation("EVENT_API", name, "", "events package contains only the exact public values and completion sink protocol"))
     for edge in edges:
         source, target = top_class(edge.source), top_class(edge.target)
         module = module_of(source)

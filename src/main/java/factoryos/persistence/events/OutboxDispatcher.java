@@ -3,6 +3,7 @@ package factoryos.persistence.events;
 import factoryos.events.DispatchResult;
 import factoryos.events.OutboxEvent;
 import factoryos.events.ReceiptResult;
+import factoryos.events.CompletionSink;
 import factoryos.domain.FactoryException;
 import factoryos.domain.ProductionCompleted;
 import factoryos.persistence.DatabaseSettings;
@@ -20,7 +21,7 @@ import java.util.Objects;
 /** 手动运行一批真实本地投递；不创建后台线程，不把本地调用宣称为消息代理。 */
 public final class OutboxDispatcher {
     private final DatabaseSettings settings;
-    private final JdbcCompletionConsumer consumer;
+    private final CompletionSink consumer;
 
     public OutboxDispatcher(DatabaseSettings settings) {
         this(settings, SchemaBootstrap.Mode.AUTO_LOCAL);
@@ -29,6 +30,14 @@ public final class OutboxDispatcher {
     public OutboxDispatcher(DatabaseSettings settings, SchemaBootstrap.Mode mode) {
         this.settings = Objects.requireNonNull(settings, "settings");
         consumer = new JdbcCompletionConsumer(settings, mode);
+    }
+
+    /** 只有显式实验装配才选择另一个收件者；runtime模式依然只核验现有schema。 */
+    public OutboxDispatcher(DatabaseSettings settings, SchemaBootstrap.Mode mode,
+            CompletionSink consumer) {
+        this.settings = Objects.requireNonNull(settings, "settings");
+        this.consumer = Objects.requireNonNull(consumer, "consumer");
+        SchemaBootstrap.prepare(settings, mode);
     }
 
     // region outbox-dispatch
@@ -46,8 +55,10 @@ public final class OutboxDispatcher {
             ReceiptResult receipt = consumer.accept(event);
             if (receipt == ReceiptResult.RECORDED) {
                 recorded++;
-            } else {
+            } else if (receipt == ReceiptResult.ALREADY_RECORDED) {
                 duplicates++;
+            } else {
+                throw new StoreException("completion sink did not confirm a receipt; replay the batch");
             }
             acknowledge(event.eventId());
             acknowledged++;

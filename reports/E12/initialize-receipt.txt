@@ -1,0 +1,5 @@
+ParserError: E:\Code\FactoryOs\tools\initialize-receipt-experiment.ps1:11
+Line |
+  11 |              -or $configuration.account.user -notmatch '^fos_receipt_[ …
+     |              ~~~
+     | “if”语句中的表达式后缺少右括号“)”。

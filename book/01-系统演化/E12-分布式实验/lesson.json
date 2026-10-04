@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E12-INDEPENDENT-COMPLETION-RECEIVER",
+  "stage": "E12",
+  "depends_on": ["E11"],
+  "status": "verified",
+  "code_ref": "era-12",
+  "entrypoint": "experiments/distributed/src/main/java/factoryos/experiment/distributed/HttpCompletionSink.java#accept",
+  "reading_order": [
+    "src/main/java/factoryos/events/CompletionSink.java",
+    "src/main/java/factoryos/persistence/events/OutboxDispatcher.java#dispatchBatch",
+    "experiments/distributed/src/main/java/factoryos/experiment/distributed/HttpCompletionSink.java#remote-receipt-confirmation",
+    "experiments/distributed/src/main/java/factoryos/experiment/distributed/EventProtocol.java#decodeEvent",
+    "experiments/distributed/src/main/java/factoryos/experiment/distributed/EventProtocol.java#decodeReceipt",
+    "experiments/distributed/src/main/java/factoryos/experiment/distributed/ReceiptServer.java#handle",
+    "experiments/distributed/src/main/java/factoryos/experiment/distributed/ReceiverMain.java#main",
+    "src/main/java/factoryos/persistence/events/JdbcCompletionConsumer.java#completion-consume",
+    "experiments/distributed/src/test/java/factoryos/experiment/distributed/DistributedExperiment.java#distributed-scenarios",
+    "experiments/distributed/src/test/java/factoryos/experiment/distributed/DistributedExperiment.java#responseFault",
+    "experiments/distributed/src/test/java/factoryos/experiment/distributed/FaultReceiverMain.java#main",
+    "experiments/distributed/src/test/java/factoryos/experiment/distributed/ChildJvm.java",
+    "experiments/distributed/src/test/java/factoryos/experiment/distributed/ExperimentDatabase.java",
+    "tools/verify_distributed.py",
+    "tools/initialize-receipt-experiment.ps1"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B -Pmysql verify dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'",
+    "python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow",
+    "python tools/verify_distributed.py --compile-only --report-dir reports/E12/distributed-compile",
+    "python tools/verify_distributed.py --report-dir reports/E12/distributed"
+  ],
+  "golden_input": "fixtures/requests-input.txt",
+  "golden_output": "fixtures/requests-output.txt",
+  "failure_cases": [
+    "unconfirmed response cannot acknowledge the outbox",
+    "same event ID with another payload must preserve the original receipt",
+    "whole-body timeout and lost response after commit require real isolated process evidence",
+    "receiver restart must preserve receipt and original 80/10 facts"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09", "INV-10", "INV-11", "INV-12"],
+  "source_regions": [
+    {
+      "path": "experiments/distributed/src/main/java/factoryos/experiment/distributed/HttpCompletionSink.java",
+      "region": "remote-receipt-confirmation"
+    }
+  ],
+  "change_design": "book/01-系统演化/E12-分布式实验/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E12-分布式实验/REVIEW.md",
+  "evidence": [
+    "reports/E12/ci-complete.json",
+    "reports/E12/clean.json",
+    "reports/E12/baseline-artifact.json",
+    "reports/E12/baseline-no-remote-sink.json",
+    "reports/E12/initialize-receipt-current.json",
+    "reports/E12/maven-current.json",
+    "reports/E12/cli-workflow.json",
+    "reports/E12/architecture-current.json",
+    "reports/E12/architecture-detail.json",
+    "reports/E12/architecture-mutation.json",
+    "reports/E12/tooling.json",
+    "reports/E12/distributed.json",
+    "reports/E12/distributed/summary.json",
+    "reports/E12/distributed/coordinator.log",
+    "reports/E12/events-local-process.json",
+    "reports/E12/governed-inspect.json",
+    "reports/E12/governed-restart.json",
+    "reports/E12/migration-pin-restored.json",
+    "reports/E12/restored-snapshot-guard.json",
+    "reports/E12-VERIFICATION.md",
+    "book/01-系统演化/E12-分布式实验/CHANGE-DESIGN.md",
+    "book/01-系统演化/E12-分布式实验/REVIEW.md"
+  ]
+}

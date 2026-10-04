@@ -185,14 +185,19 @@
         "reports/E11/architecture-mutation.json",
         "reports/E11/tooling.json",
         "reports/E11/book-release.json",
-        "reports/E11/clean.json"
-      ]
+        "reports/E11/clean.json",
+        "reports/E11-VERIFICATION.md"
+      ],
+      "verified_commit": "ef5a50d6cdbddeb23672b22d5e10ff2e32bdcde1"
     },
     {
       "id": "E12",
-      "status": "not_started",
+      "status": "in_progress",
       "code_ref": null,
-      "evidence": []
+      "evidence": [
+        "book/01-系统演化/E12-分布式实验/CHANGE-DESIGN.md",
+        "reports/E12/baseline-artifact.json"
+      ]
     }
   ],
   "release_manifest": "reports/GIT-RELEASES.json"
