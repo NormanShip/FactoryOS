@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-10-04T00:56:59.385246+00:00",
+  "stages": [
+    {
+      "stage": "E00",
+      "tag": "era-00",
+      "commit": "49a10d8a7392968d23dba662dce22dd7f718b92c",
+      "tree": "8dcc7ed1d909e140c86b11d935bbac9546398b18",
+      "commit_date": "2026-10-04T08:32:54+08:00",
+      "clean_release_evidence": "reports/releases/era00-clean.json"
+    },
+    {
+      "stage": "E01",
+      "tag": "era-01",
+      "commit": "520648bb9cde1644e95f38caeee6e08db5a46e6c",
+      "tree": "d2df8e42bcf2c74dd91b51e8e69fff989818ee78",
+      "commit_date": "2026-10-04T08:38:48+08:00",
+      "clean_release_evidence": "reports/releases/era01-clean.json"
+    },
+    {
+      "stage": "E02",
+      "tag": "era-02",
+      "commit": "d2b06ab2317458b06fd09e0cb5418b18a6e92509",
+      "tree": "d6337a796873595c0989c53845d7ac7c349fe4c4",
+      "commit_date": "2026-10-04T08:55:22+08:00",
+      "clean_release_evidence": "reports/releases/era02-clean.json"
+    }
+  ],
+  "published_book_evidence": "reports/releases/published-book.json",
+  "policy": "Tags are immutable; corrections need a new tag. No push or public repository was created."
+}

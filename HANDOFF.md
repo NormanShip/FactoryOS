@@ -6,7 +6,7 @@
 
 E00最小命令行工厂：100块原料收货，10件成品×2块完工，结果80与10；拒绝非法数量、ID冲突、未知引用、超量、重复动作和溢出。E01将同一流程提取为物料、库存、采购单、生产任务和具体工厂目录。E02仅移动业务源码布局，加入固定Maven Wrapper与JUnit工程验证。各阶段有真实源码、正常/失败fixtures、阅读路线、Change Design、练习与答案、独立REVIEW和实际执行证据。
 
-历史标签：E00 `era-00`，E01 `era-01`，E02 `era-02`。发布清单 `reports/GIT-RELEASES.json` 在真实标签创建后生成；缺失标签不能被章节的引用字符串代替。根 `progress.json` 是实际阶段状态。
+历史标签：E00 `era-00`＝`49a10d8`，E01 `era-01`＝`520648b`，E02 `era-02`＝`d2b06ab`。发布清单 `reports/GIT-RELEASES.json` 由真实Git解析生成，三个发布标签均已从干净导出目录复验通过；三课出版检查也已使用实际标签通过，未使用pending豁免。根 `progress.json` 保存实际阶段状态、完整commit与证据索引。
 
 ## 阅读与运行
 
@@ -26,6 +26,8 @@ Get-Content -LiteralPath fixtures/golden-input.txt -Encoding UTF8 | java -jar ta
 
 失败输入 `fixtures/failures-input.txt` 的程序最终退出1，后续查询证明状态不变；这属于被捕获和断言的预期业务拒绝，验收命令退出0。
 
+完整 `test.ps1` 还依赖Git与三个真实阶段标签，必须在保留 `.git` 的仓库内运行。无Git历史的archive/ZIP目录可运行业务、Wrapper verify和CLI验收；历史教材校验应在原仓库执行。
+
 ## 实际通过
 
 E00：严格Java21编译、12个独立JVM CLI场景、11个CLI检查器测试、7个原包出版测试修复后通过、17个独立库存参照测试、隔离变异、真实Git树干净复验及阅读门。
@@ -38,7 +40,7 @@ E02：Wrapper verify的23个JUnit（14+9，0失败/错误/跳过）、生成JAR�
 
 保留原包Windows临时测试夹具CRLF导致的失败，修复写入LF后通过；保留原包reference-style/run.ps1签名策略阻塞（BLOCKED），不放宽策略，显式javac/java验证同源码通过。保留Wrapper生成命令参数引用失败后修正成功。保留出版工具漏识别JUnit包可见方法的失败，修正解析和补回归后通过。
 
-本轮没有缺失S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN），真实MySQL、HTTP、并发及性能实验没有执行。E03—E12不计完成。
+本轮未取得缺失的S01—S05原稿正文，使用包内来源提炼约束，不宣称读过原稿。Linux/macOS脚本和Wrapper没有实际执行（NOT_RUN），真实MySQL、HTTP、并发及性能实验没有执行。E03—E12不计完成。
 
 当前仅保证单线程进程内整数件数规则与可预期拒绝保护；退出后为空仓，不能处理持久化、并发或崩溃恢复。历史阶段标签不移动，勘误应新增修订标签。
 

@@ -12,8 +12,10 @@
         "reports/E00-VERIFICATION.md",
         "reports/E00/cli.json",
         "reports/E00/mutation.json",
-        "book/01-系统演化/E00-命令行工厂/REVIEW.md"
-      ]
+        "book/01-系统演化/E00-命令行工厂/REVIEW.md",
+        "reports/releases/era00-clean.json"
+      ],
+      "verified_commit": "49a10d8a7392968d23dba662dce22dd7f718b92c"
     },
     {
       "id": "E01",
@@ -23,8 +25,10 @@
         "reports/E01-VERIFICATION.md",
         "reports/E01/object-and-cli.json",
         "reports/E01/mutation.json",
-        "book/01-系统演化/E01-对象职责/REVIEW.md"
-      ]
+        "book/01-系统演化/E01-对象职责/REVIEW.md",
+        "reports/releases/era01-clean.json"
+      ],
+      "verified_commit": "520648bb9cde1644e95f38caeee6e08db5a46e6c"
     },
     {
       "id": "E02",
@@ -35,8 +39,10 @@
         "reports/E02/maven-verify.json",
         "reports/E02/packaged-cli.json",
         "reports/E02/publication-fixed.json",
-        "book/01-系统演化/E02-工程化/REVIEW.md"
-      ]
+        "book/01-系统演化/E02-工程化/REVIEW.md",
+        "reports/releases/era02-clean.json"
+      ],
+      "verified_commit": "d2b06ab2317458b06fd09e0cb5418b18a6e92509"
     },
     {
       "id": "E03",
@@ -98,5 +104,6 @@
       "code_ref": null,
       "evidence": []
     }
-  ]
+  ],
+  "release_manifest": "reports/GIT-RELEASES.json"
 }
