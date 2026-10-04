@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E00-CLI-FACTORY",
+  "stage": "E00",
+  "status": "verified",
+  "code_ref": "era-00",
+  "publication_note": "发布完成后用 git rev-parse --verify era-00^{commit} 核对；status 不是验证证据。",
+  "entrypoint": "src/factoryos/FactoryOS.java#main",
+  "reading_order": [
+    "src/factoryos/FactoryOS.java#main",
+    "src/factoryos/FactoryOS.java#run",
+    "src/factoryos/FactoryOS.java#execute",
+    "src/factoryos/FactoryOS.java#purchaseCommand",
+    "src/factoryos/FactoryOS.java#receivePurchase",
+    "src/factoryos/FactoryOS.java#createProduction",
+    "src/factoryos/FactoryOS.java#completeProduction",
+    "tools/verify_cli.py",
+    "fixtures/golden-input.txt",
+    "fixtures/golden-output.txt",
+    "fixtures/failures-input.txt",
+    "fixtures/failures-output.txt"
+  ],
+  "commands": [
+    "pwsh -NoProfile -File test.ps1",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt",
+    "pwsh -NoProfile -File run.ps1 -InputFile fixtures/failures-input.txt"
+  ],
+  "golden_input": "fixtures/golden-input.txt",
+  "golden_output": "fixtures/golden-output.txt",
+  "failure_cases": [
+    "invalid command syntax and numbers",
+    "zero and negative pieces",
+    "duplicate IDs and missing references",
+    "wrong material kind",
+    "repeated purchase receipt",
+    "insufficient raw material with unchanged stock and task",
+    "repeated production completion",
+    "receipt addition and production arithmetic overflow with unchanged state"
+  ],
+  "invariants": [
+    "INV-01",
+    "INV-02",
+    "INV-03",
+    "INV-04",
+    "INV-05",
+    "INV-06",
+    "INV-07",
+    "INV-08"
+  ],
+  "source_regions": [
+    {
+      "path": "src/factoryos/FactoryOS.java",
+      "region": "command-loop"
+    },
+    {
+      "path": "src/factoryos/FactoryOS.java",
+      "region": "production-complete"
+    }
+  ],
+  "change_design": "book/01-系统演化/E00-命令行工厂/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E00-命令行工厂/REVIEW.md",
+  "evidence": [
+    "reports/E00/cli.json",
+    "reports/E00/cli.txt",
+    "book/01-系统演化/E00-命令行工厂/REVIEW.md"
+  ]
+}

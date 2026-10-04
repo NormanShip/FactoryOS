@@ -1,0 +1,21 @@
+material add WOOD-BOARD RAW
+material add SHELF PRODUCT
+purchase create P-100 WOOD-BOARD 100
+purchase receive P-100
+production create T-10 SHELF WOOD-BOARD 10 2
+production complete T-10
+
+# 81 块超过现有 80 块：任务存在，但不能发生局部扣料或入库。
+production create TOO-MUCH SHELF WOOD-BOARD 81 1
+production complete TOO-MUCH
+stock WOOD-BOARD
+stock SHELF
+production show TOO-MUCH
+
+# 已执行的业务单据不能再执行。
+purchase receive P-100
+production complete T-10
+stock WOOD-BOARD
+stock SHELF
+purchase show P-100
+production show T-10

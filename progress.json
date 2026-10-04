@@ -1,14 +1,19 @@
 {
   "schema_version": 1,
-  "artifact_scope": "codex_instruction_pack_with_reference_example",
-  "factoryos_implementation_started": false,
-  "next_stage": "E00",
+  "artifact_scope": "factoryos_teaching_project",
+  "factoryos_implementation_started": true,
+  "next_stage": "E01",
   "stages": [
     {
       "id": "E00",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-00",
+      "evidence": [
+        "reports/E00-VERIFICATION.md",
+        "reports/E00/cli.json",
+        "reports/E00/mutation.json",
+        "book/01-系统演化/E00-命令行工厂/REVIEW.md"
+      ]
     },
     {
       "id": "E01",

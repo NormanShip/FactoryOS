@@ -1,0 +1,55 @@
+"""Build and exercise only files present in an actual Git tree, in a fresh directory."""
+from __future__ import annotations
+
+import argparse
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+
+def checked(command: list[str], cwd: Path) -> None:
+    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace", timeout=300, check=False)
+    print(result.stdout + result.stderr, end="")
+    if result.returncode != 0:
+        raise RuntimeError(f"exit {result.returncode}: {command}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ref", required=True)
+    parser.add_argument("--maven", action="store_true")
+    parser.add_argument("--repo", type=Path)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    archive = subprocess.run(["git", "archive", "--format=tar", args.ref], cwd=root,
+                             capture_output=True, check=True).stdout
+    with tempfile.TemporaryDirectory(prefix="factoryos-clean-") as temp:
+        clean = Path(temp)
+        with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+            files.extractall(clean, filter="data")
+        if args.maven:
+            command = ["cmd", "/c", "mvnw.cmd", "-B", "verify"]
+            if args.repo:
+                command.insert(-1, f"-Dmaven.repo.local={args.repo.resolve()}")
+            checked(command, clean)
+            classes = clean / "target/classes"
+        else:
+            classes = clean / "out/classes"
+            classes.mkdir(parents=True)
+            sources = sorted((clean / "src").rglob("*.java"))
+            sources += sorted((clean / "test").rglob("*.java"))
+            checked(["javac", "--release", "21", "-encoding", "UTF-8", "-Xlint:all",
+                     "-Werror", "-d", str(classes), *map(str, sources)], clean)
+            if (classes / "factoryos/ObjectRulesTest.class").exists():
+                checked(["java", "-cp", str(classes), "factoryos.ObjectRulesTest"], clean)
+        checked([sys.executable, "tools/verify_cli.py", "--classes", str(classes)], clean)
+        print(f"PASS clean Git tree {args.ref}; source came only from git archive")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

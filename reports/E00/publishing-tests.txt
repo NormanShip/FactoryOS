@@ -1,0 +1,90 @@
+test_accepts_matching_source_block (test_verify_pack.PublishingChecksTest.test_accepts_matching_source_block) ... ERROR
+test_ignores_protocol_examples_inside_fence (test_verify_pack.PublishingChecksTest.test_ignores_protocol_examples_inside_fence) ... ERROR
+test_rejects_missing_relative_link (test_verify_pack.PublishingChecksTest.test_rejects_missing_relative_link) ... FAIL
+test_rejects_path_escape (test_verify_pack.PublishingChecksTest.test_rejects_path_escape) ... ok
+test_rejects_second_heading_one (test_verify_pack.PublishingChecksTest.test_rejects_second_heading_one) ... FAIL
+test_rejects_source_drift (test_verify_pack.PublishingChecksTest.test_rejects_source_drift) ... FAIL
+test_rejects_unclosed_code_fence (test_verify_pack.PublishingChecksTest.test_rejects_unclosed_code_fence) ... FAIL
+
+======================================================================
+ERROR: test_accepts_matching_source_block (test_verify_pack.PublishingChecksTest.test_accepts_matching_source_block)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\test_verify_pack.py", line 24, in test_accepts_matching_source_block
+    self.assertEqual(1, validate_markdown(self.root, doc))
+                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "E:\Code\FactoryOs\tools\verify_pack.py", line 120, in validate_markdown
+    text = read_text(document)
+  File "E:\Code\FactoryOs\tools\verify_pack.py", line 59, in read_text
+    raise ValidationError(f"Expected LF line endings: {path}")
+verify_pack.ValidationError: Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmpvi767d4t\chapter.md
+
+======================================================================
+ERROR: test_ignores_protocol_examples_inside_fence (test_verify_pack.PublishingChecksTest.test_ignores_protocol_examples_inside_fence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\test_verify_pack.py", line 37, in test_ignores_protocol_examples_inside_fence
+    self.assertEqual(0, validate_markdown(self.root, doc))
+                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "E:\Code\FactoryOs\tools\verify_pack.py", line 120, in validate_markdown
+    text = read_text(document)
+  File "E:\Code\FactoryOs\tools\verify_pack.py", line 59, in read_text
+    raise ValidationError(f"Expected LF line endings: {path}")
+verify_pack.ValidationError: Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmpev0of9gi\chapter.md
+
+======================================================================
+FAIL: test_rejects_missing_relative_link (test_verify_pack.PublishingChecksTest.test_rejects_missing_relative_link)
+----------------------------------------------------------------------
+verify_pack.ValidationError: Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmppsmuae7p\chapter.md
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\test_verify_pack.py", line 41, in test_rejects_missing_relative_link
+    with self.assertRaisesRegex(ValidationError, "Missing path"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Missing path" does not match "Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmppsmuae7p\chapter.md"
+
+======================================================================
+FAIL: test_rejects_second_heading_one (test_verify_pack.PublishingChecksTest.test_rejects_second_heading_one)
+----------------------------------------------------------------------
+verify_pack.ValidationError: Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmpif0tn7qq\chapter.md
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\test_verify_pack.py", line 46, in test_rejects_second_heading_one
+    with self.assertRaisesRegex(ValidationError, "one H1"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "one H1" does not match "Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmpif0tn7qq\chapter.md"
+
+======================================================================
+FAIL: test_rejects_source_drift (test_verify_pack.PublishingChecksTest.test_rejects_source_drift)
+----------------------------------------------------------------------
+verify_pack.ValidationError: Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmp7bja68f9\chapter.md
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\test_verify_pack.py", line 30, in test_rejects_source_drift
+    with self.assertRaisesRegex(ValidationError, "drift"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "drift" does not match "Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmp7bja68f9\chapter.md"
+
+======================================================================
+FAIL: test_rejects_unclosed_code_fence (test_verify_pack.PublishingChecksTest.test_rejects_unclosed_code_fence)
+----------------------------------------------------------------------
+verify_pack.ValidationError: Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmph01sifjr\chapter.md
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\Code\FactoryOs\tools\test_verify_pack.py", line 55, in test_rejects_unclosed_code_fence
+    with self.assertRaisesRegex(ValidationError, "Unclosed"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Unclosed" does not match "Expected LF line endings: C:\Users\0Z\AppData\Local\Temp\tmph01sifjr\chapter.md"
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.152s
+
+FAILED (failures=4, errors=2)

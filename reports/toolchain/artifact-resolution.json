@@ -1,0 +1,37 @@
+[
+  {
+    "name": "junit-jupiter",
+    "version": "5.14.4",
+    "uri": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/5.14.4/junit-jupiter-5.14.4.pom",
+    "statusCode": 200,
+    "pomPath": "reports\\toolchain\\junit-jupiter-5.14.4.pom"
+  },
+  {
+    "name": "maven-compiler-plugin",
+    "version": "3.14.1",
+    "uri": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.14.1/maven-compiler-plugin-3.14.1.pom",
+    "statusCode": 200,
+    "pomPath": "reports\\toolchain\\maven-compiler-plugin-3.14.1.pom"
+  },
+  {
+    "name": "maven-surefire-plugin",
+    "version": "3.5.4",
+    "uri": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.5.4/maven-surefire-plugin-3.5.4.pom",
+    "statusCode": 200,
+    "pomPath": "reports\\toolchain\\maven-surefire-plugin-3.5.4.pom"
+  },
+  {
+    "name": "maven-jar-plugin",
+    "version": "3.4.2",
+    "uri": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-jar-plugin/3.4.2/maven-jar-plugin-3.4.2.pom",
+    "statusCode": 200,
+    "pomPath": "reports\\toolchain\\maven-jar-plugin-3.4.2.pom"
+  },
+  {
+    "name": "maven-wrapper-plugin",
+    "version": "3.3.4",
+    "uri": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-wrapper-plugin/3.3.4/maven-wrapper-plugin-3.3.4.pom",
+    "statusCode": 200,
+    "pomPath": "reports\\toolchain\\maven-wrapper-plugin-3.3.4.pom"
+  }
+]

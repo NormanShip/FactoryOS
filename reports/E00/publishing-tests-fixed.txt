@@ -1,0 +1,12 @@
+test_accepts_matching_source_block (test_verify_pack.PublishingChecksTest.test_accepts_matching_source_block) ... ok
+test_ignores_protocol_examples_inside_fence (test_verify_pack.PublishingChecksTest.test_ignores_protocol_examples_inside_fence) ... ok
+test_rejects_missing_relative_link (test_verify_pack.PublishingChecksTest.test_rejects_missing_relative_link) ... ok
+test_rejects_path_escape (test_verify_pack.PublishingChecksTest.test_rejects_path_escape) ... ok
+test_rejects_second_heading_one (test_verify_pack.PublishingChecksTest.test_rejects_second_heading_one) ... ok
+test_rejects_source_drift (test_verify_pack.PublishingChecksTest.test_rejects_source_drift) ... ok
+test_rejects_unclosed_code_fence (test_verify_pack.PublishingChecksTest.test_rejects_unclosed_code_fence) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.137s
+
+OK

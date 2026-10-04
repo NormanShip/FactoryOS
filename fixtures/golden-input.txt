@@ -1,0 +1,16 @@
+# 每个场景在一个新进程运行；初始库存为零。
+material add WOOD-BOARD RAW
+material add SHELF PRODUCT
+stock WOOD-BOARD
+stock SHELF
+
+purchase create P-100 WOOD-BOARD 100
+purchase show P-100
+purchase receive P-100
+purchase show P-100
+production create T-10 SHELF WOOD-BOARD 10 2
+production show T-10
+production complete T-10
+production show T-10
+stock WOOD-BOARD
+stock SHELF

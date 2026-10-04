@@ -1,0 +1,13 @@
+PASS golden_path (INV-04, INV-06)
+PASS refusal_preserves_state (INV-01, INV-05, INV-07, INV-08)
+PASS positive_quantity_and_integer_limit (INV-02, INV-08)
+PASS identifier_validation (INV-03, INV-08)
+PASS syntax_and_arity (INV-02, INV-08)
+PASS duplicate_identifiers_preserve_original (INV-03, INV-04, INV-08)
+PASS unknown_references_leave_no_order (INV-03, INV-08)
+PASS wrong_material_kind (INV-03, INV-08)
+PASS receipt_overflow_preserves_stock_and_open_order (INV-02, INV-04, INV-08)
+PASS multiplication_overflow_does_not_create_task (INV-02, INV-08)
+PASS product_overflow_preserves_both_stocks_and_task (INV-02, INV-06, INV-08)
+PASS receipt_changes_only_target_material (INV-04)
+CLI scenarios: 12 passed, 0 failed; each used a fresh JVM
