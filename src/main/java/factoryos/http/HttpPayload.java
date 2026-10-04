@@ -7,7 +7,7 @@ import com.fasterxml.jackson.core.StreamReadFeature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import factoryos.FactoryApplication;
+import factoryos.CommandExecutor;
 import factoryos.FactoryException;
 import factoryos.persistence.StoreException;
 import java.io.IOException;
@@ -66,16 +66,31 @@ public final class HttpPayload {
     // endregion http-request
 
     /** 协议适配只呈现已知拒绝；未知程序故障不伪装成业务错误。 */
-    public static Outcome execute(FactoryApplication application, String command) {
+    public static Outcome execute(CommandExecutor application, String command) {
+        return execute(application, command, null);
+    }
+
+    public static Outcome execute(CommandExecutor application, String command, String requestKey) {
         Objects.requireNonNull(application, "application");
         try {
-            return new Outcome(200, new Response(application.execute(command), null, null));
+            String result = requestKey == null ? application.execute(command)
+                    : application.execute(requestKey, command);
+            return new Outcome(200, new Response(result, null, null));
         } catch (FactoryException rejection) {
             return refusal(rejection);
         } catch (StoreException unavailable) {
             // 存储异常可能含文件路径或连接细节；客户端只得到稳定的可用性边界。
             return new Outcome(503, new Response(null, "STORAGE", "command storage is unavailable"));
         }
+    }
+
+    /** 重复的幂等Header有歧义；两个HTTP入口都在变更前拒绝。 */
+    public static String requestKey(java.util.List<String> values) {
+        Objects.requireNonNull(values, "values");
+        if (values.size() > 1) {
+            throw invalid("exactly one Idempotency-Key is allowed");
+        }
+        return values.isEmpty() ? null : values.getFirst();
     }
 
     public static Outcome refusal(FactoryException rejection) {

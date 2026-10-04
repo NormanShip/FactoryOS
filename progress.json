@@ -2,7 +2,7 @@
   "schema_version": 1,
   "artifact_scope": "factoryos_teaching_project",
   "factoryos_implementation_started": true,
-  "next_stage": "E07",
+  "next_stage": "E08",
   "stages": [
     {
       "id": "E00",
@@ -101,13 +101,23 @@
         "reports/E06/book-final.json",
         "reports/E06/clean.json",
         "reports/E06-VERIFICATION.md"
-      ]
+      ],
+      "verified_commit": "cae9c0ddbf289f9e2e2ca651364bdc15a31671ff"
     },
     {
       "id": "E07",
-      "status": "not_started",
-      "code_ref": null,
-      "evidence": []
+      "status": "verified",
+      "code_ref": "era-07",
+      "evidence": [
+        "reports/E07/mysql-final.json",
+        "reports/E07/reliable-script.json",
+        "reports/E07/web-requests.json",
+        "reports/E07/web-restart.json",
+        "reports/E07/cli-workflow.json",
+        "reports/E07/book-final.json",
+        "reports/E07/clean.json",
+        "reports/E07-VERIFICATION.md"
+      ]
     },
     {
       "id": "E08",

@@ -131,6 +131,10 @@ final class StoreContractIT {
         try (Connection connection = DriverManager.getConnection(settings.url(),
                 settings.user(), settings.password());
                 PreparedStatement delete = connection.prepareStatement("DELETE FROM command_journal")) {
+            try (PreparedStatement requests = connection.prepareStatement("DELETE FROM request_result")) {
+                requests.setQueryTimeout(5);
+                requests.executeUpdate();
+            }
             delete.setQueryTimeout(5);
             delete.executeUpdate();
         }

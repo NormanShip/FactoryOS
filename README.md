@@ -1,6 +1,6 @@
 # FactoryOS：从命令行到可验证工程
 
-当前已验收并发布 E00—E05 六个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL单写者持久化、Servlet HTTP与Boot装配。E06正在按先写Change Design的流程增量实施，尚未验收；库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
+当前已验收并发布 E00—E06 七个连续可运行版本，一份 Java 21 业务源码，真实 Git 标签保存历史。已实现命令行、对象规则、Maven/JUnit、文件/MySQL单写者持久化、Servlet HTTP、Boot装配及显式受控审批/领料/质检/返工流程。E07正在按先写Change Design的流程增量实施，尚未验收；库存参照 `reference-style/` 仍是独立小例子，当前业务也不是完整 ERP。
 
 ## 从哪里阅读
 
@@ -14,6 +14,7 @@
 | E03 持久化 | [文件与MySQL命令日志](book/01-系统演化/E03-持久化/README.md) | `era-03` |
 | E04 网络 | [严格HTTP与Servlet](book/01-系统演化/E04-网络/README.md) | `era-04` |
 | E05 框架 | [Boot装配与普通对象](book/01-系统演化/E05-框架/README.md) | `era-05` |
+| E06 业务模型 | [审批、领料与质检](book/01-系统演化/E06-业务模型/README.md) | `era-06` |
 
 每课包含实际阅读符号、Change Design、正常与失败样例、练习/答案及独立阅读审查。当前源码在 `src/main/java/factoryos/`，从 `FactoryOS.main` → `run` → 命令解析 → 具体库存/单据动作读取。
 
@@ -54,7 +55,7 @@ pwsh -NoProfile -File serve.ps1 -Boot -Port 8080
 
 已发布主线承诺整数件数、采购原料、单原料生产单成品，原Golden可预期拒绝保持全部库存与单据事实。默认内存退出即丢失；显式文件或MySQL命令日志可在声明的故障边界恢复，真实新进程证据已执行。持久化应用仍限单写者，文件不承诺断电目录项耐久性，数据库失去响应后可能未知提交，不可盲目重试。并发事务与请求幂等尚未验收；金额、单位换算与完整制造流程未支持。
 
-E05实际通过74项单元、6项真实MySQL集成（失败/错误/跳过均0）、原12项独立JVM CLI、Boot Web JAR真实HTTP、MySQL HTTP及第二进程恢复、实际依赖树、教材阅读/出版和干净Git archive复验。结果见 [E05执行证据](reports/E05-VERIFICATION.md)；后续源码尚未通过的能力不计入这些历史结果。
+E05实际通过74项单元、6项真实MySQL集成、原12项独立JVM CLI、Boot Web JAR真实HTTP、MySQL HTTP及第二进程恢复，见 [E05执行证据](reports/E05-VERIFICATION.md)。E06实际通过96单元、8MySQL（失败/错误/跳过均0）、旧12加新2共14个CLI JVM、受控Boot Web JAR网络、27工具回归、阅读/出版及干净Git archive重跑96+8+旧12CLI，见 [E06执行证据](reports/E06-VERIFICATION.md)。受控流程由创建命令尾词controlled选择；旧无尾词OPEN流程与日志保持兼容，不能将其称为已经审批/质检。新增样例命令为 `run.ps1 -InputFile fixtures/workflow-input.txt` 与检查器 `--workflow`；后续未验收能力不计入这些历史结果。
 
 实时状态见 [progress.json](progress.json)，实际运行与局限见 [HANDOFF.md](HANDOFF.md)。每条运行记录保留命令、退出码、时间、源码哈希和输出；源码、测试和教材均经过审查，历史由真实Git对象核对。
 

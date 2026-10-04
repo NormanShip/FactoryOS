@@ -1,6 +1,7 @@
 package factoryos.http;
 
 import factoryos.FactoryApplication;
+import factoryos.CommandExecutor;
 import factoryos.persistence.MemoryCommandStore;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,7 +21,7 @@ public final class ServletServer implements AutoCloseable {
 
     // region servlet-start
     /** 构造完成即可请求；0仅用于测试时由系统分配空闲端口。 */
-    public ServletServer(FactoryApplication application, int port)
+    public ServletServer(CommandExecutor application, int port)
             throws IOException, LifecycleException {
         Objects.requireNonNull(application, "application");
         if (port < 0 || port > 65535) {

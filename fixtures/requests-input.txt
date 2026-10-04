@@ -1,0 +1,17 @@
+request R-WOOD material add WOOD-BOARD RAW
+request R-WOOD material add WOOD-BOARD RAW
+request R-SHELF material add SHELF PRODUCT
+request R-P-CREATE purchase create P-100 WOOD-BOARD 100 controlled
+request R-P-APPROVE purchase approve P-100
+request R-P-RECEIVE purchase receive P-100
+request R-P-RECEIVE purchase receive P-100
+request R-T-CREATE production create T-10 SHELF WOOD-BOARD 10 2 controlled
+request R-T-APPROVE production approve T-10
+request R-T-ISSUE production issue T-10
+request R-T-QUALITY production quality T-10 PASS
+request R-T-COMPLETE production complete T-10
+request R-T-COMPLETE production complete T-10
+stock WOOD-BOARD
+stock SHELF
+purchase show P-100
+production show T-10

@@ -1,6 +1,6 @@
 package factoryos.http;
 
-import factoryos.FactoryApplication;
+import factoryos.CommandExecutor;
 import factoryos.FactoryException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,9 +12,9 @@ import java.util.Objects;
 public final class CommandServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     // 容器在装配时注入应用；不支持序列化Servlet实例来迁移库存或连接。
-    private final transient FactoryApplication application;
+    private final transient CommandExecutor application;
 
-    public CommandServlet(FactoryApplication application) {
+    public CommandServlet(CommandExecutor application) {
         this.application = Objects.requireNonNull(application, "application");
     }
 
@@ -38,12 +38,14 @@ public final class CommandServlet extends HttpServlet {
         try {
             byte[] body = request.getInputStream().readNBytes(HttpPayload.MAX_BODY_BYTES + 1);
             String command = HttpPayload.command(body, request.getContentType());
-            outcome = HttpPayload.execute(application, command);
+            outcome = HttpPayload.execute(application, command,
+                    HttpPayload.requestKey(java.util.Collections.list(request.getHeaders("Idempotency-Key"))));
         } catch (FactoryException invalidRequest) {
             outcome = HttpPayload.refusal(invalidRequest);
         }
         write(response, outcome);
     }
+
     // endregion servlet-command
 
     private static void write(HttpServletResponse response, HttpPayload.Outcome outcome)

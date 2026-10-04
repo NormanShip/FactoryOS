@@ -44,6 +44,31 @@ final class BootContractTest {
     Path directory;
 
     @Test
+    void explicitAndDuplicateKeysAreNotSilentlyIgnoredInOldModes() throws Exception {
+        try (ConfigurableApplicationContext context = boot();
+                FactoryApplication manual = new FactoryApplication(new MemoryCommandStore());
+                ServletServer servlet = new ServletServer(manual, 0);
+                HttpClient client = client()) {
+            for (URI entrance : List.of(endpoint(context), endpoint(servlet))) {
+                for (List<String> keys : List.of(List.of("K1"), List.of("K1", "K2"))) {
+                    HttpRequest.Builder request = HttpRequest.newBuilder(entrance)
+                            .timeout(Duration.ofSeconds(5)).header("Content-Type", "application/json")
+                            .POST(HttpRequest.BodyPublishers.ofByteArray(JSON.writeValueAsBytes(
+                                    Map.of("command", "material add WOOD RAW"))));
+                    keys.forEach(key -> request.header("Idempotency-Key", key));
+                    HttpReply actual = reply(client.send(request.build(),
+                            HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)));
+                    assertRefusal(actual, 400, "INVALID_INPUT");
+                    assertEquals(keys.size() == 1 ? "idempotency keys require reliable-mysql"
+                            : "exactly one Idempotency-Key is allowed",
+                            actual.body().get("message").textValue());
+                    assertRefusal(command(client, entrance, "stock WOOD"), 404, "NOT_FOUND");
+                }
+            }
+        }
+    }
+
+    @Test
     void controlledWorkflowAndRefusalsMatchServletAndCli() throws Exception {
         for (String prefix : List.of("workflow", "workflow-failures")) {
             try (ConfigurableApplicationContext context = boot();
@@ -254,7 +279,7 @@ final class BootContractTest {
 
     @Test
     void explicitStoreConfigurationFailsRatherThanFallingBackToMemory() {
-        startupFailure("factoryos.store must be memory, file or mysql", "--factoryos.store=unknown");
+        startupFailure("factoryos.store must be memory, file, mysql or reliable-mysql", "--factoryos.store=unknown");
         startupFailure("file store requires factoryos.file=PATH", "--factoryos.store=file");
         startupFailure("file store requires factoryos.file=PATH",
                 "--factoryos.store=file", "--factoryos.file=");

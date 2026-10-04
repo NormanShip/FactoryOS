@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "E07-DURABLE-REQUEST",
+  "stage": "E07",
+  "depends_on": ["E06"],
+  "status": "verified",
+  "code_ref": "era-07",
+  "entrypoint": "src/main/java/factoryos/persistence/JdbcRequestService.java#execute",
+  "reading_order": [
+    "src/main/java/factoryos/CommandExecutor.java",
+    "src/main/java/factoryos/FactoryOS.java#executeRequestLine",
+    "src/main/java/factoryos/web/WebConfiguration.java#factoryApplication",
+    "src/main/java/factoryos/http/HttpPayload.java#requestKey",
+    "src/main/java/factoryos/persistence/CommandRequest.java",
+    "src/main/java/factoryos/persistence/RequestResult.java#valueOrThrow",
+    "src/main/java/factoryos/persistence/JdbcRequestService.java#execute",
+    "src/main/java/factoryos/persistence/JdbcRequestService.java#savedResult",
+    "src/main/java/factoryos/persistence/JdbcRequestService.java#decide",
+    "src/main/java/factoryos/persistence/JdbcRequestService.java#saveResult",
+    "src/main/java/factoryos/FactoryReplay.java#restore",
+    "src/main/java/factoryos/persistence/DatabaseSettings.java#normalizedUrl",
+    "src/main/resources/db/migration/V2__request_result.sql",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#independentConnectionsCanIssueEightOrSevenButNeverBothFromTen",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#isolatedUncoordinatedExperimentAcceptsFifteenWhileBalanceStillLooksValid",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#actualLedgerInsertFailureRollsBackThePreviouslyInsertedBusinessCommand",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#isolatedAutocommitExperimentCannotUndoItsFirstWriteAfterSecondWriteFails",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#simultaneousSameKeyReturnsOneCommittedSuccessAndSurvivesRestart",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#repeatedQueryReturnsOriginalSnapshotWithoutAddingJournalCommands",
+    "src/test/java/factoryos/web/ReliableHttpIT.java#servletAndBootShareDurableRequestResultsAcrossRestart",
+    "src/test/java/factoryos/web/ReliableHttpIT.java#independentReliableCliProcessesReuseSuccessAndPreserveAllFacts",
+    "src/test/java/factoryos/web/ReliableHttpIT.java#reliableCliFailureFixtureKeepsOriginalRequestAndUnknownMaterialAbsent",
+    "src/test/java/factoryos/persistence/JdbcRequestServiceIT.java#corruptMultilineHistoryCannotBecomeAValidNewRequest",
+    "fixtures/requests-input.txt",
+    "fixtures/requests-failures-input.txt"
+  ],
+  "commands": [
+    ". ./tools/java-env.ps1",
+    "./mvnw.cmd -B verify",
+    "./mvnw.cmd -B -Pmysql verify",
+    "pwsh -NoProfile -File run.ps1 -ReliableMySql -InputFile fixtures/requests-input.txt",
+    "pwsh -NoProfile -File run.ps1 -ReliableMySql -InputFile fixtures/requests-failures-input.txt",
+    "java -jar target/factoryos-0.1.0-web.jar --server.port=8080 --factoryos.store=reliable-mysql",
+    "python tools/verify_server_process.py --boot --jar target/factoryos-0.1.0-web.jar --server-arg=--factoryos.store=reliable-mysql --requests",
+    "python tools/verify_server_process.py --boot --jar target/factoryos-0.1.0-web.jar --server-arg=--factoryos.store=reliable-mysql --requests --inspect-only",
+    "python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow"
+  ],
+  "golden_input": "fixtures/requests-input.txt",
+  "golden_output": "fixtures/requests-output.txt",
+  "failure_cases": [
+    "parallel requests cannot accept both eight and seven pieces from ten",
+    "same request key cannot be rebound to a different command",
+    "actual result insertion failure rolls back business journal in the same transaction",
+    "old lifecycle writer and reliable request cannot bypass the same bounded lock",
+    "old modes explicitly reject caller keys and multiple HTTP key headers",
+    "unknown commit confirmation requires retrying the same explicit key"
+  ],
+  "invariants": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06", "INV-07", "INV-08", "INV-09", "INV-10", "INV-11"],
+  "source_regions": [
+    {"path": "src/main/java/factoryos/persistence/JdbcRequestService.java", "region": "reliable-request"}
+  ],
+  "change_design": "book/01-系统演化/E07-可靠性/CHANGE-DESIGN.md",
+  "review": "book/01-系统演化/E07-可靠性/REVIEW.md",
+  "evidence": [
+    "reports/E07/mysql-final.json",
+    "reports/E07/reliable-script.json",
+    "reports/E07/web-requests.json",
+    "reports/E07/web-restart.json",
+    "reports/E07/cli-workflow.json",
+    "reports/E07/clean.json",
+    "reports/E07/book.json",
+    "book/01-系统演化/E07-可靠性/REVIEW.md"
+  ]
+}

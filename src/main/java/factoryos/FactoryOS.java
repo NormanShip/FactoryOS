@@ -12,6 +12,7 @@ import java.util.function.Function;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.JdbcCommandStore;
+import factoryos.persistence.JdbcRequestService;
 import factoryos.persistence.StoreException;
 
 /** 默认命令行工厂在内存运行；可选文件或MySQL保存入口仍限单写者。 */
@@ -34,8 +35,12 @@ public final class FactoryOS {
                 try (FactoryApplication application = new FactoryApplication(new JdbcCommandStore(DatabaseSettings.fromEnvironment()))) {
                     exitCode = runCommands(input, output, application::execute);
                 }
+            } else if (args.length == 1 && args[0].equals("--requests-mysql")) {
+                try (CommandExecutor requests = new JdbcRequestService(DatabaseSettings.fromEnvironment())) {
+                    exitCode = runCommands(input, output, command -> executeRequestLine(requests, command));
+                }
             } else {
-                output.println("ERROR INVALID_INPUT expected no arguments, --file PATH or --mysql");
+                output.println("ERROR INVALID_INPUT expected no arguments, --file PATH, --mysql or --requests-mysql");
                 exitCode = 1;
             }
         } catch (StoreException failure) {
@@ -45,6 +50,23 @@ public final class FactoryOS {
         if (exitCode != 0) {
             System.exit(exitCode);
         }
+    }
+
+    /** 显式可靠模式中request KEY COMMAND保留同key；普通命令每次是新请求。 */
+    public static String executeRequestLine(CommandExecutor requests, String line) {
+        java.util.Objects.requireNonNull(requests, "requests");
+        if (line == null || line.isBlank() || line.length() > 600
+                || line.indexOf('\n') >= 0 || line.indexOf('\r') >= 0) {
+            throw invalidInput("request line must be one nonblank line of at most 600 characters");
+        }
+        String[] request = line.strip().split("\\s+", 3);
+        if (request[0].equals("request")) {
+            if (request.length != 3) {
+                throw invalidInput("expected: request KEY COMMAND");
+            }
+            return requests.execute(request[1], request[2]);
+        }
+        return requests.execute(line);
     }
 
     // region command-loop

@@ -17,11 +17,14 @@ def main() -> None:
     parser.add_argument("--token", help="Optional token for the later governed entrance")
     parser.add_argument("--inspect-only", action="store_true", help="Query a previously saved Golden world after process restart")
     parser.add_argument("--workflow", action="store_true", help="Use the controlled E06 Golden fixture")
+    parser.add_argument("--requests", action="store_true", help="Use the explicit E07 request keys")
     arguments = parser.parse_args()
     parsed = urlparse(arguments.base_url)
     if parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1"} or parsed.path not in {"", "/"}:
         parser.error("a fresh loopback factory URL is required")
-    prefix = "workflow" if arguments.workflow else "golden"
+    if arguments.workflow and arguments.requests:
+        parser.error("choose workflow or requests")
+    prefix = "requests" if arguments.requests else "workflow" if arguments.workflow else "golden"
     inputs = [line for line in (ROOT / f"fixtures/{prefix}-input.txt").read_text(encoding="utf-8").splitlines()
               if line.strip() and not line.lstrip().startswith("#")]
     outputs = (ROOT / f"fixtures/{prefix}-output.txt").read_text(encoding="utf-8").splitlines()
@@ -41,8 +44,12 @@ def main() -> None:
         print("PASS restarted HTTP factory retains stocks 80/10 and both completed document states")
         return
     for command, expected in zip(inputs, outputs, strict=True):
+        request_headers = dict(headers)
+        if arguments.requests and command.startswith("request "):
+            _, key, command = command.split(None, 2)
+            request_headers["Idempotency-Key"] = key
         request = Request(arguments.base_url.rstrip("/") + "/commands",
-                          data=json.dumps({"command": command}).encode("utf-8"), headers=headers)
+                          data=json.dumps({"command": command}).encode("utf-8"), headers=request_headers)
         with urlopen(request, timeout=10) as response:
             actual = json.load(response)
             assert response.status == 200 and actual["result"] == expected, (command, actual)

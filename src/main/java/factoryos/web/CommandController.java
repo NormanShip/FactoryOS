@@ -1,6 +1,6 @@
 package factoryos.web;
 
-import factoryos.FactoryApplication;
+import factoryos.CommandExecutor;
 import factoryos.FactoryException;
 import factoryos.http.HttpPayload;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,9 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 /** Controller接收有界字节；JSON、HTTP拒绝与业务执行复用Servlet已经验证的边界。 */
 @RestController
 public final class CommandController {
-    private final FactoryApplication application;
+    private final CommandExecutor application;
 
-    public CommandController(FactoryApplication application) {
+    public CommandController(CommandExecutor application) {
         this.application = Objects.requireNonNull(application, "application");
     }
 
@@ -34,7 +34,8 @@ public final class CommandController {
         try {
             byte[] body = request.getInputStream().readNBytes(HttpPayload.MAX_BODY_BYTES + 1);
             String command = HttpPayload.command(body, request.getContentType());
-            outcome = HttpPayload.execute(application, command);
+            outcome = HttpPayload.execute(application, command,
+                    HttpPayload.requestKey(java.util.Collections.list(request.getHeaders("Idempotency-Key"))));
         } catch (FactoryException invalidRequest) {
             outcome = HttpPayload.refusal(invalidRequest);
         }

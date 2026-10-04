@@ -1,0 +1,8 @@
+request R-1 material add WOOD RAW
+request R-1 material add WOOD RAW
+request R-1 material add METAL RAW
+stock WOOD
+stock METAL
+request bad/key material add METAL RAW
+stock WOOD
+stock METAL

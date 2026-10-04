@@ -1,10 +1,12 @@
 package factoryos.web;
 
 import factoryos.FactoryApplication;
+import factoryos.CommandExecutor;
 import factoryos.persistence.CommandStore;
 import factoryos.persistence.DatabaseSettings;
 import factoryos.persistence.FileCommandStore;
 import factoryos.persistence.JdbcCommandStore;
+import factoryos.persistence.JdbcRequestService;
 import factoryos.persistence.MemoryCommandStore;
 import java.nio.file.Path;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
@@ -20,11 +22,14 @@ public class WebConfiguration {
     // region bean-assembly
     /** 应用拥有存储；Context只关闭应用一次，避免两个Bean重复释放同一锁。 */
     @Bean(destroyMethod = "close")
-    public FactoryApplication factoryApplication(Environment environment) {
+    public CommandExecutor factoryApplication(Environment environment) {
         String mode = environment.getProperty("factoryos.store", "memory");
         String file = environment.getProperty("factoryos.file");
         if (!mode.equals("file") && file != null) {
             throw new IllegalArgumentException("factoryos.file requires factoryos.store=file");
+        }
+        if (mode.equals("reliable-mysql")) {
+            return new JdbcRequestService(databaseSettings(environment));
         }
         CommandStore store = switch (mode) {
             case "memory" -> new MemoryCommandStore();
@@ -34,13 +39,20 @@ public class WebConfiguration {
                 }
                 yield new FileCommandStore(Path.of(file));
             }
-            case "mysql" -> new JdbcCommandStore(DatabaseSettings.fromEnvironment());
+            case "mysql" -> new JdbcCommandStore(databaseSettings(environment));
             default -> throw new IllegalArgumentException(
-                    "factoryos.store must be memory, file or mysql");
+                    "factoryos.store must be memory, file, mysql or reliable-mysql");
         };
         return new FactoryApplication(store);
     }
     // endregion bean-assembly
+
+    /** URL可选明确教学库；凭据仍只从进程环境读取，不放进命令参数或教材。 */
+    private static DatabaseSettings databaseSettings(Environment environment) {
+        return new DatabaseSettings(environment.getProperty("factoryos.jdbc-url",
+                System.getenv("FACTORYOS_JDBC_URL")), System.getenv("FACTORYOS_JDBC_USER"),
+                System.getenv("FACTORYOS_JDBC_PASSWORD"));
+    }
 
     @Bean
     public WebServerFactoryCustomizer<TomcatServletWebServerFactory> localTomcat() {
