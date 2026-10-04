@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-10-04T07:14:33.178492+00:00",
+  "recorded_utc": "2026-10-04T07:17:28.733547+00:00",
   "stages": [
     {
       "stage": "E00",
@@ -208,5 +208,14 @@
   ],
   "published_book_evidence": "reports/E12/book-release.json",
   "policy": "Tags are immutable; corrections need a new tag. No push or public repository was created.",
-  "release_integrity_evidence": "reports/releases/all-stages-current.json"
+  "release_integrity_evidence": "reports/releases/all-stages-current.json",
+  "revisions": [
+    {
+      "tag": "era-12-r1",
+      "commit": "7bdad2b04a4ba2a19154b1c4376af2b85480b668",
+      "tree": "825bec92b3b104d2f50ed12f098ed2dad03d92fb",
+      "reason": "publication checker supports original E00..E02 manifest format; runtime and experiment unchanged",
+      "evidence": "reports/releases/all-stages-current.json"
+    }
+  ]
 }

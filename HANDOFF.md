@@ -13,7 +13,7 @@ E00—E12 已通过行为、阅读、教材和干净 Git 导出验收，十三�
 | CLI / 工具 / 架构 | 14 CLI、46 工具测试、架构 0 违规及真实禁止边变异检出通过。[CLI](reports/E12/cli-workflow.json) / [工具](reports/E12/tooling.json) / [架构](reports/E12/architecture-current.json) / [变异](reports/E12/architecture-mutation.json) |
 | 统一 CI / 教材出版 / 独立阅读 | 140/71、网络550/12/7、14CLI、架构与13课/65文档/13源码块全部PASS，独立八项阅读维度PASS。[CI](reports/E12/ci-complete.json) / [出版](reports/E12/book-final.json) / [阅读](book/01-系统演化/E12-分布式实验/REVIEW.md) |
 | 干净 Git archive 重建及网络复验 | Git树317d037d56c78e1afa175ac2df8bb095cf2b0374重新编译52生产/27测试、140/71、架构、网络550/12/7及旧12CLI全部PASS；14CLI由统一CI另证明。[clean](reports/E12/clean.json) |
-| E12 发布 | `era-12`＝`669ad1c180990278f02429679f98b7fc6bec7c34`；实际Git解析，源码/工具与clean树一致。完整清单见 [GIT-RELEASES](reports/GIT-RELEASES.json) |
+| E12 发布 | `era-12`＝`669ad1c180990278f02429679f98b7fc6bec7c34`；实际Git解析，业务/实验/构建运行器与clean树一致。完整清单见 [GIT-RELEASES](reports/GIT-RELEASES.json) |
 
 十三阶段的阅读顺序和 `era-00` 至 `era-12` 见 [README](README.md)。完整commit、tree、证据与不可移动标签以 [reports/GIT-RELEASES.json](reports/GIT-RELEASES.json) 为准；机器可读状态在 [progress.json](progress.json)，下一阶段为null。`tools/verify_releases.py`逐个解析真实标签，核对十三阶段的状态、SHA/tree及成功clean记录；它检查记录一致性，不代替行为与阅读门。
 
