@@ -1,0 +1,15 @@
+{
+  "name": "factoryos-book",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FactoryOS：软件系统的十三次演化 — 在线书籍站点 (VitePress)",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev book",
+    "docs:build": "vitepress build book",
+    "docs:preview": "vitepress preview book"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.3"
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "era": "E11",
-  "tag": "era-11",
-  "commit": "ef5a50d6cdbddeb23672b22d5e10ff2e32bdcde1",
-  "artifact": ".tools\\e11-artifacts\\factoryos-era-11.jar",
-  "bytes": 131908,
-  "sha256": "5624553236f110a6d427697a75e5f73fcb4327239673b612678aca54bf5cf26c",
-  "note": "Actual accepted E11 artifact preserved before E12 source changes; recorder source hashes are separate."
-}

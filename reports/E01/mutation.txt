@@ -1,7 +1,0 @@
-PASS original source: 12 CLI scenarios; compiler --release 21 -Xlint:all -Werror
-Mutation in temporary Inventory.java: if (requestedPieces > availablePieces) -> if (false)
-PASS mutated source compiles; compiler failure is excluded as the detection signal
-PASS refusal_preserves_state detects this mutation: Line 8: expected 'ERROR INSUFFICIENT_STOCK <message>\n', got 'OK production TOO-MUCH COMPLETED\n'
-Observed mutated state: WOOD-BOARD=-1; SHELF=91; TOO-MUCH=COMPLETED
-PASS original Java source hashes unchanged; temporary source and classes cleaned
-SCOPE: this one stock-guard mutation was detected; no claim of exhaustive mutation coverage

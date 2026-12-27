@@ -102,7 +102,7 @@ RECEIVED及部分body挂起使用1500ms client deadline，COMMITTED丢响应用8
 
 ## Change Design 与决定
 
-设计见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)，独立阅读记录见 [REVIEW.md](REVIEW.md)，实际报告入口见 [E12-VERIFICATION.md](../../../reports/E12-VERIFICATION.md)。主线与网络原始输出均保留，默认本地收件、治理inspect/restart、恢复库V3 pin与六表保护也实际PASS，不将inspect重称完整角色重新seed。统一CI实际通过140/71、网络550/12/7、14CLI、架构及13课/65文档/13块引用；clean从真实Git树317d037d56c78e1afa175ac2df8bb095cf2b0374的archive重新编译并通过140/71、架构、网络550/12/7和旧12CLI。见 `reports/E12/ci-complete.json` 和 `clean.json`，独立阅读门PASS；真实标签由发布清单解析，后续仅补教材与证据。
+设计见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)，独立阅读记录见 [REVIEW.md](REVIEW.md)，版本基线与验证说明见 [版本演进与验证基线](../../02-架构思考与附录/03-版本演进与验证基线.md)。主线与网络原始输出均保留，默认本地收件、治理inspect/restart、恢复库V3 pin与六表保护也实际PASS，不将inspect重称完整角色重新seed。统一CI实际通过140/71、网络550/12/7、14CLI、架构及13课/65文档/13块引用；clean从真实Git树317d037d56c78e1afa175ac2df8bb095cf2b0374的archive重新编译并通过140/71、架构、网络550/12/7和旧12CLI。见 `reports/E12/ci-complete.json` 和 `clean.json`，独立阅读门PASS；真实标签由发布清单解析，后续仅补教材与证据。
 
 有限线程、队列和body上限不证明HttpServer服务端慢请求读取有公开deadline；这里只接受回环可信实验。至少一次重投配合稳定收件去重不等于端到端exactly-once，单producer事件身份不扩展成多producer全局ID。独立数据库、公网TLS、跨机部署、MQ及性能扩容均未支持。
 

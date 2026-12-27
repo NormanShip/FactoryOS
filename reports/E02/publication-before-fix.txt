@@ -1,1 +1,0 @@
-FAIL Missing Java method or region: src/test/java/factoryos/ObjectRulesTest.java#productionOverflowKeepsBothStocksAndTask

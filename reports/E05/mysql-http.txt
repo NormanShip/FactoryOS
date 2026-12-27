@@ -1,2 +1,0 @@
-PASS real HTTP Golden Path and duplicate refusals; final stock 80/10
-PASS owned JVM target\factoryos-0.1.0-web.jar; startup and actual HTTP exercised

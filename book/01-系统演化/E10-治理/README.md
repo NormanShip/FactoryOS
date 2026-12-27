@@ -73,7 +73,7 @@ public void authorize(Actor actor, String command) {
 
 ## 运行与失败实验
 
-完整IT同时要求维护账号、已经初始化的独立runtime账号、已迁移的六表与三token；首次准备按 [运维说明](../../../tools/GOVERNANCE-OPERATIONS.md) 完成自有schema与账号。下面在这些前置已经具备的本机加载私有环境，runtime-env此时只设置独立RUNTIME变量，不替换维护账号。文件不进入教材/Git，其他机器须准备自己的合成配置；缺配置不得跳过测试：
+完整IT同时要求维护账号、已经初始化的独立runtime账号、已迁移的六表与三token；首次准备按 [运维说明](../../02-架构思考与附录/04-治理与隔离实验运维.md) 完成自有schema与账号。下面在这些前置已经具备的本机加载私有环境，runtime-env此时只设置独立RUNTIME变量，不替换维护账号。文件不进入教材/Git，其他机器须准备自己的合成配置；缺配置不得跳过测试：
 
 ```powershell
 . ./tools/java-env.ps1 | Out-Null

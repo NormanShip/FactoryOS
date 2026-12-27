@@ -1,1 +1,0 @@
-PASS isolated real Java21 compilation; jdeps detected Inventory -> java.sql.Connection; default source unchanged

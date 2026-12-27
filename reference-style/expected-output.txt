@@ -1,5 +1,0 @@
-material=WOOD-BOARD
-after receipt=100
-after issue=80
-rejected: available=80, requested=81
-after rejected issue=80

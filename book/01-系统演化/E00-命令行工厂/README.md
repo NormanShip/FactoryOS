@@ -1,6 +1,6 @@
 # E00：一个进程里的采购、库存与生产
 
-阶段：E00。前置：会读 Java 方法、集合和异常。发布代码引用：`era-00`（发布前以 `git rev-parse --verify 'era-00^{commit}'` 核对）。运行入口：`factoryos.FactoryOS`。运行需 JDK21和PowerShell7（`pwsh`）；黑盒验证另需 Python3，不需IDE或服务器。本课来源是执行包的已注明来源提炼；未取得原稿副本。
+阶段：E00。前置：会读 Java 方法、集合和异常。发布代码引用：`era-00`（可通过 `git rev-parse --verify 'era-00^{commit}'` 核对）。运行入口：`factoryos.FactoryOS`。运行需 JDK 21 和 PowerShell 7（`pwsh`）；黑盒验证另需 Python 3，不需 IDE 或服务器。
 
 ## 当前世界与新需求
 
@@ -118,6 +118,6 @@ pwsh -NoProfile -File run.ps1 -InputFile fixtures/failures-input.txt
 
 ## Change Design 与下一步
 
-本课的范围、备选方案和不变量见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)。源码、测试、样例和阅读审查全部完成后，真实提交与不可重用标签 `era-00` 保存这个版本。已实际通过12个CLI场景，命令/哈希/退出码及输出在 `reports/E00/cli.json` 与 `cli.txt`；阅读结论在 [REVIEW.md](REVIEW.md)。本包库存样例的17个测试单独见 `reports/E00/pack.txt`，不能混算FactoryOS业务测试。
+本课的范围、备选方案和不变量见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)。源码、测试、样例和阅读审查全部完成后，真实提交与不可重用标签 `era-00` 保存这个版本，已通过全部 12 个 CLI 场景验证；阅读结论见 [REVIEW.md](REVIEW.md)。
 
 下一步 E01 将本类已经稳定的物料、库存与单据字段提取为拥有责任的具体对象。保留当前命令、Golden输出、失败分类与拒绝后状态，通过真实diff说明哪些规则移动到对象，避免增加转发层或重写业务。

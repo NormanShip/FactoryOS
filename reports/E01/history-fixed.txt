@@ -1,4 +1,0 @@
-E00: TAG era-00 49a10d8a7392968d23dba662dce22dd7f718b92c
-E01: PENDING worktree (era-01)
-PASS 2 lessons; 10 era Markdown files; 2 source blocks
-SCOPE: publication references and excerpts; business checks run separately

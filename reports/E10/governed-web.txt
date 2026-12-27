@@ -1,2 +1,0 @@
-PASS actual governed HTTP actor permissions, protected history, controlled facts 80/10, same-key replay and cross-actor refusal
-PASS owned JVM target\factoryos-0.1.0-web.jar; startup and actual HTTP exercised

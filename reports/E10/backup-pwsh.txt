@@ -1,5 +1,0 @@
-Set-Acl: E:\Code\FactoryOs\tools\governance-common.ps1:43
-Line |
-  43 |      Set-Acl -LiteralPath $script:GovernanceDirectory -AclObject $perm …
-     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | The process does not possess the 'SeSecurityPrivilege' privilege which is required for this operation.

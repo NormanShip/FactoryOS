@@ -141,6 +141,8 @@ def validate_book(root: Path, pending: set[str] | None = None) -> BookValidation
     # Current chapters may describe earlier sources. Only prose structure is
     # checked here; source blocks and local links are checked in their own era.
     for document in sorted((root / "book").rglob("*.md")):
+        if ".vitepress" in document.parts:
+            continue
         if sum(line.startswith("# ") for line in prose_lines(read_text(document))) != 1:
             raise ValidationError(f"Expected exactly one H1: {document}")
     documents = source_blocks = 0

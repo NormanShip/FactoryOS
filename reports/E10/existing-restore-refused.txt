@@ -1,5 +1,0 @@
-Exception: E:\Code\FactoryOs\tools\restore-governance.ps1:38
-Line |
-  38 |      throw 'factoryos_restore_test already exists; it has been preserv …
-     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | factoryos_restore_test already exists; it has been preserved. This restore never drops or overwrites a schema.

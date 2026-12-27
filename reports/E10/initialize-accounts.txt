@@ -1,2 +1,0 @@
-CREATED loopback-only runtime, migration and backup accounts for factoryos_teaching_test.
-Private files: .tools/governance/runtime-env.ps1, migration-env.ps1 and backup-client.cnf.

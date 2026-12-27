@@ -11,7 +11,13 @@
 *.log
 !/reports/E12/distributed/*.log
 
-# Preserve the supplied archive beside the evolving project, without committing it twice.
+# Preserve the supplied archive and local historical scaffolding beside the clean project.
 /FactoryOS-Codex-Teaching-Pack/
 /FactoryOS-Codex-Teaching-Pack.zip
 /.tools/
+/.local-archive/
+
+# VitePress site build & Node dependencies
+/node_modules/
+/book/.vitepress/cache/
+/book/.vitepress/dist/

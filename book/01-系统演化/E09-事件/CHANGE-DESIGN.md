@@ -8,7 +8,7 @@ E08的JdbcRequestService已在同一InnoDB事务保存command_journal和request_
 
 ## 本次最小变化与实际API
 
-FactoryOS新增executeWithOutcome(String)，旧execute(String)只取其result。普通Java的CommandOutcome携带Optional<ProductionCompleted>；ProductionCompleted保存生产ID、成品物料和成品件数。事件在ProductionTask.complete成功之后，从任务的类型明确字段生成；不解析show文本、不积累事件列表，回放所得结果可直接丢弃。
+FactoryOS新增executeWithOutcome(String)，旧execute(String)只取其result。普通Java的CommandOutcome携带 `Optional<ProductionCompleted>`；ProductionCompleted保存生产ID、成品物料和成品件数。事件在ProductionTask.complete成功之后，从任务的类型明确字段生成；不解析show文本、不积累事件列表，回放所得结果可直接丢弃。
 
 JdbcRequestService现有reliable-request流程在成功变更时插入journal并取得真实sequence；有完工事实时用同一Connection插production_outbox，之后保存request_result并commit。savedResult命中直接返回，不能重复产生事件；业务拒绝只保存现有拒绝结果。
 

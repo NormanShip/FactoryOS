@@ -50,7 +50,7 @@
 2. 读 `domain.Factory` 与 `Inventory.requireCanIssue/requireCanReceive`、`ProductionTask.complete`，找规则与失败前置检查；只改变包归属，不改变整数件数和状态语义。
 3. 读 `application.FactoryReplay.restore`，成功日志唯一解释现在返回Commands，不再创建CLI FactoryOS。
 4. 从 `FactoryApplication.execute` 看候选→Commands→CommandStore port，随后读三个应用协议与StoreException，解释每个契约的当前调用者。HistoryReader只声明page，Context通过具体JdbcHistoryQuery Bean关闭它，调用者不承担未需要的资源管理。
-5. 看 `HistoryController` 的Optional<HistoryReader>与 `JdbcHistoryQuery` 实现，对照只有WebConfiguration装配具体SQL；治理纯身份与operations快照分开。
+5. 看 `HistoryController` 的 `Optional<HistoryReader>` 与 `JdbcHistoryQuery` 实现，对照只有WebConfiguration装配具体SQL；治理纯身份与operations快照分开。
 6. 读 `JdbcRequestService.execute` 的同Connection、`persistence.events.JdbcCompletionConsumer.accept` 与 `OutboxDispatcher.dispatchBatch`，用上表定位数据owner，而非按目录拆事务。
 7. 最后读 `tools/verify_architecture.py` 的ALLOWED_MODULES/COMPOSITION、dependency_violations、strongly_connected、source_sql_violations与migration_violations；对照保留旧jdeps和真实新图，再读 `test_verify_architecture.py` 中禁止依赖、循环及越界写入负例。
 
@@ -109,7 +109,7 @@ java '-Dfile.encoding=UTF-8' -cp $factoryClasspath tools/MigrationPinProbe.java
 
 ## Change Design 与下一步
 
-先行设计见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)，独立审查见 [REVIEW.md](REVIEW.md)，结果入口见 [E11-VERIFICATION.md](../../../reports/E11-VERIFICATION.md)。已执行mysql、CLI14、事件新进程、两个治理inspect新进程、恢复库V3 pin及六表拒绝覆盖guard。architecture-current及detail实际51个生产顶层类、1056原始依赖、26条声明SQL，类与包的非平凡SCC均为空；tooling实际46项通过，其中19项架构正反例。architecture-mutation在隔离副本给Inventory增加完全限定java.sql.Connection字段，严格真实编译成功后，真实jdeps明确拒绝禁止边并确认默认源码hash不变。出版、clean及标签由最终报告记录。
+先行设计见 [CHANGE-DESIGN.md](CHANGE-DESIGN.md)，独立审查见 [REVIEW.md](REVIEW.md)，版本基线与验证说明见 [版本演进与验证基线](../../02-架构思考与附录/03-版本演进与验证基线.md)。已执行mysql、CLI14、事件新进程、两个治理inspect新进程、恢复库V3 pin及六表拒绝覆盖guard。architecture-current及detail实际51个生产顶层类、1056原始依赖、26条声明SQL，类与包的非平凡SCC均为空；tooling实际46项通过，其中19项架构正反例。architecture-mutation在隔离副本给Inventory增加完全限定java.sql.Connection字段，严格真实编译成功后，真实jdeps明确拒绝禁止边并确认默认源码hash不变。出版、clean及标签由最终报告记录。
 
 `architecture-initial-fail.json`保留checker把业务动作字符串create误当SQL的真实失败；修为带语句结构的识别并加入回归，不修改业务来迁就工具。jdeps读取编译后的限定名与同包依赖，合并嵌套类时保留原始边，不靠删除边消除循环。SQL检查按当前字面量/常量及拼接规则校验表、写入列和有限schema，唯一动态SELECT例外是六表快照的白名单标识符路径。它不是完整Java数据流或SQL语法分析器；反射、运行插件、框架内部和进程安全隔离仍不由此证明。
 
