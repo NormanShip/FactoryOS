@@ -1,6 +1,8 @@
 # E07：最新事实、事务与请求重试一起决定结果
 
-阶段：E07。前置：[E06 业务模型](../E06-业务模型/README.md)。代码引用：`era-07`；发布前按明确pending工作区核对，发布后用 `git rev-parse --verify 'era-07^{commit}'` 查询真实历史。显式 `reliable-mysql` 增加每请求事务和持久幂等，原memory/file/mysql入口保持既有边界。
+仓库只有 10 块木板，两个人分别来领 8 块和 7 块。即使最后的余额没有变成负数，能断定仓库没有超发吗？
+
+[版本 era-07](https://github.com/NormanShip/FactoryOS/tree/era-07) · [JdbcRequestService.java](https://github.com/NormanShip/FactoryOS/blob/era-07/src/main/java/factoryos/persistence/JdbcRequestService.java#L52-L110) · [并发测试](https://github.com/NormanShip/FactoryOS/blob/era-07/src/test/java/factoryos/persistence/JdbcRequestServiceIT.java) · [对比 E06 → E07](https://github.com/NormanShip/FactoryOS/compare/era-06...era-07)
 
 ## 当前世界与新需求
 
@@ -115,6 +117,25 @@ public RequestResult execute(CommandRequest request) {
 ```
 <!-- /code -->
 
+## 为什么不能等到写日志时再加锁
+
+设想把 `acquireLock` 推迟到写入前，仍让每个请求在同一笔事务里保存命令和结果。这样能缩短持锁时间。代价是什么？
+
+沿用 `JdbcRequestServiceIT.seedApprovedTasks` 的工厂。仓库里有 10 块木板，任务 T8 和 T7 都已批准。批准时没有预留木板，领料时才检查余额。假设两位领料员都先读完了同一段历史。
+
+| 时刻 | 请求 `ISSUE-8` | 请求 `ISSUE-7` |
+|---|---|---|
+| 各自回放 | 看见 10 块 | 也看见 10 块 |
+| 各自执行 `ProductionTask.issue` | 领 8 块，本地剩 2 块 | 领 7 块，本地剩 3 块 |
+| 轮到写入 | 先取得锁，记下 T8 领料成功并提交 | 等待锁 |
+| 锁已交接 | 释放锁 | 沿用刚才的判断，记下 T7 领料成功并提交 |
+
+两个请求键不同，`request_result` 的主键允许它们各占一行。两次写入也确实排了队。问题出在下一个新请求。它调用 `FactoryReplay.restore`，读到 T8 领完只剩 2 块，再执行 T7 时就会遭到拒绝。成功日志里出现一条无法执行的命令，恢复过程因此抛出 `StoreException`。
+
+这里要分清两个反例。前面的隔离实验把余额直接写回一行，后写的数字会盖住先写的数字。这里推演的是追加日志，两条记录都保留了，却无法按顺序重现两次成功。只检查“有没有丢记录”会漏掉后一种错误。
+
+实际的 `JdbcRequestService.execute` 把读取、判断和提交都放在同一把合作锁内。若 T8 先提交，T7 随后读到 2 块，得到 `INSUFFICIENT_STOCK`，任务仍为 `APPROVED`。这两次请求合计新增一条成功命令和两条请求结果。代价也由此可见，后一个请求要等前一个请求回放完历史、作出决定并提交，才能取得锁。
+
 ## 运行与失败实验
 
 先运行旧回归，再运行真实数据库验收；本机配置只属于自有回环教学实例，其他机器准备自己的配置：
@@ -154,7 +175,7 @@ Invoke-RestMethod http://127.0.0.1:8080/commands -Method Post -Headers $headers 
 
 ## 练习与参考
 
-[EXERCISES.md](EXERCISES.md)要求识别合法余额掩盖超发、锁与事务的不同作用、拒绝和查询的原结果语义及未知提交重试。[SOLUTIONS.md](SOLUTIONS.md)给出真实SQL和测试依据。本课结论来自实际数据库实验，内存Map或Mock不能替代。
+[练习](EXERCISES.md)从余额、任务状态和请求结果追查超发、回滚与重试，最后用两份独立的工厂重现旧判断如何破坏回放。[参考解析](SOLUTIONS.md)给出对应的测试。对象实验能验证一段历史是否自洽，两个连接如何等待和提交仍要看真实数据库实验。
 
 ## Change Design 与下一步
 

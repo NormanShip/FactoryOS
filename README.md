@@ -23,6 +23,14 @@
 
 受周志明老师《凤凰架构》“文码合一、演进式叙事”的启发，我将自己作为一名 Java 架构师的学习笔记与架构思考结合 AI 协作打磨，沉淀为 **FactoryOS** 这个开源项目。它不是功能庞杂的工厂 ERP，而是一本**可运行、可检出历史对照、可证伪边界**的软件演化读本。
 
+## 从一个问题开始
+
+每章开头都能直接打开当时的源码片段和测试或实验记录。从 E01 起，还可以查看与上一版的完整差异。
+
+- **库存只有 10 块，两次领料 8 块和 7 块为什么各自都能成功？** 在 [E07 练习](book/01-系统演化/E07-可靠性/EXERCISES.md) 合并两段记录，用 JUnit 检查这段历史能否回放。
+- **少扫 300 行，查询为什么反而更慢？** 在 [E08 在线对照图](https://normanship.github.io/FactoryOS/01-系统演化/E08-性能/README.html#对照执行计划) 切换页码、扫描行数和耗时，展开 MySQL 实际选择的索引。
+- **收件方没回话，应该再生产一次吗？** 先查 [E09 收件台账](book/01-系统演化/E09-事件/README.md)，再对照 [E12 进程日志](book/01-系统演化/E12-分布式实验/README.md)，区分提交前超时和提交后丢响应。
+
 ## 全书演进目录（E00 — E12）
 
 全书围绕同一条可心算的黄金业务闭环展开：**采购 `100` 块 `WOOD-BOARD` 原木板入库 → 生产 `10` 件 `SHELF` 货架（每件消耗 `2` 块木板）→ 完工后确定性剩余 `80` 块木板与 `10` 件货架**。同一份源码从单文件命令行起步，历经十三次演化：
@@ -56,9 +64,9 @@
 
 ## 快速上手
 
-### 1. 运行核心业务与全量本地验证（仅需 JDK 21）
+### 1. 用 JDK 21 运行核心业务
 
-无需安装外部数据库，克隆仓库即可构建并跑通黄金样例、140 项单元测试、编译期架构依赖检查与全书历史代码对齐校验：
+在仓库根目录构建并运行黄金样例。首次运行 Maven Wrapper 需要联网下载依赖，默认测试使用本地环境，无需 MySQL。
 
 ```bash
 # Linux / macOS / Git Bash
@@ -66,14 +74,14 @@
 java -jar target/factoryos-0.1.0.jar < fixtures/golden-input.txt
 ```
 
-在 Windows PowerShell 7（`pwsh`）下可使用封装好的便捷入口：
+最后两行应为 `STOCK WOOD-BOARD 80` 和 `STOCK SHELF 10`。在 Windows PowerShell 7 下可用下列入口。完整检查还需要 Git、全部时代标签和 Python（CI 使用 3.12）。浅克隆缺少标签时先执行 `git fetch --tags`。
 
 ```powershell
 # 运行原版 Golden Path 与 E06 受控状态机工作流
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/workflow-input.txt
 
-# 运行本地完整 CI（Maven 测试 + jdeps 架构校验 + 14 个 CLI 场景 + 13 课教材源码校验）
+# 本地检查包括 Java 测试、架构正反例、14 个 CLI 场景、教材、标签及 Python 工具测试
 pwsh -NoProfile -File tools/ci-verify.ps1
 ```
 
@@ -100,12 +108,14 @@ python tools/verify_releases.py
 
 ### 3. 本地启动 VitePress 在线书籍站点
 
-如果你希望在本地浏览器中获得与在线书站一致的沉浸式阅读体验（需 Node.js 20+）：
+使用 Node.js 20+ 在本地预览。E08 对照图在构建时读取 `era-08` 标签中的实测报告，无需启动 MySQL。直接下载 ZIP 时仍可阅读静态表格。
 
 ```bash
-npm install
+npm ci
 npm run docs:dev
 ```
+
+发布前运行 `npm run docs:build` 和 `python tools/verify_site.py`，检查默认 `/FactoryOS/` 路径下的页面、锚点和示例下载链接。
 
 ---
 

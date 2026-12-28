@@ -1,6 +1,8 @@
 # E11：用真实依赖收束单体边界
 
-阶段：E11。前置：[E10 治理](../E10-治理/README.md)。代码引用：`era-11`；源码、阅读门、140单元/69真实MySQL集成测试、CLI14、架构正反例均已通过。clean与真实发布标签由最终阶段报告确认，本课不预填Git SHA。
+把领域类移进独立的包之后，怎样证明下一次改动没有悄悄把数据库依赖带回来？
+
+[版本 era-11](https://github.com/NormanShip/FactoryOS/tree/era-11) · [FactoryApplication.java](https://github.com/NormanShip/FactoryOS/blob/era-11/src/main/java/factoryos/application/FactoryApplication.java#L26-L35) · [架构检查](https://github.com/NormanShip/FactoryOS/blob/era-11/tools/verify_architecture.py) · [对比 E10 → E11](https://github.com/NormanShip/FactoryOS/compare/era-10...era-11)
 
 ## 当前世界与新需求
 
@@ -73,13 +75,29 @@ public synchronized String execute(String command) {
 
 V3 Java migration必须保持原包、类、源码及字节码CRC；CommandKind原FQN也保留。Design记录源码SHA256`6709a983a30ba5ef7c06f7f47c5be7bdbd2282033ffb3d0922bb7b3cf3d55909`、原class SHA256`5e32c7e7afdaba2c2e7975bd587eb859f1d72184257f3b60c600aaf2af388dee`及CRC32`1597029548`。`migration-pin-restored.json`已在E10留下的真实恢复库用新构建与REQUIRE_CURRENT核对，原class/实际数据库checksum一致，没有repair或DDL。
 
+## 让一次能编译的改动触发架构检查
+
+假设有人给 `Inventory` 加了一个类型为 `java.sql.Connection` 的私有字段，值固定为 `null`，所有库存计算保持原样。JDK 自带这个类型，编译能通过。库存加减的测试也没有理由读这个字段。要拦住这次改动，需要检查编译后的依赖。
+
+在仓库当前的 `main` 分支上，用 JDK 21 和 Python 即可做对照，不需要连接数据库。Windows 把第一行的 `./mvnw` 换成 `./mvnw.cmd`。
+
+```bash
+./mvnw -B compile
+python tools/verify_architecture.py
+python tools/verify_architecture_mutation.py
+```
+
+第一遍检查项目本身。第二遍由脚本把源码和编译产物复制到临时目录，只在副本中加字段，重新编译 `Inventory`，再要求检查器报告从 `factoryos.domain.Inventory` 到 `java.sql.Connection` 的违规依赖。若副本根本没有编译成功，或者只报了另一个错误，实验都会失败。最后核对原文件摘要，确认工作区中的库存类没有变化。
+
+若你正在读 `era-11` 标签，当时的脚本还需要 `target/classpath.txt`，请按下一节的命令生成。当前脚本编译这个领域类只用已有项目类和 JDK。
+
 ## 运行与失败实验
 
 旧Golden与failure fixtures继续是行为参照。在私有教学维护/runtime/token环境已配置后运行：
 
 ```powershell
 . ./tools/java-env.ps1 | Out-Null
-./mvnw.cmd -B -Pmysql verify dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+./mvnw.cmd -B -Pmysql verify dependency:build-classpath '-Dmdep.outputFile=target/classpath.txt'
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt
 python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow
 python tools/verify_events_process.py --seed

@@ -1,6 +1,10 @@
 # E02：同一份工厂代码可以构建、测试与回读
 
-阶段：E02。前置：[E01对象职责](../E01-对象职责/README.md)。代码引用：`era-02`，发布后以 `git rev-parse --verify 'era-02^{commit}'` 核对。入口仍是 `factoryos.FactoryOS`。运行需JDK21；Windows脚本用PowerShell7。完整验证另需Python3；Wrapper首次运行需联网下载固定Maven和测试依赖。
+在 IDE 里跑通了库存测试，能保证读者拿到的 JAR 也能读入同一份命令、逐行给出同样的结果吗？
+
+[版本 era-02](https://github.com/NormanShip/FactoryOS/tree/era-02) · [ObjectRulesTest.java](https://github.com/NormanShip/FactoryOS/blob/era-02/src/test/java/factoryos/ObjectRulesTest.java#L115-L125) · [命令行测试](https://github.com/NormanShip/FactoryOS/blob/era-02/src/test/java/factoryos/CliContractTest.java) · [对比 E01 → E02](https://github.com/NormanShip/FactoryOS/compare/era-01...era-02)
+
+本章使用 JDK 21。首次运行 Maven Wrapper 需要联网下载 Maven 和测试依赖。Windows 脚本使用 PowerShell 7，完整验证另需 Python 3。
 
 ## 当前世界与新需求
 

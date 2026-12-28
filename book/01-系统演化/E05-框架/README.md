@@ -1,6 +1,8 @@
 # E05：让框架装配入口，让普通对象保留规则
 
-阶段：E05。前置：[E04 网络](../E04-网络/README.md)。代码引用：`era-05`；发布前按待验收工作区核对，发布后用 `git rev-parse --verify 'era-05^{commit}'` 查询真实标签。Boot入口为 `factoryos.web.FactoryWeb`，原Servlet与CLI入口保留。Java21和既有业务契约不变。
+登记物料和查询库存分属两次 HTTP 请求。每次执行都会重建工厂，第二次请求靠什么认出第一次登记的物料？
+
+[版本 era-05](https://github.com/NormanShip/FactoryOS/tree/era-05) · [WebConfiguration.java](https://github.com/NormanShip/FactoryOS/blob/era-05/src/main/java/factoryos/web/WebConfiguration.java#L21-L42) · [容器测试](https://github.com/NormanShip/FactoryOS/blob/era-05/src/test/java/factoryos/web/BootContractTest.java) · [对比 E04 → E05](https://github.com/NormanShip/FactoryOS/compare/era-04...era-05)
 
 ## 当前世界与新需求
 
@@ -76,6 +78,22 @@ public FactoryApplication factoryApplication(Environment environment) {
 ```
 <!-- /code -->
 
+## 每次都重建工厂，为什么还能查到刚登记的物料
+
+在空工厂里先发 `material add WOOD RAW`，再用另一个 HTTP 请求查 `stock WOOD`。库存为零和物料不存在有什么区别？返回 `STOCK WOOD 0`，说明工厂记得刚登记的物料。返回 `NOT_FOUND`，说明这次查询看不到那次登记。
+
+顺着构造器往回找，E04 的 `ServletServer` 已经在用依赖注入（Dependency Injection）。它把现成的应用传给 `new CommandServlet(application)`。到 E05，Spring 根据 `WebConfiguration` 的装配规则，把应用传给 `CommandController`。两个入口都把“选哪一份存储”留给了创建应用的人。
+
+再往里走一步，`FactoryApplication.execute` 每次都从 `store.load()` 重建一个新的 `FactoryOS`。上一次的工厂对象早已用完，第二次请求仍能认出 `WOOD`，因为它读到了上一次成功追加的命令。
+
+| 登记成功后改变什么 | 再查 `stock WOOD` | 哪部分状态留了下来 |
+|---|---|---|
+| 在默认内存模式下保留同一应用，发起下一次请求 | `STOCK WOOD 0` | 内存中的命令列表仍在 |
+| 关闭容器，以默认内存模式重新启动 | `404 NOT_FOUND` | 新存储的命令列表为空 |
+| 关闭文件模式的容器，用普通 Java 应用重新打开同一文件 | `STOCK WOOD 0` | 文件保留了命令，旧容器已释放写锁 |
+
+在 `BootContractTest` 里对照 `defaultMemoryDoesNotSurviveASecondContext` 和 `oneApplicationBeanOwnsFileLockUntilContextCloses`。后一个测试让第二个写者在容器关闭前后各试一次。第一次拿不到写锁，连应用都无法建好。第二次成功取得锁，才有机会回放命令、查询库存。
+
 ## 运行与失败实验
 
 根目录构建后可以在两个新服务上分别运行同一HTTP检查器。每次Golden验证都需新启动的空内存工厂，不在已经初始化的服务上重复添加ID：
@@ -115,7 +133,7 @@ java -jar target/factoryos-0.1.0-web.jar --server.port=8081 --factoryos.store=fi
 
 ## 练习与参考
 
-[EXERCISES.md](EXERCISES.md) 要求追踪Bean到普通对象的责任链、预测错误配置、比较两个JAR以及辨认框架默认行为的协议风险。[SOLUTIONS.md](SOLUTIONS.md) 给出源码依据，区分容器外规则证据与实际HTTP结果。
+[练习](EXERCISES.md)要求追踪应用与存储的装配关系、预测配置错误、比较两个 JAR，并辨认框架默认行为可能引起的协议变化。最后用两次请求定位物料消失的原因。[参考解析](SOLUTIONS.md)给出源码依据，区分普通对象的规则测试和实际 HTTP 请求能证明的行为。
 
 本课新增容器与自动配置约定。普通对象仍能在没有Context的JUnit中运行；但“对象可独立测试”并不证明Controller、Bean配置或打包必然正确，这些边界必须另有对应测试。
 

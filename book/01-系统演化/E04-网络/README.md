@@ -1,6 +1,8 @@
 # E04：从HTTP客户端进入同一个工厂
 
-阶段：E04。前置：[E03 持久化](../E03-持久化/README.md)。代码引用：`era-04`，真实发布前为待验收工作区；发布后运行 `git rev-parse --verify 'era-04^{commit}'` 核对。入口是 `factoryos.http.ServletServer`，仍需JDK21与固定Maven Wrapper。网络演示只使用回环地址和合成数据。
+两个请求都没能完成生产。一个传来了损坏的 JSON，另一个引用了不存在的生产单。客户端怎么知道该改哪里？
+
+[版本 era-04](https://github.com/NormanShip/FactoryOS/tree/era-04) · [CommandServlet.java](https://github.com/NormanShip/FactoryOS/blob/era-04/src/main/java/factoryos/http/CommandServlet.java#L34-L46) · [HTTP 测试](https://github.com/NormanShip/FactoryOS/blob/era-04/src/test/java/factoryos/http/ServletContractTest.java) · [对比 E03 → E04](https://github.com/NormanShip/FactoryOS/compare/era-03...era-04)
 
 ## 当前世界与新需求
 

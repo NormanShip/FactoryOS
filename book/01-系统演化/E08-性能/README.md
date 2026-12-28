@@ -1,6 +1,8 @@
 # E08：先测历史页，保留真正有收益的变化
 
-阶段：E08。前置：[E07 可靠性](../E07-可靠性/README.md)。代码引用：`era-08`；发布前按明确pending工作区核对，发布后查询真实标签。本课先隔离测量，再实现有界历史读取，没有把一个查询的收益扩写成整个工厂的性能。
+同样取出 100 笔收货记录，为什么数据库有时要读 96,400 行？把扫描量从 400 行降到 100 行，查询就一定更快吗？
+
+[版本 era-08](https://github.com/NormanShip/FactoryOS/tree/era-08) · [JdbcHistoryQuery.java](https://github.com/NormanShip/FactoryOS/blob/era-08/src/main/java/factoryos/persistence/JdbcHistoryQuery.java#L37-L85) · [原始测量报告](https://github.com/NormanShip/FactoryOS/blob/era-08/reports/E08/query-measurements.json) · [对比 E07 → E08](https://github.com/NormanShip/FactoryOS/compare/era-07...era-08)
 
 ## 当前世界与新需求
 
@@ -14,16 +16,39 @@
 
 `query-experiment.json`实际运行隔离脚本，`query-measurements.json`保存MySQL8.4.11/JDBC9.4.0/JDK21环境、两表逐字数据、SHA256、SQL/参数、12个case的JSON与ANALYZE执行计划、5轮预热与30轮交错样本。四变体在first、middle、late各精确返回相同100行，360个正式样本全保留。
 
-计时包括executeQuery、ResultSet取回、100条Entry映射与ResultSet关闭；不包括连接、prepare/bind、数据验证/导入、哈希、断言、EXPLAIN或HTTP。p50/p95为nearest rank，以下单位为毫秒、四舍五入到两位，原始纳秒在报告中：
+计时从 `executeQuery` 开始，包括取回数据、映射 100 条 `Entry` 和关闭 `ResultSet`。连接、语句准备、参数绑定、数据验证与导入、哈希计算、断言、执行计划和 HTTP 都不计时。预热结束后，每组采集 30 个正式样本。将耗时从小到大排列，按最近秩法（nearest rank）取第 15 个值为 p50，第 29 个值为 p95。表中将原始纳秒值换算成毫秒后，四舍五入保留两位小数。
 
-| 变体 | first p50/p95 | middle p50/p95 | late p50/p95 |
+| 表上可用的索引与分页方式 | first p50/p95 | middle p50/p95 | late p50/p95 |
 |---|---|---|---|
-| PRIMARY + OFFSET | 0.52 / 2.40 | 12.51 / 17.19 | 22.73 / 34.67 |
-| 复合索引 + OFFSET | 0.71 / 1.06 | 16.75 / 24.82 | 34.51 / 49.65 |
-| PRIMARY + keyset | 0.62 / 1.02 | 0.68 / 1.06 | 0.50 / 0.99 |
-| 复合索引 + keyset | 0.59 / 1.05 | 0.65 / 0.98 | 0.74 / 1.11 |
+| 仅主键，偏移分页（OFFSET） | 0.52 / 2.40 | 12.51 / 17.19 | 22.73 / 34.67 |
+| 另有复合索引，偏移分页 | 0.71 / 1.06 | 16.75 / 24.82 | 34.51 / 49.65 |
+| 仅主键，游标分页（keyset） | 0.62 / 1.02 | 0.68 / 1.07 | 0.50 / 0.99 |
+| 另有复合索引，游标分页 | 0.59 / 1.05 | 0.65 / 0.98 | 0.74 / 1.11 |
 
-late的ANALYZE显示PRIMARY扫描96400行对比keyset范围扫描400行；复合keyset扫描100行但该样本耗时没有更低。真实选择是保留已有PRIMARY、使用keyset，不新增未证明必要的复合索引。这个热数据SQL样本没有证明HTTP端到端倍数、其他硬件结果或stock/业务写入已经加速。
+## 同一页收货记录，为什么会读 96,400 行或 400 行
+
+翻到 `HistoryQueryExperiment.validatedCommands`。头两条命令登记物料，接着每轮依次创建采购单、收货、创建生产单、完工。因此第一笔收货的日志序号是 4，第二笔是 8，第 24,000 笔恰好是 96,000。这个规律只适用于本次实验数据。
+
+`pagePositions` 把 `late` 定在第 24,000 笔收货之后。无论走哪条路径，读者都应拿到序号 96,004 至 96,400 之间的同一批 100 条收货记录。先算一遍要经过哪些记录，再核对执行计划。
+
+| 实际访问路径 | 从哪里开始，走到哪里 | 扫描节点实际输出行数 |
+|---|---|---:|
+| 主键、偏移分页 | 从头按序号读，凑齐 24,100 笔收货，再丢掉前 24,000 笔 | 96,400 |
+| 复合索引、偏移分页 | 只沿收货记录往后走，仍需越过前 24,000 笔 | 24,100 |
+| 主键、游标分页 | 从序号 96,000 之后开始，每读 4 条找到 1 笔收货 | 400 |
+| 复合索引、游标分页 | 同时限定收货种类和序号下界，直接取后续 100 笔 | 100 |
+
+游标省掉了反复走过前面各页的工作。复合索引 `(command_kind, sequence_number)` 还能跳过其他动作。两者节省的是不同的工作，所以可以先改变翻页方式，再决定是否值得多维护一棵索引。
+
+### 对照执行计划
+
+在书站选中「中间页」，展开最后两项的执行计划，找出 `using` 后的索引名。再切到「深页」，把扫描行数换成 p50 耗时。扫描行数最少的方案，耗时也最短吗？阅读纯文本时，可以直接查章首的原始测量报告。
+
+<HistoryComparison />
+
+这里还要查清数据库实际选了什么。在 `era-08` 的 `reports/E08/query-measurements.json` 中，找到 `plans` 里 `variant` 为 `composite-index-keyset` 的三条记录，展开各自的 `explainAnalyzeTree`。同一张建有复合索引的表，`first` 和 `middle` 都显示 `using PRIMARY`，到 `late` 才出现 `using ix_kind_sequence`。只凭耗时表的行名，无法把中间页的耗时差异归功于复合索引。
+
+在确实用上复合索引的 `late` 页，扫描节点输出从 400 行降到了 100 行，取回这一页的中位耗时却从 0.50 毫秒变成了 0.74 毫秒。本章据此保留主键和游标，暂不加索引。现有计时没有把各项开销分开，也没有测量 HTTP 请求或库存回放的总耗时。
 
 ## 本次最小设计
 
@@ -39,6 +64,8 @@ late的ANALYZE显示PRIMARY扫描96400行对比keyset范围扫描400行；复合
 V3读取原command_text，经唯一Java分类器回填command_kind，再改为非空；自身字节码CRC32提供非null Flyway校验，已发布迁移类和包须保持。旧V1/V2、命令文本与事实不改。MySQL DDL不是整段可回滚事务，迁移失败要保留并诊断，不自动删Flyway历史。
 
 history只在Boot显式mysql或reliable-mysql有对应Bean；memory/file返回501 UNSUPPORTED。每个JdbcHistoryQuery实例最多四个读取slot，不排无界队列，也不取得业务写锁；失败或关闭均释放slot/连接。SQL按kind及sequence>after、有序LIMIT(limit+1)取回，查询默认50、最大100，用多一条判断nextAfter。序号以十进制字符串传给浏览器，避免BIGINT丢精度。
+
+注意实验和接口相差一条。实验只取 100 条来比较耗时。若接口在同一批数据上从 `after=96000` 开始取 100 条，还会多读到序号 96,404，用它确认有下一页。交给读者的 `nextAfter` 仍是 `"96400"`，否则下一页就跳过了这笔收货。
 
 ## 沿代码走一遍
 
@@ -136,7 +163,7 @@ Invoke-RestMethod 'http://127.0.0.1:8080/history?kind=PRODUCTION_COMPLETE&after=
 
 ## 练习与参考
 
-[EXERCISES.md](EXERCISES.md)要求复述计时边界、解释更少扫描行却未更快、推导101/100/cursor和迁移责任。[SOLUTIONS.md](SOLUTIONS.md)按实际数据与符号给出依据。检查器和业务回归仍需实际执行，性能表不是默认业务入口。
+[练习](EXERCISES.md)要求从计时范围、执行计划和分页结果解释性能差异，推导游标位置，并核对旧数据迁移。最后一题把收货改成月底集中发生，检验本章的选择在什么条件下值得重做实验。[参考解析](SOLUTIONS.md)给出数据与源码依据。性能实验之外，仍需单独执行接口检查和业务回归。
 
 ## Change Design 与下一步
 

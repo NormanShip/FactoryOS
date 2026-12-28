@@ -1,6 +1,8 @@
 # E10：身份、审计与恢复责任
 
-阶段：E10。前置：[E09 事件](../E09-事件/README.md)。代码引用：`era-10`；发布前使用明确pending工作区。身份、审计、最小权限、真实备份恢复与阅读门已通过；干净Git导出和发布由后续实际记录确认。
+昨天批准采购单的主管今天换了岗位。他用同一个请求键再次提交审批，系统应该先查旧结果，还是先判断他现在能做什么？
+
+[版本 era-10](https://github.com/NormanShip/FactoryOS/tree/era-10) · [AccessPolicy.java](https://github.com/NormanShip/FactoryOS/blob/era-10/src/main/java/factoryos/governance/AccessPolicy.java#L8-L28) · [审计测试](https://github.com/NormanShip/FactoryOS/blob/era-10/src/test/java/factoryos/persistence/GovernedRequestServiceIT.java) · [对比 E09 → E10](https://github.com/NormanShip/FactoryOS/compare/era-09...era-10)
 
 ## 当前世界与新需求
 
@@ -32,6 +34,20 @@ VIEWER只能stock/show及history；OPERATOR加建立、收货、领料、质检�
 认证后当前授权先于原结果复用；key绑定精确actor ID、role与command。同actor重试保留原效果并另增is_retry审计；越权或key冲突审计确认后才返回403/409，不占新业务ledger。audit失败则本次journal、ledger、Outbox与audit共同回滚，HTTP503。401无可信actor不写业务审计，严格JSON拒绝也未进入应用；history只认证不持久访问审计，不能声称记录了所有访问。
 
 governed服务拒绝无Actor与显式LOCAL_TEACHING，在进入数据库前403、不写审计；普通可靠教学构造仍支持local/可信Actor调用。HTTP三token不会产生LOCAL_TEACHING，调用者JSON也不能声明Actor。runtime仅必要SELECT/INSERT与Outbox的UPDATE(delivered_at)，无DDL、DELETE或改事件payload的权限；迁移和备份各用独立账号。
+
+## 昨天批准过，今天还能拿到昨天的成功答复吗
+
+打开章首的审计测试，找到 `currentAuthorizationIsCheckedBeforeReusingAnEarlierManagersResult`。用户 `manager` 以主管身份批准了采购单 `P1`。保持用户 ID、请求键 `APPROVE` 和命令 `purchase approve P1` 全部不变，只把角色从 `MANAGER` 改成 `OPERATOR`，再发一次请求。这个测试直接向应用传入两个身份对象，模拟权限变更。
+
+第二次返回 403。先别据此判断采购单的状态。分别查三张表，会看到三个不同的问题各有答案。
+
+| 要回答的问题 | 应该查哪里 | 这次实验的结果 |
+|---|---|---|
+| 采购单曾经获批吗？ | `command_journal` | 审批命令只有一条，查单仍为 `APPROVED` |
+| 谁持有原来的成功结果？ | `request_result` | 键 `APPROVE` 仍属于原来的 `MANAGER` |
+| 今天谁尝试了审批？ | `request_audit` | 新增一条 `OPERATOR` 的 `FORBIDDEN` 记录，`is_retry` 为假 |
+
+最后一格最容易猜错。调用者确实又发了一次请求，但这次在授权处就被拦住了，程序没有复用旧结果。沿着 `JdbcRequestService.execute` 找到 `authorize` 和 `savedResult` 的调用顺序，再回头读 [E07 的请求键语义](../E07-可靠性/README.md)，就能说清复用答复多了什么前提。
 
 ## 沿代码走一遍
 

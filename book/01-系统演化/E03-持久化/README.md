@@ -1,6 +1,8 @@
 # E03：让工厂事实跨越进程寿命
 
-阶段：E03。前置：[E02 工程化](../E02-工程化/README.md)。代码引用：`era-03`，实际发布前是待验收工作区，发布后以 `git rev-parse --verify 'era-03^{commit}'` 核对。入口是 `factoryos.FactoryOS`。JDK 21、固定 Maven Wrapper 与 JUnit 继续保留；文件示例使用 PowerShell 7，数据库示例另需真实 MySQL 和专用合成测试库。
+工厂算出了完工后的库存，写文件时却失败了。下一次查询应该看到哪一份库存？重启之后呢？
+
+[版本 era-03](https://github.com/NormanShip/FactoryOS/tree/era-03) · [FactoryApplication.java](https://github.com/NormanShip/FactoryOS/blob/era-03/src/main/java/factoryos/FactoryApplication.java#L26-L34) · [存储测试](https://github.com/NormanShip/FactoryOS/blob/era-03/src/test/java/factoryos/persistence/StoreContractTest.java) · [对比 E02 → E03](https://github.com/NormanShip/FactoryOS/compare/era-02...era-03)
 
 ## 当前世界与新需求
 
@@ -76,7 +78,7 @@ pwsh -NoProfile -File run.ps1 -StateFile $demoState -InputFile fixtures/golden-i
 pwsh -NoProfile -File run.ps1 -StateFile $demoState -InputFile book/01-系统演化/E03-持久化/examples/restart-input.txt
 ```
 
-第一次结果与 `fixtures/golden-output.txt` 相同；第二次启动一个新进程，输出见 [restart-output.txt](examples/restart-output.txt)：木板80、货架10、采购已收货、生产已完成。再次输入完整初始化fixture会因重复ID被拒绝，这是保护，不是恢复失败。查询不会新增日志。
+第一次结果与 `fixtures/golden-output.txt` 相同。第二个进程只执行 [四条查询](examples/restart-input.txt)，对照[重启后的输出](examples/restart-output.txt)，应看到木板 80 块、货架 10 件、采购已收货、生产已完成。再次执行初始化命令会因为重复 ID 被拒绝。查询不会新增日志。
 
 用另一个全新临时文件演示损坏：
 

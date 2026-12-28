@@ -1,6 +1,8 @@
 # E09：完工事实与可恢复收件
 
-阶段：E09。前置：[E08 性能](../E08-性能/README.md)。代码引用：`era-09`；发布前按明确pending工作区核对，发布后使用真实标签。本课的收件者是真实本地MySQL台账，业务/数据库与独立进程验证已通过，发布复验以阶段报告为准。
+一笔完工仍在待投递列表里，收件台账却已经有了记录。下一步该重投、补确认，还是重新执行完工？
+
+[版本 era-09](https://github.com/NormanShip/FactoryOS/tree/era-09) · [OutboxDispatcher.java](https://github.com/NormanShip/FactoryOS/blob/era-09/src/main/java/factoryos/events/OutboxDispatcher.java#L27-L48) · [投递测试](https://github.com/NormanShip/FactoryOS/blob/era-09/src/test/java/factoryos/events/OutboxContractIT.java) · [对比 E08 → E09](https://github.com/NormanShip/FactoryOS/compare/era-08...era-09)
 
 ## 当前世界与新需求
 
@@ -67,6 +69,22 @@ public DispatchResult dispatchBatch(int maxBatch) {
 }
 ```
 <!-- /code -->
+
+## 一笔待投递的完工，为什么已经有了收件记录
+
+生产单 `T10` 完工，10 件货架已经入库。派送程序报错退出。值班的人看见 `production_outbox.delivered_at` 仍然为空，准备让车间再报一次完工。先停一下，查一查同一个 `event_id` 在收件台账里留下了什么。
+
+| 派送中断的位置 | 待确认 | 收件行数 | 排除故障后，用原事件重投一笔 |
+|---|---:|---:|---|
+| 收件写入失败 | 1 | 0 | 首次写入，得到 `RECORDED`，再确认 |
+| 收件已提交，确认更新失败 | 1 | 1 | 核对内容相同，得到 `ALREADY_RECORDED`，再确认 |
+| 台账里已有同号、不同内容的记录 | 1 | 1 | 报错并保留现场，需要调查事件身份 |
+
+第二行和第三行的计数完全一样。试着只保留台账主键，删掉生产单号、物料和件数。此时两次重投碰到的都是主键冲突，程序再也分辨不出该确认哪一笔。这就是 `JdbcCompletionConsumer.accept` 碰到重复键后还要读回整条事实的原因。
+
+用章首的投递测试交叉核对。搜 `acknowledgementFailureLeavesCommittedReceiptAndRetryDeduplicatesBeforeAck`，重投返回 `DispatchResult(1, 0, 1, 1)`。四个数依次表示读到一笔、新增零笔、认出一笔重复、确认一笔。再看 `sameEventIdWithDifferentPayloadIsRefusedAndNeverAcknowledged`，台账里是 `OTHER` 的 11 件货架，派送方拿来的却是 `T10` 的 10 件。此时方法抛出异常，旧记录保留，原事件也仍在待投递列表里。
+
+两条恢复路径都不需要车间重新完工。到 [E12](../E12-分布式实验/README.md)，收件程序搬进另一个进程，派送方甚至可能不知道故障落在前两行中的哪一行。
 
 ## 运行与失败实验
 

@@ -1,6 +1,8 @@
 # E01：库存与单据开始拥有规则
 
-阶段：E01。前置：[E00](../E00-命令行工厂/README.md) 的命令和拒绝契约。代码引用：`era-01`，发布后用 `git rev-parse --verify 'era-01^{commit}'` 核对。CLI入口仍为 `factoryos.FactoryOS`；业务入口是具体的 `PurchaseOrder.receive` 与 `ProductionTask.complete`。软件要求保持JDK21、PowerShell7；黑盒检查使用Python3。
+第二次收货为什么会被拒绝？如果库存只知道自己有多少块木板，谁还记得这张采购单已经收过货？
+
+[版本 era-01](https://github.com/NormanShip/FactoryOS/tree/era-01) · [ProductionTask.java](https://github.com/NormanShip/FactoryOS/blob/era-01/src/factoryos/ProductionTask.java#L30-L42) · [对象测试](https://github.com/NormanShip/FactoryOS/blob/era-01/test/factoryos/ObjectRulesTest.java) · [对比 E00 → E01](https://github.com/NormanShip/FactoryOS/compare/era-00...era-01)
 
 ## 当前世界与新需求
 

@@ -1,6 +1,8 @@
 # E06：让单据决定审批、领料与质检的先后
 
-阶段：E06。前置：[E05 框架](../E05-框架/README.md)。代码引用：`era-06`；发布前按明确待验收工作区核对，发布后用 `git rev-parse --verify 'era-06^{commit}'` 查询真实版本。本课复用现有CLI、Servlet、Boot与存储边界，不新增生产依赖。
+一批货架领了 20 块木板，质检失败后返工。返工要再扣一次料吗？什么时候才允许成品入库？
+
+[版本 era-06](https://github.com/NormanShip/FactoryOS/tree/era-06) · [ProductionTask.java](https://github.com/NormanShip/FactoryOS/blob/era-06/src/main/java/factoryos/ProductionTask.java#L53-L74) · [流程测试](https://github.com/NormanShip/FactoryOS/blob/era-06/src/test/java/factoryos/WorkflowRulesTest.java) · [对比 E05 → E06](https://github.com/NormanShip/FactoryOS/compare/era-05...era-06)
 
 ## 当前世界与新需求
 

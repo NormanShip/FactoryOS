@@ -1,6 +1,8 @@
 # E12：用独立收件进程观察网络失败边界
 
-阶段：E12。前置：[E11 模块化](../E11-模块化/README.md)。代码、真实进程/MySQL实验、统一CI、干净导出与独立阅读均已通过。代码引用`era-12`；完整发布SHA由真实Git发布清单记录。
+派送方没拿到响应。收件进程可能还没写入，也可能已经提交。为什么这两种情况可以用同一个动作恢复？
+
+[版本 era-12](https://github.com/NormanShip/FactoryOS/tree/era-12) · [HttpCompletionSink.java](https://github.com/NormanShip/FactoryOS/blob/era-12/experiments/distributed/src/main/java/factoryos/experiment/distributed/HttpCompletionSink.java#L92-L104) · [故障实验](https://github.com/NormanShip/FactoryOS/blob/era-12/experiments/distributed/src/test/java/factoryos/experiment/distributed/DistributedExperiment.java) · [对比 E11 → E12](https://github.com/NormanShip/FactoryOS/compare/era-11...era-12)
 
 ## 当前世界与新需求
 
@@ -95,6 +97,23 @@ java '-Dfile.encoding=UTF-8' --add-modules jdk.httpserver -cp $receiptClasspath 
 每个场景的日志还核对原journal、任务COMPLETED、原料80和成品10。实验输入/预期由ExperimentDatabase.SEED/EXPECTED给出，PC-100/T-10十条受控动作；lesson保留既有可靠CLI正常fixture作兼容对照，不将两组ID说成逐字相同。三个实际CURRENT_USER也核对；receiver读取journal、UPDATE/DELETE receipt都真实被权限拒绝。
 
 RECEIVED及部分body挂起使用1500ms client deadline，COMMITTED丢响应用8000ms给信号/数据库确认留窗口，再实际杀进程；协调Future另有6秒完成门。日志中的调用耗时包含测试动作和数据库开销，是失败窗口证据，不是吞吐或生产延迟结论。
+
+## 从两次失败中找出真正丢掉的东西
+
+打开 [era-12 的协调器日志](https://github.com/NormanShip/FactoryOS/blob/era-12/reports/E12/distributed/coordinator.log)，搜索下面四条 `FACTS`。前两条和后两条分属两个独立实验。每组第一条记录故障现场，第二条记录重启后的结果。
+
+```text
+FACTS received-but-not-committed receipts=0 pending=1 raw=80 product=10
+FACTS received-timeout-recovered receipts=1 pending=0 raw=80 product=10
+FACTS committed-but-response-lost receipts=1 pending=1 raw=80 product=10
+FACTS commit-loss-recovered receipts=1 pending=0 raw=80 product=10
+```
+
+先遮住 `receipts` 一列。两次故障都剩一条待投递记录，库存都是 80 块木板和 10 件货架。仅凭派送方没拿到确认，无法判断是否需要新增收件记录。再露出这一列，第一组从 0 变成 1，第二组始终是 1。
+
+两次恢复都重投原事件。第一组由收件者首次写入，返回 `RECORDED`。第二组由收件者核对旧记录，返回 `ALREADY_RECORDED`。派送方只在拿到与原事件匹配的确认后更新 Outbox。若换成一个新事件号，第二组就失去了认出原记录的依据。
+
+现在回看 [E09 的本地收件](../E09-事件/README.md)。把网络去掉，仍然可能遇到「台账已写、确认未写」。跨进程后多出来的难题是，哪怕收件操作已经正常返回给服务器，客户端也可能永远听不到那句答复。
 
 ## 练习与参考
 

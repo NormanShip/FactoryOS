@@ -19,8 +19,21 @@
 }
 
 .vp-doc table {
-  display: table;
-  width: 100%;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc th, .vp-doc td {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .vp-doc th, .vp-doc td {
+    min-width: 7em;
+    padding: 6px 10px;
+  }
 }
 
 .factoryos-mermaid {

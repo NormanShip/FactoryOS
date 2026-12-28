@@ -1,4 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
+import { defineAsyncComponent } from 'vue'
 import type { Theme } from 'vitepress'
 import MermaidDiagram from './MermaidDiagram.vue'
 import './custom.css'
@@ -7,5 +8,6 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('MermaidDiagram', MermaidDiagram)
+    app.component('HistoryComparison', defineAsyncComponent(() => import('./HistoryComparison.vue')))
   }
 } satisfies Theme

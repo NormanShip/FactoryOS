@@ -1,6 +1,10 @@
 # E00：一个进程里的采购、库存与生产
 
-阶段：E00。前置：会读 Java 方法、集合和异常。发布代码引用：`era-00`（可通过 `git rev-parse --verify 'era-00^{commit}'` 核对）。运行入口：`factoryos.FactoryOS`。运行需 JDK 21 和 PowerShell 7（`pwsh`）；黑盒验证另需 Python 3，不需 IDE 或服务器。
+仓库还剩 80 块木板，又接到一张要用 81 块的生产单。完工失败后，除了木板数量，还得查什么才能确认工厂没有被改坏？
+
+[版本 era-00](https://github.com/NormanShip/FactoryOS/tree/era-00) · [FactoryOS.java](https://github.com/NormanShip/FactoryOS/blob/era-00/src/factoryos/FactoryOS.java#L172-L191) · [失败样例](https://github.com/NormanShip/FactoryOS/blob/era-00/fixtures/failures-input.txt)
+
+读这章只需了解 Java 方法、集合和异常。运行示例需要 JDK 21 和 PowerShell 7，黑盒检查另需 Python 3。第一次接触历史标签，可以先看[如何导出本章源码](../../00-阅读指南.md)。
 
 ## 当前世界与新需求
 

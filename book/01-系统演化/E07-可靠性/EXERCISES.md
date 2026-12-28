@@ -7,3 +7,24 @@
 5. key SNAPSHOT原先查询0，后来库存变10。同key查询应返回什么？无key查询应返回什么？解释它与缓存TTL的区别。
 6. 分别预测 `Key`与`key`、同key的 `stock WOOD`与 `stock  WOOD`、同key的首尾空白、无key重复收货、旧file模式带key和重复HTTP Header。写对应实际符号。
 7. commit后网络丢失响应，调用者可以确认业务没有发生吗？说明显式同key确认机制、未提供key的限制，以及哪些故障证据当前还需要真正执行。
+
+## 两次成功能否拼成一段历史
+
+在 `era-07` 中，用下面八条成功命令作为共同历史。只在内存中回放，无需改动数据库。
+
+```text
+material add WOOD RAW
+material add SHELF PRODUCT
+purchase create P1 WOOD 10
+purchase receive P1
+production create T8 SHELF WOOD 8 1 controlled
+production approve T8
+production create T7 SHELF WOOD 7 1 controlled
+production approve T7
+```
+
+1. 用 `FactoryReplay.restore` 从共同历史分别创建两份工厂。第一份执行 `production issue T8`，第二份执行 `production issue T7`。各自能否成功？
+2. 把两条领料命令按先 T8、后 T7 的顺序追加到共同历史末尾，整体交给 `restore`。交换顺序再试。哪个对象先拒绝领料？调用 `restore` 的人最终看见什么异常？
+3. 只追加第一条成功命令，恢复后把第二条当作新请求执行。与上一步相比，为什么同样的库存不足，这次还能继续查询余额？
+
+[参考解析](SOLUTIONS.md)里有一份可独立运行的 JUnit 测试。先预测两个顺序下各自的剩余库存，再核对断言。
