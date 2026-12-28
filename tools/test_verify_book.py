@@ -95,6 +95,69 @@ class EraPublishingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "Source/document drift"):
             validate_book(self.root, {"E00"})
 
+    def edit_chapter(self, original: str, replacement: str) -> None:
+        name = f"{self.lesson_directory}/README.md"
+        text = (self.root / name).read_text(encoding="utf-8")
+        self.assertIn(original, text)
+        self.write(name, text.replace(original, replacement))
+
+    def test_current_excerpt_must_match_the_tag_even_if_it_matches_main(self) -> None:
+        self.publish()
+        self.write_source(2)
+        self.edit_chapter("return 1;", "return 2;")
+        with self.assertRaisesRegex(ValidationError, "Source/document drift"):
+            validate_book(self.root)
+
+    def test_removing_both_markers_cannot_silently_drop_a_published_excerpt(self) -> None:
+        self.publish()
+        self.edit_chapter("<!-- code: ../../../src/Main.java#behavior -->", "")
+        self.edit_chapter("<!-- /code -->", "")
+        with self.assertRaisesRegex(ValidationError, "Missing published excerpt"):
+            validate_book(self.root)
+
+    def test_current_lesson_metadata_is_checked_against_the_tag(self) -> None:
+        self.publish()
+        self.lesson["reading_order"] = ["src/Main.java#noSuchMethod"]
+        self.write_lesson()
+        with self.assertRaisesRegex(ValidationError, "Missing Java method or region"):
+            validate_book(self.root)
+
+    def test_book_links_use_current_edition_and_fixture_links_use_tag(self) -> None:
+        self.publish()
+        (self.root / "fixtures/input.txt").unlink()
+        self.write("book/appendix.md", "# New appendix\n")
+        self.edit_chapter("# E00", "# E00\n\n[Appendix](../../appendix.md)")
+        self.assertEqual(1, validate_book(self.root).source_blocks)
+        (self.root / "book/appendix.md").unlink()
+        with self.assertRaisesRegex(ValidationError, "Missing path"):
+            validate_book(self.root)
+
+    def test_deleted_chapter_document_is_not_supplied_by_the_tag(self) -> None:
+        self.publish()
+        (self.root / self.lesson_directory / "REVIEW.md").unlink()
+        with self.assertRaisesRegex(ValidationError, "Missing path"):
+            validate_book(self.root)
+
+    def test_standalone_guide_rejects_missing_chapter_link(self) -> None:
+        self.publish()
+        self.write("book/guide.md", "# Guide\n\n[Lost](missing/README.md)\n")
+        with self.assertRaisesRegex(ValidationError, "Missing path"):
+            validate_book(self.root)
+
+    def test_repeated_stage_is_rejected(self) -> None:
+        self.publish()
+        self.write("book/duplicate/lesson.json", json.dumps(self.lesson))
+        with self.assertRaisesRegex(ValidationError, "Duplicate lesson stage"):
+            validate_book(self.root)
+
+    def test_alternate_tag_cannot_replace_the_canonical_release(self) -> None:
+        self.lesson["code_ref"] = "draft"
+        self.write_lesson()
+        self.publish()
+        self.git("tag", "draft")
+        with self.assertRaisesRegex(ValidationError, "Unexpected release tag"):
+            validate_book(self.root)
+
     def test_missing_release_tag_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValidationError, "Git reference check failed"):
             validate_book(self.root)

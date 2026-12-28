@@ -1,4 +1,6 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { copyFile, mkdir } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 
 function eraItem(
   code: string,
@@ -27,6 +29,20 @@ export default defineConfig({
   base: process.env.VITEPRESS_BASE || '/FactoryOS/',
   cleanUrls: false,
   lastUpdated: true,
+
+  // Plain Markdown links to TXT and JSON files aren't bundled by VitePress.
+  async buildEnd({ srcDir, outDir }) {
+    for (const example of [
+      '01-系统演化/E03-持久化/examples/restart-input.txt',
+      '01-系统演化/E03-持久化/examples/restart-output.txt',
+      '01-系统演化/E04-网络/examples/normal-request.json',
+      '01-系统演化/E04-网络/examples/failure-request.json'
+    ]) {
+      const output = join(outDir, example)
+      await mkdir(dirname(output), { recursive: true })
+      await copyFile(join(srcDir, example), output)
+    }
+  },
 
   markdown: {
     lineNumbers: true,

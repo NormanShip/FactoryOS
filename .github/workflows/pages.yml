@@ -23,6 +23,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check release tags and current excerpts before publishing
+        run: |
+          python tools/verify_releases.py
+          python tools/verify_book.py
+
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -36,6 +45,7 @@ jobs:
         run: |
           npm ci
           npm run docs:build
+          python tools/verify_site.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

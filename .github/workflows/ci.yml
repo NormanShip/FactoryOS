@@ -24,7 +24,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
+
+      - name: Cache the Maven repository configured in .mvn/maven.config
+        uses: actions/cache@v4
+        with:
+          path: .tools/m2
+          key: maven-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/maven.config', '.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -43,7 +48,9 @@ jobs:
           ./mvnw -B verify
 
       - name: Verify compile-time module architecture and SQL ownership
-        run: python tools/verify_architecture.py --report target/architecture.json
+        run: |
+          python tools/verify_architecture.py --report target/architecture.json
+          python tools/verify_architecture_mutation.py
 
       - name: Verify end-to-end CLI contracts and controlled workflow
         run: python tools/verify_cli.py --jar target/factoryos-0.1.0.jar --workflow
@@ -58,3 +65,4 @@ jobs:
         run: |
           npm ci
           npm run docs:build
+          python tools/verify_site.py

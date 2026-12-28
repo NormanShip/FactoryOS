@@ -20,4 +20,5 @@
 # VitePress site build & Node dependencies
 /node_modules/
 /book/.vitepress/cache/
+/book/.vitepress/.temp/
 /book/.vitepress/dist/

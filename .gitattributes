@@ -14,6 +14,11 @@
 *.pom text eol=lf
 *.properties text eol=lf
 *.config text eol=lf
+*.yml text eol=lf
+*.ts text eol=lf
+*.mts text eol=lf
+*.vue text eol=lf
+*.css text eol=lf
 .java-version text eol=lf
 mvnw text eol=lf
 mvnw.cmd text eol=crlf

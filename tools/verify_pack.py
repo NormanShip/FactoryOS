@@ -93,14 +93,21 @@ def extract_region(source: Path, region_id: str) -> str:
     return textwrap.dedent("\n".join(lines[starts[0] + 1:ends[0]])).strip("\n")
 
 
+SOURCE_MARKER = re.compile(r"^<!-- code: (.+?)#([A-Za-z0-9_-]+) -->$")
+
+
+def source_markers(prose: list[str]) -> list[str]:
+    return [line for line in prose if SOURCE_MARKER.fullmatch(line)]
+
+
 def validate_snippets(root: Path, document: Path, text: str) -> int:
-    start_pattern = r"^<!-- code: (.+?)#([A-Za-z0-9_-]+) -->$"
-    active = [line for line in prose_lines(text) if re.fullmatch(start_pattern, line)]
-    end_count = prose_lines(text).count("<!-- /code -->")
+    prose = prose_lines(text)
+    active = source_markers(prose)
+    end_count = prose.count("<!-- /code -->")
     if end_count != len(active):
         raise ValidationError(f"Unpaired source block markers: {document}")
     for marker in active:
-        match = re.fullmatch(start_pattern, marker)
+        match = SOURCE_MARKER.fullmatch(marker)
         assert match is not None
         relative, region_id = match.groups()
         source = contained_path(root, document.parent, relative)
@@ -116,7 +123,10 @@ def validate_snippets(root: Path, document: Path, text: str) -> int:
     return len(active)
 
 
-def validate_markdown(root: Path, document: Path) -> int:
+def validate_markdown(root: Path, document: Path, *, source_root: Path | None = None) -> int:
+    """Read the current edition, resolving historical assets in its source tree."""
+    source_root = source_root or root
+    source_document = source_root / document.relative_to(root)
     text = read_text(document)
     prose = prose_lines(text)
     if sum(line.startswith("# ") for line in prose) != 1:
@@ -128,8 +138,12 @@ def validate_markdown(root: Path, document: Path) -> int:
             continue  # External URLs are citations, not network checks.
         relative = target.split("#", 1)[0]
         if relative:
-            contained_path(root, document.parent, relative)
-    return validate_snippets(root, document, text)
+            target_path = (document.parent / unquote(relative)).resolve()
+            if target_path.is_relative_to(root / "book"):
+                contained_path(root, document.parent, relative)
+            else:
+                contained_path(source_root, source_document.parent, relative)
+    return validate_snippets(source_root, source_document, text)
 
 
 def load_json(path: Path) -> dict:
