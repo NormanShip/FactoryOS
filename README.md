@@ -33,6 +33,8 @@
 - **成品仓满了，完工失败要退料吗？** 在 [库存模块边界实战](book/02-架构思考与附录/05-库存模块边界实战.md) 中对照两种流程，沿三次真实提交追踪库存写入权的变化。[在线预测库存](https://normanship.github.io/FactoryOS/02-架构思考与附录/05-库存模块边界实战.html)
 - **仓库还有 10 块，为什么领不出 4 块？** [在线分配两张任务单的库存](https://normanship.github.io/FactoryOS/02-架构思考与附录/06-安全库存与预留.html)，把操作记录复制到 CLI 重放。
 - **只改回复文字也会丢数据吗？** [对照两版命令日志](book/02-架构思考与附录/07-查询与变更.md)，评审展示、持久化和事件通知之间的关系。
+- **调拨和预留都要这批木板，谁先拿到？** [交换两笔请求的顺序](https://normanship.github.io/FactoryOS/02-架构思考与附录/08-多仓库与调拨.html)，检查两仓的余额与承诺。
+- **采购单需要认识调拨单吗？** [探索业务模块依赖图](https://normanship.github.io/FactoryOS/02-架构思考与附录/09-业务模块依赖图.html)，按失败后果评审自动补货方案。
 
 ## 全书演进目录（E00 — E12）
 
@@ -65,6 +67,8 @@
 - [05-库存模块边界实战](book/02-架构思考与附录/05-库存模块边界实战.md)（E12 后的主线演练，含架构决策与代码审查练习）
 - [06-安全库存与预留](book/02-架构思考与附录/06-安全库存与预留.md)（操作推演、旧日志兼容、并发与重试）
 - [07-查询与变更](book/02-架构思考与附录/07-查询与变更.md)（跨版本故障实验和五行架构决策记录）
+- [08-多仓库与调拨](book/02-架构思考与附录/08-多仓库与调拨.md)（单据绑定、跨仓一致性和并发冲突）
+- [09-业务模块依赖图](book/02-架构思考与附录/09-业务模块依赖图.md)（按业务职责核对编译依赖与循环）
 
 ---
 
@@ -87,7 +91,7 @@ java -jar target/factoryos-0.1.0.jar < fixtures/golden-input.txt
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/workflow-input.txt
 
-# 本地检查包括 Java 测试、架构正反例、16 个 CLI 场景、教材、标签及 Python 工具测试
+# 本地检查包括 Java 测试、架构正反例、18 个 CLI 场景、教材、标签及 Python 工具测试
 pwsh -NoProfile -File tools/ci-verify.ps1
 ```
 
