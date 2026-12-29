@@ -110,6 +110,10 @@ public final class ProductionTask {
         status = Status.CANCELLED;
     }
 
+    public WarehouseId warehouse() {
+        return stock.warehouse();
+    }
+
     public String id() {
         return id;
     }

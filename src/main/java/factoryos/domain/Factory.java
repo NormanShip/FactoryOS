@@ -9,41 +9,75 @@ public final class Factory {
     private final Map<String, PurchaseOrder> purchases = new LinkedHashMap<>();
     private final Map<String, ProductionTask> productions = new LinkedHashMap<>();
 
+    public void addWarehouse(WarehouseId warehouse) {
+        stockroom.addWarehouse(warehouse);
+    }
+
+    public void postTransfer(StockTransfer transfer) {
+        stockroom.post(transfer);
+    }
+
+    public StockTransfer transfer(String id) {
+        return stockroom.transfer(id);
+    }
+
+    public long totalOnHand(String code) {
+        return stockroom.totalOnHand(code);
+    }
+
     public void addMaterial(String code, Material.Kind kind) {
         stockroom.addMaterial(code, kind);
     }
 
     public void createPurchase(String id, String code, int pieces) {
+        createPurchase(WarehouseId.MAIN, id, code, pieces);
+    }
+
+    public void createPurchase(WarehouseId warehouse, String id, String code, int pieces) {
         Identifiers.requireValid(id);
         requireNewId(purchases, id);
-        PurchaseOrder purchase = new PurchaseOrder(id, stockroom.forPurchase(code), pieces);
+        PurchaseOrder purchase = new PurchaseOrder(id, stockroom.forPurchase(warehouse, code), pieces);
         purchases.put(id, purchase);
     }
 
     /** 连接受控采购草稿到已管理的原料库存；创建失败不注册单据。 */
     public void createControlledPurchase(String id, String code, int pieces) {
+        createControlledPurchase(WarehouseId.MAIN, id, code, pieces);
+    }
+
+    public void createControlledPurchase(WarehouseId warehouse, String id, String code, int pieces) {
         Identifiers.requireValid(id);
         requireNewId(purchases, id);
-        PurchaseOrder purchase = PurchaseOrder.controlled(id, stockroom.forPurchase(code), pieces);
+        PurchaseOrder purchase = PurchaseOrder.controlled(id, stockroom.forPurchase(warehouse, code), pieces);
         purchases.put(id, purchase);
     }
 
     public void createProduction(
             String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
+        createProduction(WarehouseId.MAIN, id, productCode, rawCode, productPieces, rawPerProduct);
+    }
+
+    public void createProduction(WarehouseId warehouse,
+            String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
         Identifiers.requireValid(id);
         requireNewId(productions, id);
         ProductionTask production = new ProductionTask(
-                id, stockroom.forProduction(productCode, rawCode), productPieces, rawPerProduct);
+                id, stockroom.forProduction(warehouse, productCode, rawCode), productPieces, rawPerProduct);
         productions.put(id, production);
     }
 
     /** 连接受控生产草稿到两份库存；数量与引用先验证，最后注册。 */
     public void createControlledProduction(
             String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
+        createControlledProduction(WarehouseId.MAIN, id, productCode, rawCode, productPieces, rawPerProduct);
+    }
+
+    public void createControlledProduction(WarehouseId warehouse,
+            String id, String productCode, String rawCode, int productPieces, int rawPerProduct) {
         Identifiers.requireValid(id);
         requireNewId(productions, id);
         ProductionTask production = ProductionTask.controlled(
-                id, stockroom.forProduction(productCode, rawCode), productPieces, rawPerProduct);
+                id, stockroom.forProduction(warehouse, productCode, rawCode), productPieces, rawPerProduct);
         productions.put(id, production);
     }
 
@@ -52,11 +86,19 @@ public final class Factory {
     }
 
     public StockPosition stockPosition(String code) {
-        return stockroom.position(code);
+        return stockPosition(WarehouseId.MAIN, code);
+    }
+
+    public StockPosition stockPosition(WarehouseId warehouse, String code) {
+        return stockroom.position(warehouse, code);
     }
 
     public void setSafety(String code, int pieces) {
-        stockroom.setSafety(code, pieces);
+        setSafety(WarehouseId.MAIN, code, pieces);
+    }
+
+    public void setSafety(WarehouseId warehouse, String code, int pieces) {
+        stockroom.setSafety(warehouse, code, pieces);
     }
 
     public PurchaseOrder purchase(String id) {

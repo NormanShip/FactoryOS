@@ -6,8 +6,18 @@ import java.util.Objects;
 public final class ProductionStock {
     private final Inventory product;
     private final Inventory raw;
+    private final WarehouseId warehouse;
 
     public ProductionStock(Inventory product, Inventory raw) {
+        this(WarehouseId.MAIN, product, raw);
+    }
+
+    public WarehouseId warehouse() {
+        return warehouse;
+    }
+
+    ProductionStock(WarehouseId warehouse, Inventory product, Inventory raw) {
+        this.warehouse = Objects.requireNonNull(warehouse, "warehouse");
         this.product = Objects.requireNonNull(product, "product");
         this.raw = Objects.requireNonNull(raw, "raw");
         product.material().requireKind(Material.Kind.PRODUCT);

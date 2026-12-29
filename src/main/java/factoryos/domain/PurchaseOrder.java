@@ -53,6 +53,10 @@ public final class PurchaseOrder {
         status = Status.CANCELLED;
     }
 
+    public WarehouseId warehouse() {
+        return receipt.warehouse();
+    }
+
     public String id() {
         return id;
     }
