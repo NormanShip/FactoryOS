@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命令工作单 · FactoryOS</title>
+  <link rel="stylesheet" href="./paper.css">
+</head>
+<body>
+<main>
+  <header><strong>FactoryOS</strong><span>01　命令工作单</span></header>
+  <h1>从一批木板到一批货架</h1>
+  <p>修改采购量或用料，导出一份可以交给工厂 CLI 的工作单。每次实验从空工厂开始。</p>
+  <form>
+    <label>采购木板<input name="buy" type="number" value="100" required min="1" max="2147483647"></label>
+    <label>生产货架<input name="make" type="number" value="10" required min="1" max="2147483647"></label>
+    <label>每件用料<input name="cost" type="number" value="2" required min="1" max="2147483647"></label>
+  </form>
+  <pre aria-label="命令预览"></pre>
+  <a class="action" download="factory.txt">下载工作单</a>
+  <p>先预测库存，再运行下面的命令核对。试试把生产量改成 51 件，观察哪一步会失败。</p>
+  <pre>java -jar target/factoryos-0.1.0.jar &lt; factory.txt</pre>
+</main>
+<script type="module" src="./worksheet.js"></script>
+</body>
+</html>
