@@ -31,6 +31,7 @@
 - **少扫 300 行，查询为什么反而更慢？** 在 [E08 在线对照图](https://normanship.github.io/FactoryOS/01-系统演化/E08-性能/README.html#对照执行计划) 切换页码、扫描行数和耗时，展开 MySQL 实际选择的索引。
 - **收件方没回话，应该再生产一次吗？** 先查 [E09 收件台账](book/01-系统演化/E09-事件/README.md)，再对照 [E12 进程日志](book/01-系统演化/E12-分布式实验/README.md)，区分提交前超时和提交后丢响应。
 - **成品仓满了，完工失败要退料吗？** 在 [库存模块边界实战](book/02-架构思考与附录/05-库存模块边界实战.md) 中对照两种流程，沿三次真实提交追踪库存写入权的变化。[在线预测库存](https://normanship.github.io/FactoryOS/02-架构思考与附录/05-库存模块边界实战.html)
+- **仓库还有 10 块，为什么领不出 4 块？** [在线分配两张任务单的库存](https://normanship.github.io/FactoryOS/02-架构思考与附录/06-安全库存与预留.html)，把操作记录复制到 CLI 重放。
 
 ## 全书演进目录（E00 — E12）
 
@@ -61,6 +62,7 @@
 - [03-版本演进与验证基线](book/02-架构思考与附录/03-版本演进与验证基线.md)
 - [04-治理与隔离实验运维指南](book/02-架构思考与附录/04-治理与隔离实验运维.md)
 - [05-库存模块边界实战](book/02-架构思考与附录/05-库存模块边界实战.md)（E12 后的主线演练，含架构决策与代码审查练习）
+- [06-安全库存与预留](book/02-架构思考与附录/06-安全库存与预留.md)（操作推演、旧日志兼容、并发与重试）
 
 ---
 
@@ -83,7 +85,7 @@ java -jar target/factoryos-0.1.0.jar < fixtures/golden-input.txt
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/golden-input.txt
 pwsh -NoProfile -File run.ps1 -InputFile fixtures/workflow-input.txt
 
-# 本地检查包括 Java 测试、架构正反例、14 个 CLI 场景、教材、标签及 Python 工具测试
+# 本地检查包括 Java 测试、架构正反例、16 个 CLI 场景、教材、标签及 Python 工具测试
 pwsh -NoProfile -File tools/ci-verify.ps1
 ```
 
