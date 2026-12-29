@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>单步命令 · FactoryOS</title>
+  <link rel="stylesheet" href="./paper.css">
+</head>
+<body>
+<main>
+  <header><strong>FactoryOS</strong><span>02　单步命令</span></header>
+  <h1>一条命令，一次确认</h1>
+  <p>将<a href="./worksheet.html">工作单</a>中的命令逐条交给教学服务。保存成功的业务操作会改变工厂数据。此页用于本地非治理模式。</p>
+  <form>
+    <label>工厂命令<input name="line" value="stock WOOD-BOARD" maxlength="512" required autocomplete="off" spellcheck="false"></label>
+    <button type="submit">执行命令</button>
+  </form>
+  <pre role="status">等待提交</pre>
+  <p>如果连接中断，可能已经写入。请查询单据状态后再决定是否重试。</p>
+</main>
+<script type="module" src="./terminal.js"></script>
+</body>
+</html>
