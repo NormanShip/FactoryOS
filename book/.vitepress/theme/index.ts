@@ -8,6 +8,7 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('MermaidDiagram', MermaidDiagram)
+    app.component('InventoryLab', defineAsyncComponent(() => import('./InventoryLab.vue')))
     app.component('HistoryComparison', defineAsyncComponent(() => import('./HistoryComparison.vue')))
   }
 } satisfies Theme

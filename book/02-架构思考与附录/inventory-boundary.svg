@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 358" role="img" aria-labelledby="title desc">
+  <title id="title">四种库存请求与余额变化</title>
+  <desc id="desc">采购收货增加原料。简化完工同时扣原料、加成品。受控领料只扣原料，受控完工只加成品。每行是一次成功的请求。</desc>
+  <style>
+    text { font: 18px system-ui, sans-serif; fill: #25334b; text-anchor: middle }
+    .heading { font-weight: 700 }
+    .plus { fill: #05674c; font-weight: 600 }
+    .minus { fill: #a5410c; font-weight: 600 }
+    .same { fill: #657084 }
+  </style>
+  <rect width="548" height="358" rx="16" fill="#f5f7fb"/>
+  <rect x="176" y="12" width="360" height="334" rx="12" fill="white" stroke="#adbdd4"/>
+  <text x="80" y="48" class="heading">谁发起</text>
+  <text x="356" y="48" class="heading">库存模块</text>
+  <g class="labels">
+    <text x="252" y="84">业务动作</text>
+    <text x="384" y="84">原料</text>
+    <text x="480" y="84">成品</text>
+  </g>
+  <path d="M188 97 H524 M188 158 H524 M188 219 H524 M188 280 H524" stroke="#dee6ee"/>
+  <rect x="14" y="103" width="124" height="48" rx="8" fill="#deebfe"/>
+  <rect x="14" y="165" width="124" height="166" rx="8" fill="#deebfe"/>
+  <text x="76" y="134" class="heading">采购单</text>
+  <text x="76" y="255" class="heading">生产任务</text>
+  <defs>
+    <path id="request" d="M138 0 H185 m-6 -6 6 6 -6 6" fill="none" stroke="#3866b1" stroke-width="2"/>
+  </defs>
+  <use href="#request" y="127"/>
+  <use href="#request" y="188"/>
+  <use href="#request" y="249"/>
+  <use href="#request" y="310"/>
+  <text x="252" y="134">采购收货</text>
+  <text x="384" y="134" class="plus">增加</text>
+  <text x="480" y="134" class="same">不变</text>
+  <text x="252" y="195">简化完工</text>
+  <text x="384" y="195" class="minus">扣减</text>
+  <text x="480" y="195" class="plus">增加</text>
+  <text x="252" y="256">受控领料</text>
+  <text x="384" y="256" class="minus">扣减</text>
+  <text x="480" y="256" class="same">不变</text>
+  <text x="252" y="317">受控完工</text>
+  <text x="384" y="317" class="same">不变</text>
+  <text x="480" y="317" class="plus">增加</text>
+</svg>
