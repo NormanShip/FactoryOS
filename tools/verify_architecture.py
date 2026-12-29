@@ -39,6 +39,20 @@ PUBLIC_EVENTS = {
     "factoryos.events.OutboxEvent", "factoryos.events.ReceiptResult", "factoryos.events.DispatchResult",
     "factoryos.events.CompletionSink",
 }
+# Within domain, only Factory wires both stock capabilities. New callers need an explicit decision.
+STOCK_CLIENTS = {
+    "factoryos.domain.Stockroom": {"factoryos.domain.Factory"},
+    "factoryos.domain.Inventory": {
+        "factoryos.domain.Stockroom", "factoryos.domain.PurchaseReceipt", "factoryos.domain.ProductionStock",
+    },
+    "factoryos.domain.PurchaseReceipt": {
+        "factoryos.domain.Stockroom", "factoryos.domain.Factory", "factoryos.domain.PurchaseOrder",
+    },
+    "factoryos.domain.ProductionStock": {
+        "factoryos.domain.Stockroom", "factoryos.domain.Factory", "factoryos.domain.ProductionTask",
+    },
+}
+DOCUMENTS = {"factoryos.domain.PurchaseOrder", "factoryos.domain.ProductionTask"}
 ALLOWED_MODULES: dict[str, set[str]] = {
     "domain": {"domain"},
     "application": {"application", "domain", "governance", "history"},
@@ -114,6 +128,13 @@ def dependency_violations(edges: list[Dependency]) -> list[Violation]:
         source, target = top_class(edge.source), top_class(edge.target)
         module = module_of(source)
         if target.startswith(PROJECT):
+            if source != target:
+                if target in STOCK_CLIENTS and source not in STOCK_CLIENTS[target]:
+                    violations.append(Violation("INVENTORY_BOUNDARY", edge.source, edge.target,
+                                                f"allowed clients: {', '.join(sorted(STOCK_CLIENTS[target]))}"))
+                if target in DOCUMENTS and (source in STOCK_CLIENTS or source in DOCUMENTS):
+                    violations.append(Violation("INVENTORY_BOUNDARY", edge.source, edge.target,
+                                                "stock types and other documents cannot depend on this document"))
             target_module = module_of(target)
             allowed = target_module in ALLOWED_MODULES.get(module, set())
             if source in COMPOSITION_MODULES:
@@ -495,7 +516,7 @@ def main() -> None:
     arguments = parser.parse_args()
     report: dict[str, object] = {"capturedAt": datetime.now(timezone.utc).isoformat(), "mode": "BASELINE" if arguments.baseline else "CURRENT",
                                "verifierSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                               "comparisonMeaning": "old graph is compared with new E11 rules; its failure is not a failed E10 behavioral promise",
+                               "comparisonMeaning": "compiled dependencies are checked against current rules, including inventory ownership",
                                "blindSpots": ["jdeps cannot resolve reflection/string loading or runtime plugins; Class.forName in project source is rejected",
                                               "SQL guard supports current literal/concatenated SQL, not arbitrary Java data flow or a complete SQL grammar",
                                               "one exact snapshot dynamic SELECT is inspected separately; database grants/real behavior tests remain necessary",
@@ -517,8 +538,8 @@ def main() -> None:
         violations.extend(dependency_violations(edges))
         report.update(report_graph(edges, violations))
         if arguments.baseline:
-            report["sourceSql"] = "NOT_RUN: baseline is the preserved E10 compiled graph; source is now changing"
-            report["immutableMigration"] = "NOT_RUN here: original compiled/source fingerprints retained in baseline-inputs.json"
+            report["sourceSql"] = "NOT_RUN: baseline contains only a saved compiled graph"
+            report["immutableMigration"] = "NOT_RUN: baseline lacks original source and class files"
         else:
             found, statements, sources = inspect_sources(arguments.root)
             violations.extend(found)

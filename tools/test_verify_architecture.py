@@ -50,6 +50,39 @@ class CompiledArchitectureTest(unittest.TestCase):
         self.assertTrue(dependency_violations([Dependency(MIGRATION, "factoryos.history.HistoryPage")]))
         self.assertTrue(dependency_violations([Dependency("db.migration.V6__unexpected", "java.lang.Object")]))
 
+    def test_factory_wires_the_two_document_specific_stock_capabilities(self) -> None:
+        domain = "factoryos.domain."
+        self.assertEqual([], dependency_violations([
+            Dependency(domain + source, domain + target) for source, target in (
+                ("Stockroom", "Inventory"), ("Stockroom", "PurchaseReceipt"), ("Stockroom", "ProductionStock"),
+                ("Factory", "Stockroom"), ("Factory", "PurchaseReceipt"), ("Factory", "ProductionStock"),
+                ("Factory", "PurchaseOrder"), ("Factory", "ProductionTask"),
+                ("PurchaseOrder", "PurchaseReceipt"), ("ProductionTask", "ProductionStock"),
+                ("PurchaseReceipt", "Inventory"), ("ProductionStock", "Inventory"),
+                ("Inventory$Entry", "Inventory"), ("ProductionTask", "ProductionTask$Status"),
+                ("PurchaseOrder", "Material"), ("ProductionStock", "Pieces"),
+            )
+        ]))
+
+    def test_stock_access_is_restricted_even_inside_domain(self) -> None:
+        domain = "factoryos.domain."
+        for source, target in (
+            ("PurchaseOrder", "Inventory"), ("ProductionTask", "Inventory"), ("Factory", "Inventory"),
+            ("PurchaseOrder", "Stockroom"), ("ProductionTask", "Stockroom"), ("Stockroom", "PurchaseOrder"),
+            ("PurchaseOrder", "ProductionStock"), ("ProductionTask", "PurchaseReceipt"),
+            ("PurchaseOrder", "ProductionTask"), ("ProductionTask", "PurchaseOrder"),
+            ("Inventory", "PurchaseOrder"), ("ProductionStock", "ProductionTask"),
+            ("PurchaseReceipt", "ProductionTask"), ("PurchaseReceipt", "ProductionStock"),
+            ("FactoryHelper", "Inventory"), ("FactoryHelper", "PurchaseReceipt"),
+            ("PurchaseOrder$Status", "Inventory$Entry"),
+        ):
+            with self.subTest(source=source, target=target):
+                edge = Dependency(domain + source, domain + target)
+                self.assertEqual([("INVENTORY_BOUNDARY", edge.source, edge.target)],
+                                 [(v.rule, v.source, v.target) for v in dependency_violations([edge])])
+        outside = Dependency("factoryos.application.Commands", domain + "ProductionStock")
+        self.assertEqual(["INVENTORY_BOUNDARY"], [v.rule for v in dependency_violations([outside])])
+
     def test_real_business_cycle_survives_nested_class_normalization(self) -> None:
         edges = [Dependency("factoryos.FactoryOS", "factoryos.FactoryApplication"),
                  Dependency("factoryos.FactoryApplication", "factoryos.FactoryReplay"),

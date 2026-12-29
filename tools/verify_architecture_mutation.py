@@ -1,4 +1,4 @@
-"""Compile an isolated real forbidden dependency and require the architecture gate to reject it."""
+"""Compile forbidden dependencies in isolation and require a specific diagnosis for each."""
 from __future__ import annotations
 
 import hashlib
@@ -10,25 +10,37 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = Path("src/main/java/factoryos/domain")
+MUTATIONS = (
+    ("Inventory", "java.sql.Connection", "PURE_RULES"),
+    ("ProductionTask", "factoryos.domain.Inventory", "INVENTORY_BOUNDARY"),
+)
+
+
+def source_hashes() -> dict[str, str]:
+    return {name: hashlib.sha256((ROOT / DOMAIN / f"{name}.java").read_bytes()).hexdigest()
+            for name, _, _ in MUTATIONS}
 
 
 def main() -> None:
-    original = ROOT / "src/main/java/factoryos/domain/Inventory.java"
-    before = hashlib.sha256(original.read_bytes()).hexdigest()
+    before = source_hashes()
     with tempfile.TemporaryDirectory(prefix="factoryos-forbidden-edge-") as directory:
         isolated = Path(directory)
         shutil.copytree(ROOT / "src/main/java", isolated / "src/main/java")
         shutil.copytree(ROOT / "target/classes", isolated / "target/classes")
-        changed = isolated / original.relative_to(ROOT)
-        source = changed.read_text(encoding="utf-8")
-        declaration = "public final class Inventory {"
-        if source.count(declaration) != 1:
-            raise AssertionError("one concrete Inventory class is required")
-        changed.write_text(source.replace(declaration, declaration
-                           + "\n    private final java.sql.Connection forbiddenArchitecture = null;"), encoding="utf-8")
+        changed = []
+        for name, target, _ in MUTATIONS:
+            path = isolated / DOMAIN / f"{name}.java"
+            source = path.read_text(encoding="utf-8")
+            declaration = f"public final class {name} {{"
+            if source.count(declaration) != 1:
+                raise AssertionError(f"one concrete {name} class is required")
+            field = f"\n    private final {target} forbiddenArchitecture = null;"
+            path.write_text(source.replace(declaration, declaration + field), encoding="utf-8")
+            changed.append(str(path))
         classes = isolated / "target/classes"
         compiled = subprocess.run(["javac", "--release", "21", "-encoding", "UTF-8", "-Xlint:all", "-Werror",
-                                   "-cp", str(classes), "-d", str(classes), str(changed)],
+                                   "-cp", str(classes), "-d", str(classes), *changed],
                                   capture_output=True, text=True, encoding="utf-8", timeout=30, check=False)
         if compiled.returncode != 0:
             raise AssertionError("mutation must actually compile: " + compiled.stdout + compiled.stderr)
@@ -37,13 +49,14 @@ def main() -> None:
                                   "--root", str(isolated), "--classes", str(classes), "--report", str(report)],
                                  capture_output=True, text=True, encoding="utf-8", timeout=30, check=False)
         evidence = json.loads(report.read_text(encoding="utf-8"))
-        detected = [entry for entry in evidence["violations"]
-                    if entry["source"] == "factoryos.domain.Inventory" and entry["target"] == "java.sql.Connection"]
-        if checked.returncode != 1 or evidence["status"] != "FAIL" or not detected:
-            raise AssertionError("actual compiled forbidden dependency was not detected: " + checked.stdout + checked.stderr)
-        print("PASS isolated real Java21 compilation; jdeps detected Inventory -> java.sql.Connection; default source unchanged")
-    if hashlib.sha256(original.read_bytes()).hexdigest() != before:
+        detected = {(entry["source"], entry["target"], entry["rule"]) for entry in evidence["violations"]}
+        expected = {(f"factoryos.domain.{name}", target, rule) for name, target, rule in MUTATIONS}
+        if checked.returncode != 1 or evidence["status"] != "FAIL" or detected != expected:
+            raise AssertionError(f"expected {expected}, detected {detected}: " + checked.stdout + checked.stderr)
+    if source_hashes() != before:
         raise AssertionError("default source changed during isolation")
+    for name, target, rule in MUTATIONS:
+        print(f"PASS isolated Java21 compilation; jdeps detected {name} -> {target} ({rule})")
 
 
 if __name__ == "__main__":
