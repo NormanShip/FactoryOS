@@ -25,6 +25,34 @@ final class StoreContractTest {
     Path directory;
 
     @Test
+    void twoReservationsSurviveRestartAndSettleIndependently() {
+        Path journal = directory.resolve("reservations.txt");
+        try (var app = new FactoryApplication(new FileCommandStore(journal))) {
+            for (String command : List.of("material add WOOD RAW", "material add SHELF PRODUCT",
+                    "purchase create P WOOD 10", "purchase receive P",
+                    "production create A SHELF WOOD 6 1 controlled", "production approve A",
+                    "production create B SHELF WOOD 4 1 controlled", "production approve B",
+                    "production reserve A", "production reserve B", "stock safety WOOD 2147483647")) {
+                app.execute(command);
+            }
+        }
+        try (var app = new FactoryApplication(new FileCommandStore(journal))) {
+            assertEquals("STOCK WOOD ON_HAND 10 SAFETY 2147483647 RESERVED 10 FREE 0",
+                    app.execute("stock detail WOOD"));
+            assertEquals("PRODUCTION A SHELF WOOD 6 1 RESERVED", app.execute("production show A"));
+            app.execute("production issue B");
+            assertEquals("STOCK WOOD ON_HAND 6 SAFETY 2147483647 RESERVED 6 FREE 0",
+                    app.execute("stock detail WOOD"));
+            app.execute("production cancel A");
+            app.execute("stock safety WOOD 0");
+        }
+        try (var app = new FactoryApplication(new FileCommandStore(journal))) {
+            assertEquals("STOCK WOOD ON_HAND 6 SAFETY 0 RESERVED 0 FREE 6", app.execute("stock detail WOOD"));
+            assertEquals("PRODUCTION B SHELF WOOD 4 1 ISSUED", app.execute("production show B"));
+        }
+    }
+
+    @Test
     void controlledWorkflowAndRefusalsUseTheSameMemoryJournal() throws IOException {
         try (CommandStore store = new MemoryCommandStore()) {
             assertWorkflowFixture(store, "workflow");

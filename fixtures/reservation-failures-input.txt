@@ -1,0 +1,31 @@
+# 实物 10，安全库存 2。A 预留 6 件，B 的 4 件请求只能等 A 释放后再试。
+material add WOOD RAW
+material add SHELF PRODUCT
+purchase create P WOOD 10
+purchase receive P
+stock safety WOOD 2
+production create A SHELF WOOD 3 2 controlled
+production approve A
+production create B SHELF WOOD 4 1 controlled
+production approve B
+production create C SHELF WOOD 3 1
+production reserve A
+production reserve A
+production reserve B
+production issue B
+production complete C
+production release B
+stock WOOD
+stock detail WOOD
+production show B
+production release A
+production reserve B
+stock detail WOOD
+production issue B
+production issue B
+production release B
+production cancel B
+stock detail WOOD
+production complete C
+stock detail WOOD
+stock SHELF

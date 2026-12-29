@@ -77,7 +77,7 @@ final class WorkflowRulesTest {
             ProductionScenario scenario = productionAt(status);
             if (status == ProductionTask.Status.DRAFT) {
                 scenario.task().approve();
-                assertEquals(new ProductionFacts(100, 0, 7, ProductionTask.Status.APPROVED),
+                assertEquals(new ProductionFacts(100, 0, 7, 0, ProductionTask.Status.APPROVED),
                         facts(scenario));
             } else {
                 rejectProduction(scenario, scenario.task()::approve);
@@ -86,12 +86,33 @@ final class WorkflowRulesTest {
     }
 
     @Test
-    void productionIssueIsAllowedOnlyForApprovalAndDeductsRawExactlyOnce() {
+    void reserveAndReleaseOnlyMoveBetweenApprovedAndReserved() {
         for (ProductionTask.Status status : ProductionTask.Status.values()) {
             ProductionScenario scenario = productionAt(status);
             if (status == ProductionTask.Status.APPROVED) {
+                scenario.task().reserve();
+                assertEquals(new ProductionFacts(100, 0, 7, 20, ProductionTask.Status.RESERVED), facts(scenario));
+            } else {
+                rejectProduction(scenario, scenario.task()::reserve);
+            }
+
+            ProductionScenario other = productionAt(status);
+            if (status == ProductionTask.Status.RESERVED) {
+                other.task().release();
+                assertEquals(new ProductionFacts(100, 0, 7, 0, ProductionTask.Status.APPROVED), facts(other));
+            } else {
+                rejectProduction(other, other.task()::release);
+            }
+        }
+    }
+
+    @Test
+    void productionIssueFromApprovalOrReservationDeductsRawExactlyOnce() {
+        for (ProductionTask.Status status : ProductionTask.Status.values()) {
+            ProductionScenario scenario = productionAt(status);
+            if (status == ProductionTask.Status.APPROVED || status == ProductionTask.Status.RESERVED) {
                 scenario.task().issue();
-                assertEquals(new ProductionFacts(80, 0, 7, ProductionTask.Status.ISSUED),
+                assertEquals(new ProductionFacts(80, 0, 7, 0, ProductionTask.Status.ISSUED),
                         facts(scenario));
             } else {
                 rejectProduction(scenario, scenario.task()::issue);
@@ -108,7 +129,7 @@ final class WorkflowRulesTest {
                     scenario.task().recordQuality(result);
                     ProductionTask.Status expected = result == ProductionTask.QualityResult.PASS
                             ? ProductionTask.Status.QUALITY_PASSED : ProductionTask.Status.QUALITY_FAILED;
-                    assertEquals(new ProductionFacts(80, 0, 7, expected), facts(scenario));
+                    assertEquals(new ProductionFacts(80, 0, 7, 0, expected), facts(scenario));
                 } else {
                     rejectProduction(scenario, () -> scenario.task().recordQuality(result));
                 }
@@ -122,7 +143,7 @@ final class WorkflowRulesTest {
             ProductionScenario scenario = productionAt(status);
             if (status == ProductionTask.Status.QUALITY_FAILED) {
                 scenario.task().rework();
-                assertEquals(new ProductionFacts(80, 0, 7, ProductionTask.Status.ISSUED),
+                assertEquals(new ProductionFacts(80, 0, 7, 0, ProductionTask.Status.ISSUED),
                         facts(scenario));
             } else {
                 rejectProduction(scenario, scenario.task()::rework);
@@ -137,7 +158,7 @@ final class WorkflowRulesTest {
             if (status == ProductionTask.Status.OPEN
                     || status == ProductionTask.Status.QUALITY_PASSED) {
                 scenario.task().complete();
-                assertEquals(new ProductionFacts(80, 10, 7, ProductionTask.Status.COMPLETED),
+                assertEquals(new ProductionFacts(80, 10, 7, 0, ProductionTask.Status.COMPLETED),
                         facts(scenario));
             } else {
                 rejectProduction(scenario, scenario.task()::complete);
@@ -146,12 +167,13 @@ final class WorkflowRulesTest {
     }
 
     @Test
-    void cancellationIsAllowedOnlyForControlledDraftOrApproval() {
+    void cancellationBeforeIssueReleasesAnyReservation() {
         for (ProductionTask.Status status : ProductionTask.Status.values()) {
             ProductionScenario scenario = productionAt(status);
-            if (status == ProductionTask.Status.DRAFT || status == ProductionTask.Status.APPROVED) {
+            if (status == ProductionTask.Status.DRAFT || status == ProductionTask.Status.APPROVED
+                    || status == ProductionTask.Status.RESERVED) {
                 scenario.task().cancel();
-                assertEquals(new ProductionFacts(100, 0, 7, ProductionTask.Status.CANCELLED),
+                assertEquals(new ProductionFacts(100, 0, 7, 0, ProductionTask.Status.CANCELLED),
                         facts(scenario));
             } else {
                 rejectProduction(scenario, scenario.task()::cancel);
@@ -201,11 +223,11 @@ final class WorkflowRulesTest {
         for (int rework = 0; rework < 3; rework++) {
             scenario.task().recordQuality(ProductionTask.QualityResult.FAIL);
             scenario.task().rework();
-            assertEquals(new ProductionFacts(80, 0, 7, ProductionTask.Status.ISSUED), facts(scenario));
+            assertEquals(new ProductionFacts(80, 0, 7, 0, ProductionTask.Status.ISSUED), facts(scenario));
         }
         scenario.task().recordQuality(ProductionTask.QualityResult.PASS);
         scenario.task().complete();
-        assertEquals(new ProductionFacts(80, 10, 7, ProductionTask.Status.COMPLETED), facts(scenario));
+        assertEquals(new ProductionFacts(80, 10, 7, 0, ProductionTask.Status.COMPLETED), facts(scenario));
     }
 
     @Test
@@ -297,6 +319,10 @@ final class WorkflowRulesTest {
         switch (status) {
             case OPEN, DRAFT -> { }
             case APPROVED -> task.approve();
+            case RESERVED -> {
+                task.approve();
+                task.reserve();
+            }
             case CANCELLED -> task.cancel();
             case ISSUED, QUALITY_PASSED, QUALITY_FAILED, COMPLETED -> {
                 task.approve();
@@ -336,7 +362,7 @@ final class WorkflowRulesTest {
 
     private static ProductionFacts facts(ProductionScenario scenario) {
         return new ProductionFacts(scenario.wood().availablePieces(), scenario.shelf().availablePieces(),
-                scenario.other().availablePieces(), scenario.task().status());
+                scenario.other().availablePieces(), scenario.wood().position().reserved(), scenario.task().status());
     }
 
     private static void assertFixture(String inputName, String outputName, int expectedExit) throws IOException {
@@ -367,6 +393,6 @@ final class WorkflowRulesTest {
             ProductionTask task, Inventory wood, Inventory shelf, Inventory other) {
     }
     private record ProductionFacts(
-            int woodPieces, int shelfPieces, int otherPieces, ProductionTask.Status status) {
+            int woodPieces, int shelfPieces, int otherPieces, int reserved, ProductionTask.Status status) {
     }
 }

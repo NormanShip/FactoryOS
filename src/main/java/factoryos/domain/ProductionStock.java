@@ -30,6 +30,18 @@ public final class ProductionStock {
         product.receive(productPieces);
     }
 
+    void reserveRaw(String taskId, int pieces) {
+        raw.reserve(taskId, pieces);
+    }
+
+    void releaseRaw(String taskId) {
+        raw.release(taskId);
+    }
+
+    void issueReservedRaw(String taskId) {
+        raw.issueReserved(taskId);
+    }
+
     public void issueRaw(int pieces) {
         raw.issue(pieces);
     }

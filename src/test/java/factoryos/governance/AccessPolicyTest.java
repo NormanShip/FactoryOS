@@ -17,7 +17,7 @@ final class AccessPolicyTest {
             "production quality T1 PASS", "production rework T1", "production complete T1");
     private static final List<String> MANAGEMENT = List.of("stock safety WOOD 3",
             "purchase approve P1", "purchase cancel P1",
-            "production approve T1", "production cancel T1");
+            "production approve T1", "production reserve T1", "production release T1", "production cancel T1");
     private final AccessPolicy policy = new AccessPolicy();
 
     @Test
@@ -85,7 +85,8 @@ final class AccessPolicyTest {
         for (String command : new String[] {null, "", " ", "x".repeat(513), "stock\nWOOD",
                 "unknown", "stock", "stock WOOD extra", "material remove WOOD RAW",
                 "purchase", "purchase create P1 WOOD 1 bypass", "production explode T1",
-                "production quality T1", "production create T1 SHELF WOOD 1 1 CONTROLLED"}) {
+                "production quality T1", "production reserve", "production release T1 3",
+                "production create T1 SHELF WOOD 1 1 CONTROLLED"}) {
             invalid(() -> policy.authorize(viewer, command));
         }
     }

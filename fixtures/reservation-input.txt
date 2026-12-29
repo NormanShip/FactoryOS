@@ -1,0 +1,23 @@
+# 已预留的 6 件不会因为后来调高下限而消失。取消 B 自动释放 4 件。
+material add WOOD RAW
+material add SHELF PRODUCT
+purchase create P WOOD 10
+purchase receive P
+production create A SHELF WOOD 3 2 controlled
+production approve A
+production create B SHELF WOOD 4 1 controlled
+production approve B
+production reserve A
+production reserve B
+stock detail WOOD
+production release B
+stock detail WOOD
+production reserve B
+production cancel B
+stock safety WOOD 5
+stock detail WOOD
+production issue A
+production quality A PASS
+production complete A
+stock detail WOOD
+stock SHELF

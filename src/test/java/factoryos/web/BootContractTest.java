@@ -70,7 +70,7 @@ final class BootContractTest {
 
     @Test
     void controlledWorkflowAndRefusalsMatchServletAndCli() throws Exception {
-        for (String prefix : List.of("workflow", "workflow-failures")) {
+        for (String prefix : List.of("workflow", "workflow-failures", "reservation", "reservation-failures")) {
             try (ConfigurableApplicationContext context = boot();
                     FactoryApplication manual = new FactoryApplication(new MemoryCommandStore());
                     ServletServer servlet = new ServletServer(manual, 0);

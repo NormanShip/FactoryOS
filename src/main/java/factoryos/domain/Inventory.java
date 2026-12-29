@@ -1,5 +1,7 @@
 package factoryos.domain;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /** 一种物料的进程内余额。只保证单线程局部规则，不提供数据库或并发事务。 */
@@ -7,6 +9,8 @@ public final class Inventory {
     private final Material material;
     private int onHand;
     private int safety;
+    private final Map<String, Integer> reservations = new HashMap<>();
+    private int reserved;
 
     public Inventory(Material material, int initialPieces) {
         this.material = Objects.requireNonNull(material, "material");
@@ -52,6 +56,31 @@ public final class Inventory {
         return material;
     }
 
+    /** 每份预留只属于一个任务。余额检查同时保证累计预留不会超过实物或整数上限。 */
+    void reserve(String taskId, int pieces) {
+        if (reservations.containsKey(taskId)) {
+            throw new FactoryException(FactoryException.Code.STATE_CONFLICT, "already reserved: " + taskId);
+        }
+        requireCanIssue(pieces);
+        reservations.put(taskId, pieces);
+        reserved += pieces;
+    }
+
+    /** 释放不改变实物。领料时只能核销该任务原先承诺的件数。 */
+    int release(String taskId) {
+        Integer pieces = reservations.remove(taskId);
+        if (pieces == null) {
+            throw new FactoryException(FactoryException.Code.STATE_CONFLICT, "no reservation: " + taskId);
+        }
+        reserved -= pieces;
+        return pieces;
+    }
+
+    void issueReserved(String taskId) {
+        // 下限调高只影响新分配，不再用当前可分配量检查已确认的预留。
+        onHand -= release(taskId);
+    }
+
     void setSafety(int pieces) {
         material.requireKind(Material.Kind.RAW);
         if (pieces < 0) {
@@ -61,7 +90,7 @@ public final class Inventory {
     }
 
     StockPosition position() {
-        return new StockPosition(onHand, safety, 0);
+        return new StockPosition(onHand, safety, reserved);
     }
 
     /** 保留旧 API 的实物口径。可供新任务分配的数量见 position().free()。 */

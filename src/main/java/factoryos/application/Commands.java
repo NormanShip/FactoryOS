@@ -132,12 +132,14 @@ public final class Commands {
                 }
                 yield CommandOutcome.withoutEvent("OK production " + id + " " + factory.production(id).status());
             }
-            case "approve", "issue", "rework", "cancel" -> {
+            case "approve", "reserve", "release", "issue", "rework", "cancel" -> {
                 syntax(words, 3, words[1]);
                 String id = identifier(words[2]);
                 ProductionTask production = factory.production(id);
                 switch (words[1]) {
                     case "approve" -> production.approve();
+                    case "reserve" -> production.reserve();
+                    case "release" -> production.release();
                     case "issue" -> production.issue();
                     case "rework" -> production.rework();
                     case "cancel" -> production.cancel();

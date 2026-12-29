@@ -57,7 +57,7 @@ public final class AccessPolicy {
         if (words[0].equals("production")) {
             return switch (words[1]) {
                 case "show" -> exact(words, 3, Permission.READ);
-                case "approve", "cancel" -> exact(words, 3, Permission.MANAGE);
+                case "approve", "cancel", "reserve", "release" -> exact(words, 3, Permission.MANAGE);
                 case "issue", "rework", "complete" -> exact(words, 3, Permission.OPERATE);
                 case "quality" -> exact(words, 4, Permission.OPERATE);
                 case "create" -> creation(words, 7);

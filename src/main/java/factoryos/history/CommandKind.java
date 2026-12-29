@@ -7,7 +7,8 @@ public enum CommandKind {
     MATERIAL_ADD, STOCK_SAFETY,
     PURCHASE_CREATE, PURCHASE_APPROVE, PURCHASE_CANCEL, PURCHASE_RECEIVE,
     PRODUCTION_CREATE, PRODUCTION_APPROVE, PRODUCTION_ISSUE, PRODUCTION_REWORK,
-    PRODUCTION_CANCEL, PRODUCTION_QUALITY, PRODUCTION_COMPLETE;
+    PRODUCTION_CANCEL, PRODUCTION_QUALITY, PRODUCTION_COMPLETE,
+    PRODUCTION_RESERVE, PRODUCTION_RELEASE;
 
     /** 与命令入口一致地识别前两个词；只用于已被入口接受的单行事实。 */
     public static CommandKind fromCommand(String command) {
@@ -28,6 +29,8 @@ public enum CommandKind {
             case "purchase receive" -> PURCHASE_RECEIVE;
             case "production create" -> PRODUCTION_CREATE;
             case "production approve" -> PRODUCTION_APPROVE;
+            case "production reserve" -> PRODUCTION_RESERVE;
+            case "production release" -> PRODUCTION_RELEASE;
             case "production issue" -> PRODUCTION_ISSUE;
             case "production rework" -> PRODUCTION_REWORK;
             case "production cancel" -> PRODUCTION_CANCEL;
