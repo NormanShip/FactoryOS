@@ -10,12 +10,13 @@ import org.junit.jupiter.api.Test;
 
 final class AccessPolicyTest {
     private static final List<String> READS = List.of(
-            "stock WOOD", "purchase show P1", "production show T1");
+            "stock WOOD", "stock detail WOOD", "purchase show P1", "production show T1");
     private static final List<String> OPERATIONS = List.of("material add WOOD RAW",
             "purchase create P1 WOOD 100 controlled", "purchase receive P1",
             "production create T1 SHELF WOOD 10 2 controlled", "production issue T1",
             "production quality T1 PASS", "production rework T1", "production complete T1");
-    private static final List<String> MANAGEMENT = List.of("purchase approve P1", "purchase cancel P1",
+    private static final List<String> MANAGEMENT = List.of("stock safety WOOD 3",
+            "purchase approve P1", "purchase cancel P1",
             "production approve T1", "production cancel T1");
     private final AccessPolicy policy = new AccessPolicy();
 

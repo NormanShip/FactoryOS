@@ -48,7 +48,15 @@ public final class Factory {
     }
 
     public int stockPieces(String code) {
-        return stockroom.stockPieces(code);
+        return stockPosition(code).onHand();
+    }
+
+    public StockPosition stockPosition(String code) {
+        return stockroom.position(code);
+    }
+
+    public void setSafety(String code, int pieces) {
+        stockroom.setSafety(code, pieces);
     }
 
     public PurchaseOrder purchase(String id) {

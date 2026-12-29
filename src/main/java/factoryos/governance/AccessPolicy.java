@@ -30,8 +30,14 @@ public final class AccessPolicy {
 
     /** 只识别当前语法形状，未知动作不能被当作一个获准的新功能。 */
     private static Permission permission(String[] words) {
-        if (words[0].equals("stock") && words.length == 2) {
-            return Permission.READ;
+        if (words[0].equals("stock")) {
+            if (words.length == 2 || (words.length == 3 && words[1].equals("detail"))) {
+                return Permission.READ;
+            }
+            if (words.length == 4 && words[1].equals("safety")) {
+                return Permission.MANAGE;
+            }
+            throw invalid("unknown stock action");
         }
         if (words[0].equals("material") && words.length == 4 && words[1].equals("add")) {
             return Permission.OPERATE;

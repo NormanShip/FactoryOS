@@ -8,6 +8,7 @@ import factoryos.domain.Pieces;
 import factoryos.domain.ProductionCompleted;
 import factoryos.domain.ProductionTask;
 import factoryos.domain.PurchaseOrder;
+import factoryos.domain.StockPosition;
 
 /** 普通Java业务命令解析；不装配存储，不依赖CLI或网络入口。 */
 public final class Commands {
@@ -39,18 +40,32 @@ public final class Commands {
             }
             case "purchase" -> CommandOutcome.withoutEvent(purchaseCommand(words));
             case "production" -> productionCommand(words);
-            case "stock" -> {
-                if (words.length != 2) {
-                    throw invalidInput("expected: stock CODE");
-                }
-                String code = identifier(words[1]);
-                yield CommandOutcome.withoutEvent("STOCK " + code + " " + factory.stockPieces(code));
-            }
+            case "stock" -> CommandOutcome.withoutEvent(stockCommand(words));
             default -> throw invalidInput("unknown command: " + words[0]);
         };
     }
 
     // endregion command-outcome
+
+    private String stockCommand(String[] words) {
+        if (words.length == 2) {
+            String code = identifier(words[1]);
+            return "STOCK " + code + " " + factory.stockPieces(code);
+        }
+        if (words.length == 3 && words[1].equals("detail")) {
+            String code = identifier(words[2]);
+            StockPosition stock = factory.stockPosition(code);
+            return "STOCK " + code + " ON_HAND " + stock.onHand() + " SAFETY " + stock.safety()
+                    + " RESERVED " + stock.reserved() + " FREE " + stock.free();
+        }
+        if (words.length == 4 && words[1].equals("safety")) {
+            String code = identifier(words[2]);
+            int pieces = parsePieces(words[3], 0);
+            factory.setSafety(code, pieces);
+            return "OK stock " + code + " SAFETY " + pieces;
+        }
+        throw invalidInput("expected: stock CODE, stock detail CODE or stock safety CODE PIECES");
+    }
 
     private String purchaseCommand(String[] words) {
         if (words.length < 2) {
@@ -188,13 +203,17 @@ public final class Commands {
     }
 
     private static int positivePieces(String value) {
+        return Pieces.requirePositive(parsePieces(value, 1));
+    }
+
+    private static int parsePieces(String value, int minimum) {
         if (!value.matches("[0-9]+")) {
-            throw invalidInput("pieces must be an integer in 1..2147483647");
+            throw invalidInput("pieces must be an integer in " + minimum + "..2147483647");
         }
         try {
-            return Pieces.requirePositive(Integer.parseInt(value));
+            return Integer.parseInt(value);
         } catch (NumberFormatException invalidNumber) {
-            throw invalidInput("pieces must be an integer in 1..2147483647");
+            throw invalidInput("pieces must be an integer in " + minimum + "..2147483647");
         }
     }
 

@@ -19,7 +19,7 @@ final class HistoryRulesTest {
     void everyCurrentSuccessfulMutationHasOneHistoryKind() {
         FactoryOS factory = new FactoryOS();
         List<String> commands = List.of(
-                "material add WOOD RAW", "material add SHELF PRODUCT",
+                "material add WOOD RAW", "material add SHELF PRODUCT", "stock safety WOOD 3",
                 "purchase create P WOOD 20 controlled", "purchase approve P", "purchase receive P",
                 "purchase create PC WOOD 1 controlled", "purchase cancel PC",
                 "production create T SHELF WOOD 4 1 controlled", "production approve T",
@@ -46,7 +46,7 @@ final class HistoryRulesTest {
 
     @Test
     void readOnlyUnknownAndMultilineInputsCannotBecomeMutationMetadata() {
-        for (String command : List.of("stock WOOD", "purchase show P", "production show T",
+        for (String command : List.of("stock WOOD", "stock detail WOOD", "purchase show P", "production show T",
                 "production release T", "material\nadd WOOD RAW", "purchase", "", "x".repeat(513))) {
             FactoryException refusal = assertThrows(FactoryException.class, () -> CommandKind.fromCommand(command));
             assertEquals(FactoryException.Code.INVALID_INPUT, refusal.code());

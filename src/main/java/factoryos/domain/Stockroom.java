@@ -14,8 +14,12 @@ final class Stockroom {
         }
     }
 
-    int stockPieces(String code) {
-        return inventory(code).availablePieces();
+    void setSafety(String code, int pieces) {
+        inventory(code).setSafety(pieces);
+    }
+
+    StockPosition position(String code) {
+        return inventory(code).position();
     }
 
     PurchaseReceipt forPurchase(String code) {
