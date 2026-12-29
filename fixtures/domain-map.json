@@ -1,0 +1,103 @@
+{
+  "assembly": {
+    "types": [
+      "Factory"
+    ],
+    "uses": {
+      "catalog": [
+        "Material"
+      ],
+      "production": [
+        "ProductionTask"
+      ],
+      "purchasing": [
+        "PurchaseOrder"
+      ],
+      "shared": [
+        "FactoryException",
+        "Identifiers"
+      ],
+      "stock": [
+        "ProductionStock",
+        "PurchaseReceipt",
+        "StockPosition",
+        "StockTransfer",
+        "Stockroom",
+        "WarehouseId"
+      ]
+    }
+  },
+  "purchasing": {
+    "types": [
+      "PurchaseOrder"
+    ],
+    "uses": {
+      "shared": [
+        "FactoryException",
+        "Identifiers",
+        "Pieces"
+      ],
+      "stock": [
+        "PurchaseReceipt",
+        "WarehouseId"
+      ]
+    }
+  },
+  "production": {
+    "types": [
+      "ProductionCompleted",
+      "ProductionTask"
+    ],
+    "uses": {
+      "shared": [
+        "FactoryException",
+        "Identifiers",
+        "Pieces"
+      ],
+      "stock": [
+        "ProductionStock",
+        "WarehouseId"
+      ]
+    }
+  },
+  "stock": {
+    "types": [
+      "Inventory",
+      "ProductionStock",
+      "PurchaseReceipt",
+      "StockPosition",
+      "StockTransfer",
+      "Stockroom",
+      "WarehouseId"
+    ],
+    "uses": {
+      "catalog": [
+        "Material"
+      ],
+      "shared": [
+        "FactoryException",
+        "Identifiers",
+        "Pieces"
+      ]
+    }
+  },
+  "catalog": {
+    "types": [
+      "Material"
+    ],
+    "uses": {
+      "shared": [
+        "FactoryException",
+        "Identifiers"
+      ]
+    }
+  },
+  "shared": {
+    "types": [
+      "FactoryException",
+      "Identifiers",
+      "Pieces"
+    ],
+    "uses": {}
+  }
+}

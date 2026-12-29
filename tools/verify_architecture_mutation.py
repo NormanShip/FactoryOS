@@ -14,8 +14,9 @@ from verify_journal_boundary import verify_journal_boundary
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = Path("src/main/java/factoryos/domain")
 MUTATIONS = (
-    ("Inventory", "java.sql.Connection", "PURE_RULES"),
-    ("ProductionTask", "factoryos.domain.Inventory", "INVENTORY_BOUNDARY"),
+    ("Inventory", "java.sql.Connection", ("PURE_RULES",)),
+    ("ProductionTask", "factoryos.domain.Inventory", ("INVENTORY_BOUNDARY", "BUSINESS_DEPENDENCY")),
+    ("PurchaseOrder", "factoryos.domain.StockTransfer", ("BUSINESS_DEPENDENCY",)),
 )
 
 
@@ -52,13 +53,13 @@ def main() -> None:
                                  capture_output=True, text=True, encoding="utf-8", timeout=30, check=False)
         evidence = json.loads(report.read_text(encoding="utf-8"))
         detected = {(entry["source"], entry["target"], entry["rule"]) for entry in evidence["violations"]}
-        expected = {(f"factoryos.domain.{name}", target, rule) for name, target, rule in MUTATIONS}
+        expected = {(f"factoryos.domain.{name}", target, rule) for name, target, rules in MUTATIONS for rule in rules}
         if checked.returncode != 1 or evidence["status"] != "FAIL" or detected != expected:
             raise AssertionError(f"expected {expected}, detected {detected}: " + checked.stdout + checked.stderr)
     if source_hashes() != before:
         raise AssertionError("default source changed during isolation")
-    for name, target, rule in MUTATIONS:
-        print(f"PASS isolated Java21 compilation; jdeps detected {name} -> {target} ({rule})")
+    for name, target, rules in MUTATIONS:
+        print(f"PASS isolated Java21 compilation; jdeps detected {name} -> {target} ({', '.join(rules)})")
 
 
 if __name__ == "__main__":

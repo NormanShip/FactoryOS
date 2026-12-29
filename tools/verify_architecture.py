@@ -39,6 +39,26 @@ PUBLIC_EVENTS = {
     "factoryos.events.OutboxEvent", "factoryos.events.ReceiptResult", "factoryos.events.DispatchResult",
     "factoryos.events.CompletionSink",
 }
+# Logical business modules share a Java package. Grant cross-module access by target type.
+DOMAIN_PREFIX = "factoryos.domain."
+DOMAIN_MODULES = {
+    "assembly": {"Factory"},
+    "purchasing": {"PurchaseOrder"},
+    "production": {"ProductionTask", "ProductionCompleted"},
+    "stock": {"Stockroom", "Inventory", "WarehouseId", "StockPosition", "StockTransfer",
+              "PurchaseReceipt", "ProductionStock"},
+    "catalog": {"Material"},
+    "shared": {"FactoryException", "Identifiers", "Pieces"},
+}
+DOMAIN_IMPORTS = {
+    "assembly": {"Material", "PurchaseOrder", "ProductionTask", "WarehouseId", "StockPosition", "StockTransfer",
+                 "Stockroom", "PurchaseReceipt", "ProductionStock", "FactoryException", "Identifiers"},
+    "purchasing": {"WarehouseId", "PurchaseReceipt", "FactoryException", "Identifiers", "Pieces"},
+    "production": {"WarehouseId", "ProductionStock", "FactoryException", "Identifiers", "Pieces"},
+    "stock": {"Material", "FactoryException", "Identifiers", "Pieces"},
+    "catalog": {"FactoryException", "Identifiers"},
+    "shared": set(),
+}
 # Within domain, only Factory wires both stock capabilities. New callers need an explicit decision.
 STOCK_CLIENTS = {
     "factoryos.domain.Stockroom": {"factoryos.domain.Factory"},
@@ -207,6 +227,43 @@ def strongly_connected(edges: list[tuple[str, str]]) -> list[list[str]]:
         if node not in indices:
             visit(node)
     return sorted(components)
+
+
+def domain_map(edges: list[Dependency], violations: list[Violation]) -> dict[str, object]:
+    """Group direct cross-module references without interpreting them as runtime calls."""
+    owners = {name: module for module, names in DOMAIN_MODULES.items() for name in names}
+    if len(owners) != sum(map(len, DOMAIN_MODULES.values())) or DOMAIN_MODULES.keys() != DOMAIN_IMPORTS.keys():
+        raise ValueError("domain types need exactly one owner and each module needs an import policy")
+    references = {(top_class(edge.source).removeprefix(DOMAIN_PREFIX),
+                   top_class(edge.target).removeprefix(DOMAIN_PREFIX))
+                  for edge in edges if edge.source.startswith(DOMAIN_PREFIX) and edge.target.startswith(DOMAIN_PREFIX)}
+    declared = {top_class(name).removeprefix(DOMAIN_PREFIX) for edge in edges
+                for name in (edge.source, edge.target) if name.startswith(DOMAIN_PREFIX)}
+    for name in sorted(declared - owners.keys()):
+        violations.append(Violation("BUSINESS_OWNER", DOMAIN_PREFIX + name, "", "domain type has no business owner"))
+    uses: dict[str, dict[str, set[str]]] = {module: {} for module in DOMAIN_MODULES}
+    for source, target in sorted(references):
+        owner, dependency = owners.get(source), owners.get(target)
+        if not owner or not dependency or owner == dependency:
+            continue
+        uses[owner].setdefault(dependency, set()).add(target)
+        if target not in DOMAIN_IMPORTS[owner]:
+            violations.append(Violation("BUSINESS_DEPENDENCY", DOMAIN_PREFIX + source, DOMAIN_PREFIX + target,
+                                        f"{owner} cannot import {target} from {dependency}"))
+    for cycle in strongly_connected([(src, dst) for src in uses for dst in uses[src]]):
+        violations.append(Violation("BUSINESS_CYCLE", cycle[0], " -> ".join(cycle), "business modules form a cycle"))
+    return {module: {"types": sorted(names & declared),
+                     "uses": {key: sorted(types) for key, types in sorted(uses[module].items())}}
+            for module, names in DOMAIN_MODULES.items() if names & declared}
+
+
+def check_domain_map(root: Path, graph: dict[str, object], update: bool, violations: list[Violation]) -> None:
+    path = root / "fixtures/domain-map.json"
+    if update:
+        path.write_text(json.dumps(graph, indent=2) + "\n", encoding="utf-8", newline="\n")
+    elif not path.exists() or json.loads(path.read_text(encoding="utf-8")) != graph:
+        violations.append(Violation("BUSINESS_MAP", "fixtures/domain-map.json", "",
+                                    "review domainModules in the report before --update-domain-map"))
 
 
 def cycles(edges: list[Dependency]) -> tuple[list[list[str]], list[list[str]]]:
@@ -513,8 +570,12 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--report", type=Path, default=ROOT / "target/architecture.json")
     parser.add_argument("--jdeps-input", type=Path)
+    parser.add_argument("--update-domain-map", action="store_true",
+                        help="publish the current passing business module graph for the book")
     parser.add_argument("--baseline", action="store_true", help="inspect saved compiled graph only; source SQL is explicitly NOT_RUN")
     arguments = parser.parse_args()
+    if arguments.baseline and arguments.update_domain_map:
+        parser.error("a historical baseline cannot update the current business map")
     report: dict[str, object] = {"capturedAt": datetime.now(timezone.utc).isoformat(), "mode": "BASELINE" if arguments.baseline else "CURRENT",
                                "verifierSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                                "comparisonMeaning": "compiled dependencies are checked against current rules, including inventory ownership",
@@ -538,6 +599,8 @@ def main() -> None:
             report["command"] = command
         violations.extend(dependency_violations(edges))
         report.update(report_graph(edges, violations))
+        graph = domain_map(edges, violations)
+        report["domainModules"] = graph
         if arguments.baseline:
             report["sourceSql"] = "NOT_RUN: baseline contains only a saved compiled graph"
             report["immutableMigration"] = "NOT_RUN: baseline lacks original source and class files"
@@ -549,6 +612,8 @@ def main() -> None:
             immutable, fingerprints = migration_violations(arguments.root, arguments.classes)
             violations.extend(immutable)
             report["immutableMigration"] = fingerprints
+            if not violations:
+                check_domain_map(arguments.root, graph, arguments.update_domain_map, violations)
     except (OSError, ValueError) as failure:
         violations.append(Violation("VERIFIER_INPUT", "", "", str(failure)))
     report.update(status="FAIL" if violations else ("PARTIAL" if arguments.baseline else "PASS"),

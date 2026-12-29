@@ -1,11 +1,13 @@
 """Negative cases prove the architecture guard rejects dependencies and SQL ownership drift."""
 from __future__ import annotations
 
+from pathlib import Path
+import tempfile
 import unittest
 
 from verify_architecture import (
     CONSUMER, DISPATCHER, HISTORY, MIGRATION, SERVICE, SNAPSHOT, STORE,
-    Dependency, cycles, dependency_violations, parse_jdeps,
+    Dependency, check_domain_map, cycles, dependency_violations, domain_map, parse_jdeps,
     source_sql_violations, sql_violations, strongly_connected, inventory_violations,
 )
 
@@ -86,6 +88,50 @@ class CompiledArchitectureTest(unittest.TestCase):
                                  [(v.rule, v.source, v.target) for v in dependency_violations([edge])])
         outside = Dependency("factoryos.application.Commands", domain + "ProductionStock")
         self.assertEqual(["INVENTORY_BOUNDARY"], [v.rule for v in dependency_violations([outside])])
+
+    def test_business_map_collapses_nested_types_and_lists_actual_cross_module_contracts(self) -> None:
+        prefix = "factoryos.domain."
+        edges = [Dependency(prefix + source, prefix + target) for source, target in (
+            ("PurchaseOrder", "PurchaseOrder$Status"), ("PurchaseOrder", "PurchaseReceipt"),
+            ("PurchaseOrder$Status", "PurchaseReceipt"), ("PurchaseOrder", "WarehouseId"),
+            ("PurchaseReceipt", "Inventory"), ("Inventory", "Material$Kind"))]
+        violations = []
+        graph = domain_map(edges, violations)
+        self.assertEqual([], violations)
+        self.assertEqual({"types": ["PurchaseOrder"], "uses": {"stock": ["PurchaseReceipt", "WarehouseId"]}},
+                         graph["purchasing"])
+        self.assertEqual({"catalog": ["Material"]}, graph["stock"]["uses"])
+        self.assertEqual({}, graph["catalog"]["uses"])
+
+    def test_business_owner_and_cross_module_imports_fail_closed(self) -> None:
+        violations = []
+        domain_map([Dependency("factoryos.domain.PurchaseOrder", "factoryos.domain.StockTransfer"),
+                    Dependency("factoryos.domain.NewDemand", "java.lang.Object"),
+                    Dependency("factoryos.domain.ProductionTask", "factoryos.domain.Factory")], violations)
+        self.assertEqual(["BUSINESS_OWNER", "BUSINESS_DEPENDENCY", "BUSINESS_DEPENDENCY"],
+                         [v.rule for v in violations])
+
+    def test_business_cycle_can_exist_even_when_no_two_classes_form_a_cycle(self) -> None:
+        edges = [Dependency("factoryos.domain.ProductionTask", "factoryos.domain.ProductionStock"),
+                 Dependency("factoryos.domain.Stockroom", "factoryos.domain.ProductionCompleted")]
+        self.assertEqual(([], []), cycles(edges))
+        violations = []
+        domain_map(edges, violations)
+        self.assertEqual(["BUSINESS_DEPENDENCY", "BUSINESS_CYCLE"], [v.rule for v in violations])
+
+    def test_a_stale_book_diagram_requires_an_explicit_refresh(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "fixtures").mkdir()
+            violations = []
+            graph = {"stock": {"types": ["WarehouseId"], "uses": {}}}
+            check_domain_map(root, graph, True, violations)
+            check_domain_map(root, graph, False, violations)
+            self.assertEqual([], violations)
+            check_domain_map(root, {}, False, violations)
+            self.assertEqual(["BUSINESS_MAP"], [v.rule for v in violations])
+            check_domain_map(root, graph, False, violations)
+            self.assertEqual(1, len(violations))
 
     def test_real_business_cycle_survives_nested_class_normalization(self) -> None:
         edges = [Dependency("factoryos.FactoryOS", "factoryos.FactoryApplication"),
