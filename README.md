@@ -32,6 +32,7 @@
 - **收件方没回话，应该再生产一次吗？** 先查 [E09 收件台账](book/01-系统演化/E09-事件/README.md)，再对照 [E12 进程日志](book/01-系统演化/E12-分布式实验/README.md)，区分提交前超时和提交后丢响应。
 - **成品仓满了，完工失败要退料吗？** 在 [库存模块边界实战](book/02-架构思考与附录/05-库存模块边界实战.md) 中对照两种流程，沿三次真实提交追踪库存写入权的变化。[在线预测库存](https://normanship.github.io/FactoryOS/02-架构思考与附录/05-库存模块边界实战.html)
 - **仓库还有 10 块，为什么领不出 4 块？** [在线分配两张任务单的库存](https://normanship.github.io/FactoryOS/02-架构思考与附录/06-安全库存与预留.html)，把操作记录复制到 CLI 重放。
+- **只改回复文字也会丢数据吗？** [对照两版命令日志](book/02-架构思考与附录/07-查询与变更.md)，评审展示、持久化和事件通知之间的关系。
 
 ## 全书演进目录（E00 — E12）
 
@@ -63,6 +64,7 @@
 - [04-治理与隔离实验运维指南](book/02-架构思考与附录/04-治理与隔离实验运维.md)
 - [05-库存模块边界实战](book/02-架构思考与附录/05-库存模块边界实战.md)（E12 后的主线演练，含架构决策与代码审查练习）
 - [06-安全库存与预留](book/02-架构思考与附录/06-安全库存与预留.md)（操作推演、旧日志兼容、并发与重试）
+- [07-查询与变更](book/02-架构思考与附录/07-查询与变更.md)（跨版本故障实验和五行架构决策记录）
 
 ---
 
@@ -87,6 +89,13 @@ pwsh -NoProfile -File run.ps1 -InputFile fixtures/workflow-input.txt
 
 # 本地检查包括 Java 测试、架构正反例、16 个 CLI 场景、教材、标签及 Python 工具测试
 pwsh -NoProfile -File tools/ci-verify.ps1
+```
+
+练习架构决策时，可以先运行下面两个实验。版本对照需要完整 Git 历史，数据库实验需要本机 Docker，将自动创建和停止独立的 MySQL 8.4 测试容器。
+
+```bash
+python3 tools/verify_journal_boundary.py --compare
+python3 tools/verify_stock_mysql.py
 ```
 
 启动本地回环 Web 服务（默认内存存储，支持切换 `file` / `mysql` / `reliable-mysql` / `governed-mysql`）：
@@ -132,7 +141,7 @@ FactoryOS/
 │   ├── index.md                 # 在线书站首页
 │   ├── 00-阅读指南.md           # 序言、阅读方法与历史标签导出指南
 │   ├── 01-系统演化/             # E00 — E12 十三章正文、Change Design、练习、解析与阅读审查
-│   └── 02-架构思考与附录/       # 代码品味、演进全景、验证基线与隔离运维指南
+│   └── 02-架构思考与附录/       # 架构实战、代码品味、演进全景、验证基线与隔离运维指南
 ├── src/
 │   ├── main/java/factoryos/     # 持续演进的唯一主线源码（domain / application / persistence / web 等）
 │   ├── main/resources/          # 应用配置与 Flyway SQL 版本迁移脚本
