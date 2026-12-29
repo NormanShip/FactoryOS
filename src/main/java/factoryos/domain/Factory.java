@@ -3,22 +3,20 @@ package factoryos.domain;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** 工厂拥有对象目录，保证各类ID唯一并将单据连接到已管理库存。 */
+/** 工厂管理单据目录，把每张单据连接到对应的库存操作。 */
 public final class Factory {
-    private final Map<String, Inventory> inventories = new LinkedHashMap<>();
+    private final Stockroom stockroom = new Stockroom();
     private final Map<String, PurchaseOrder> purchases = new LinkedHashMap<>();
     private final Map<String, ProductionTask> productions = new LinkedHashMap<>();
 
     public void addMaterial(String code, Material.Kind kind) {
-        Material material = new Material(code, kind);
-        requireNewId(inventories, code);
-        inventories.put(code, new Inventory(material, 0));
+        stockroom.addMaterial(code, kind);
     }
 
     public void createPurchase(String id, String code, int pieces) {
         Identifiers.requireValid(id);
         requireNewId(purchases, id);
-        PurchaseOrder purchase = new PurchaseOrder(id, inventory(code), pieces);
+        PurchaseOrder purchase = new PurchaseOrder(id, stockroom.forPurchase(code), pieces);
         purchases.put(id, purchase);
     }
 
@@ -26,7 +24,7 @@ public final class Factory {
     public void createControlledPurchase(String id, String code, int pieces) {
         Identifiers.requireValid(id);
         requireNewId(purchases, id);
-        PurchaseOrder purchase = PurchaseOrder.controlled(id, inventory(code), pieces);
+        PurchaseOrder purchase = PurchaseOrder.controlled(id, stockroom.forPurchase(code), pieces);
         purchases.put(id, purchase);
     }
 
@@ -35,7 +33,7 @@ public final class Factory {
         Identifiers.requireValid(id);
         requireNewId(productions, id);
         ProductionTask production = new ProductionTask(
-                id, inventory(productCode), inventory(rawCode), productPieces, rawPerProduct);
+                id, stockroom.forProduction(productCode, rawCode), productPieces, rawPerProduct);
         productions.put(id, production);
     }
 
@@ -45,12 +43,12 @@ public final class Factory {
         Identifiers.requireValid(id);
         requireNewId(productions, id);
         ProductionTask production = ProductionTask.controlled(
-                id, inventory(productCode), inventory(rawCode), productPieces, rawPerProduct);
+                id, stockroom.forProduction(productCode, rawCode), productPieces, rawPerProduct);
         productions.put(id, production);
     }
 
     public int stockPieces(String code) {
-        return inventory(code).availablePieces();
+        return stockroom.stockPieces(code);
     }
 
     public PurchaseOrder purchase(String id) {
@@ -71,16 +69,6 @@ public final class Factory {
                     "production not found: " + id);
         }
         return production;
-    }
-
-    private Inventory inventory(String code) {
-        Identifiers.requireValid(code);
-        Inventory inventory = inventories.get(code);
-        if (inventory == null) {
-            throw new FactoryException(FactoryException.Code.NOT_FOUND,
-                    "material not found: " + code);
-        }
-        return inventory;
     }
 
     private static void requireNewId(Map<String, ?> entries, String id) {

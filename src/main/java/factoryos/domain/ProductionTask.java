@@ -11,8 +11,7 @@ public final class ProductionTask {
     public enum QualityResult { PASS, FAIL }
 
     private final String id;
-    private final Inventory product;
-    private final Inventory raw;
+    private final ProductionStock stock;
     private final int productPieces;
     private final int rawPerProduct;
     private final int requiredRaw;
@@ -20,23 +19,20 @@ public final class ProductionTask {
 
     /** 保留已发布的简化流程：OPEN完工时一次扣料与入成品。 */
     public ProductionTask(
-            String id, Inventory product, Inventory raw, int productPieces, int rawPerProduct) {
-        this(id, product, raw, productPieces, rawPerProduct, Status.OPEN);
+            String id, ProductionStock stock, int productPieces, int rawPerProduct) {
+        this(id, stock, productPieces, rawPerProduct, Status.OPEN);
     }
 
     /** 显式选择审批、领料与质检；创建DRAFT，未领料且未增加成品。 */
     public static ProductionTask controlled(
-            String id, Inventory product, Inventory raw, int productPieces, int rawPerProduct) {
-        return new ProductionTask(id, product, raw, productPieces, rawPerProduct, Status.DRAFT);
+            String id, ProductionStock stock, int productPieces, int rawPerProduct) {
+        return new ProductionTask(id, stock, productPieces, rawPerProduct, Status.DRAFT);
     }
 
-    private ProductionTask(String id, Inventory product, Inventory raw, int productPieces,
+    private ProductionTask(String id, ProductionStock stock, int productPieces,
             int rawPerProduct, Status initialStatus) {
         this.id = Identifiers.requireValid(id);
-        this.product = Objects.requireNonNull(product, "product");
-        this.raw = Objects.requireNonNull(raw, "raw");
-        product.material().requireKind(Material.Kind.PRODUCT);
-        raw.material().requireKind(Material.Kind.RAW);
+        this.stock = Objects.requireNonNull(stock, "stock");
         this.productPieces = Pieces.requirePositive(productPieces);
         this.rawPerProduct = Pieces.requirePositive(rawPerProduct);
         requiredRaw = Pieces.multiply(productPieces, rawPerProduct);
@@ -53,7 +49,7 @@ public final class ProductionTask {
     /** 批准后领取一次全部原料；原料不足时保留APPROVED与所有库存。 */
     public void issue() {
         requireStatus(Status.APPROVED, "issue");
-        raw.issue(requiredRaw);
+        stock.issueRaw(requiredRaw);
         status = Status.ISSUED;
     }
 
@@ -78,15 +74,11 @@ public final class ProductionTask {
     /** 完工一次；简化任务检查双库存，受控任务须通过质检且只入成品。 */
     public void complete() {
         if (status == Status.OPEN) {
-            raw.requireCanIssue(requiredRaw);
-            product.requireCanReceive(productPieces);
-            // 简化流程仍是单线程先查后写；不是并发锁或数据库事务。
-            raw.issue(requiredRaw);
-            product.receive(productPieces);
+            stock.convert(requiredRaw, productPieces);
         } else {
             requireStatus(Status.QUALITY_PASSED, "complete");
             // 领料是此前已经成功的动作；入库失败不伪装成退料。
-            product.receive(productPieces);
+            stock.receiveProduct(productPieces);
         }
         status = Status.COMPLETED;
     }
@@ -105,11 +97,11 @@ public final class ProductionTask {
     }
 
     public String productCode() {
-        return product.material().code();
+        return stock.productCode();
     }
 
     public String rawCode() {
-        return raw.material().code();
+        return stock.rawCode();
     }
 
     public int productPieces() {

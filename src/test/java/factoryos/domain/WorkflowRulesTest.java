@@ -60,7 +60,7 @@ final class WorkflowRulesTest {
     void overflowingReceiptKeepsApprovalAndEveryStock() {
         Inventory wood = new Inventory(new Material("WOOD", Material.Kind.RAW), Integer.MAX_VALUE);
         Inventory other = new Inventory(new Material("METAL", Material.Kind.RAW), 7);
-        PurchaseOrder order = PurchaseOrder.controlled("P", wood, 1);
+        PurchaseOrder order = PurchaseOrder.controlled("P", new PurchaseReceipt(wood), 1);
         order.approve();
         PurchaseScenario scenario = new PurchaseScenario(order, wood, other);
         PurchaseFacts before = facts(scenario);
@@ -164,7 +164,7 @@ final class WorkflowRulesTest {
         Inventory wood = new Inventory(new Material("WOOD", Material.Kind.RAW), 19);
         Inventory shelf = new Inventory(new Material("SHELF", Material.Kind.PRODUCT), 0);
         Inventory other = new Inventory(new Material("METAL", Material.Kind.RAW), 7);
-        ProductionTask task = ProductionTask.controlled("T", shelf, wood, 10, 2);
+        ProductionTask task = ProductionTask.controlled("T", new ProductionStock(shelf, wood), 10, 2);
         task.approve();
         ProductionScenario scenario = new ProductionScenario(task, wood, shelf, other);
         ProductionFacts before = facts(scenario);
@@ -180,7 +180,7 @@ final class WorkflowRulesTest {
         Inventory wood = new Inventory(new Material("WOOD", Material.Kind.RAW), 100);
         Inventory shelf = new Inventory(new Material("SHELF", Material.Kind.PRODUCT), Integer.MAX_VALUE);
         Inventory other = new Inventory(new Material("METAL", Material.Kind.RAW), 7);
-        ProductionTask task = ProductionTask.controlled("T", shelf, wood, 10, 2);
+        ProductionTask task = ProductionTask.controlled("T", new ProductionStock(shelf, wood), 10, 2);
         task.approve();
         task.issue();
         task.recordQuality(ProductionTask.QualityResult.PASS);
@@ -270,8 +270,9 @@ final class WorkflowRulesTest {
     private static PurchaseScenario purchaseAt(PurchaseOrder.Status status) {
         Inventory wood = new Inventory(new Material("WOOD", Material.Kind.RAW), 0);
         Inventory other = new Inventory(new Material("METAL", Material.Kind.RAW), 7);
+        PurchaseReceipt receipt = new PurchaseReceipt(wood);
         PurchaseOrder order = status == PurchaseOrder.Status.OPEN
-                ? new PurchaseOrder("P", wood, 100) : PurchaseOrder.controlled("P", wood, 100);
+                ? new PurchaseOrder("P", receipt, 100) : PurchaseOrder.controlled("P", receipt, 100);
         switch (status) {
             case OPEN, DRAFT -> { }
             case APPROVED -> order.approve();
@@ -289,9 +290,10 @@ final class WorkflowRulesTest {
         Inventory wood = new Inventory(new Material("WOOD", Material.Kind.RAW), 100);
         Inventory shelf = new Inventory(new Material("SHELF", Material.Kind.PRODUCT), 0);
         Inventory other = new Inventory(new Material("METAL", Material.Kind.RAW), 7);
+        ProductionStock stock = new ProductionStock(shelf, wood);
         ProductionTask task = status == ProductionTask.Status.OPEN
-                ? new ProductionTask("T", shelf, wood, 10, 2)
-                : ProductionTask.controlled("T", shelf, wood, 10, 2);
+                ? new ProductionTask("T", stock, 10, 2)
+                : ProductionTask.controlled("T", stock, 10, 2);
         switch (status) {
             case OPEN, DRAFT -> { }
             case APPROVED -> task.approve();

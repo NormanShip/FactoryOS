@@ -7,24 +7,23 @@ public final class PurchaseOrder {
     public enum Status { OPEN, DRAFT, APPROVED, RECEIVED, CANCELLED }
 
     private final String id;
-    private final Inventory target;
+    private final PurchaseReceipt receipt;
     private final int pieces;
     private Status status;
 
     /** 保留已发布的简化流程：OPEN可直接收货。 */
-    public PurchaseOrder(String id, Inventory target, int pieces) {
-        this(id, target, pieces, Status.OPEN);
+    public PurchaseOrder(String id, PurchaseReceipt receipt, int pieces) {
+        this(id, receipt, pieces, Status.OPEN);
     }
 
     /** 显式选择审批流程；创建DRAFT，不增加库存，也不代表已经批准。 */
-    public static PurchaseOrder controlled(String id, Inventory target, int pieces) {
-        return new PurchaseOrder(id, target, pieces, Status.DRAFT);
+    public static PurchaseOrder controlled(String id, PurchaseReceipt receipt, int pieces) {
+        return new PurchaseOrder(id, receipt, pieces, Status.DRAFT);
     }
 
-    private PurchaseOrder(String id, Inventory target, int pieces, Status initialStatus) {
+    private PurchaseOrder(String id, PurchaseReceipt receipt, int pieces, Status initialStatus) {
         this.id = Identifiers.requireValid(id);
-        this.target = Objects.requireNonNull(target, "target");
-        target.material().requireKind(Material.Kind.RAW);
+        this.receipt = Objects.requireNonNull(receipt, "receipt");
         this.pieces = Pieces.requirePositive(pieces);
         status = initialStatus;
     }
@@ -42,7 +41,7 @@ public final class PurchaseOrder {
         if (status != Status.OPEN && status != Status.APPROVED) {
             throw stateConflict("receive");
         }
-        target.receive(pieces);
+        receipt.receive(pieces);
         status = Status.RECEIVED;
     }
 
@@ -59,7 +58,7 @@ public final class PurchaseOrder {
     }
 
     public String materialCode() {
-        return target.material().code();
+        return receipt.materialCode();
     }
 
     public int pieces() {
