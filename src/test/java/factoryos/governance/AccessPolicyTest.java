@@ -66,6 +66,8 @@ final class AccessPolicyTest {
     @Test
     void localTeachingKeepsLegacyCreationAndExistingWorkflow() {
         Actor local = Actor.localTeaching();
+        invalid(() -> policy.authorize(local, "stock WOOD\nstock WOOD"));
+        assertDoesNotThrow(() -> policy.authorize(local, "purchase receive P at EAST"));
         assertDoesNotThrow(() -> policy.authorize(local, "unknown legacy command"));
         assertDoesNotThrow(() -> policy.authorize(local, "purchase create P1 WOOD 100"));
         assertDoesNotThrow(() -> policy.authorize(local, "production create T1 SHELF WOOD 10 2"));

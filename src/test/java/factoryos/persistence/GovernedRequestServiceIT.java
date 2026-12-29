@@ -68,6 +68,28 @@ final class GovernedRequestServiceIT {
     }
 
     @Test
+    void managerTransfersWhileScopedCreationStillRequiresApprovalAndDenialsAreAudited() throws SQLException {
+        try (var service = JdbcRequestService.governed(settings)) {
+            service.execute(OPERATOR, "RAW", "material add WOOD RAW");
+            service.execute(MANAGER, "EAST", "warehouse add EAST");
+            assertThrows(AccessException.class, () ->
+                    service.execute(MANAGER, "BYPASS", "purchase create P WOOD 8 at EAST"));
+            service.execute(OPERATOR, "BUY", "purchase create P WOOD 8 controlled at EAST");
+            service.execute(MANAGER, "APPROVE", "purchase approve P");
+            service.execute(OPERATOR, "RECEIVE", "purchase receive P");
+            String transfer = "transfer post M WOOD EAST MAIN 4";
+            assertThrows(AccessException.class, () -> service.execute(OPERATOR, "DENIED", transfer));
+            assertEquals("OK transfer M POSTED", service.execute(MANAGER, "MOVE", transfer));
+            assertEquals("TRANSFER M WOOD EAST MAIN 4 POSTED", service.execute(VIEWER, "SHOW", "transfer show M"));
+            assertEquals("STOCK WOOD 4 AT EAST", service.execute(VIEWER, "LOCAL", "stock WOOD at EAST"));
+            assertEquals("STOCK WOOD TOTAL 8", service.execute(VIEWER, "TOTAL", "stock total WOOD"));
+        }
+        assertEquals(6, count(settings, "SELECT COUNT(*) FROM command_journal"));
+        assertEquals(2, count(settings, "SELECT COUNT(*) FROM request_audit WHERE outcome_code='FORBIDDEN'"));
+        assertEquals(1, count(settings, "SELECT COUNT(*) FROM command_journal WHERE command_kind='TRANSFER_POST'"));
+    }
+
+    @Test
     void successfulRetryAfterRestartAppendsAuditWithoutRepeatingBusiness() throws SQLException {
         try (JdbcRequestService service = JdbcRequestService.governed(settings)) {
             assertEquals("OK material WOOD RAW", service.execute(MANAGER, "ADD", "material add WOOD RAW"));

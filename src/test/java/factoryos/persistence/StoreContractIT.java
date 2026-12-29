@@ -76,8 +76,9 @@ final class StoreContractIT {
     }
 
     @Test
-    void stockReservationsReplayThroughTheSingleWriterJournal() throws IOException, SQLException {
-        for (String fixture : List.of("reservation", "reservation-failures")) {
+    void reservationsAndTransfersReplayThroughTheSingleWriterJournal() throws IOException, SQLException {
+        for (String fixture : List.of("reservation", "reservation-failures",
+                "warehouse", "warehouse-failures")) {
             clearTestJournal();
             try (CommandStore store = new JdbcCommandStore(settings)) {
                 StoreContractTest.assertWorkflowFixture(store, fixture);

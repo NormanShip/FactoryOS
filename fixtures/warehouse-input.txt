@@ -1,0 +1,36 @@
+# 在途时间为零。主仓已有的预留不能调走，东仓收到的原料用于本地生产。
+material add WOOD RAW
+material add SHELF PRODUCT
+purchase create P WOOD 10
+purchase receive P
+stock safety WOOD 2
+production create A SHELF WOOD 3 2 controlled
+production approve A
+production reserve A
+warehouse add EAST
+stock detail WOOD at EAST
+transfer post M WOOD MAIN EAST 2
+transfer show M
+stock detail WOOD
+stock detail WOOD at EAST
+stock total WOOD
+purchase create Q WOOD 5 controlled at EAST
+purchase approve Q
+purchase receive Q
+purchase show Q
+stock safety WOOD 1 at EAST
+production create B SHELF WOOD 2 3 controlled at EAST
+production approve B
+production reserve B
+stock detail WOOD at EAST
+production issue B
+production quality B PASS
+production complete B
+production show B
+stock detail WOOD at EAST
+stock SHELF at EAST
+stock SHELF
+transfer post N SHELF EAST MAIN 1
+stock SHELF at MAIN
+stock total SHELF
+stock detail WOOD at MAIN

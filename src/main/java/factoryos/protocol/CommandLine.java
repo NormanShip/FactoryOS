@@ -6,11 +6,15 @@ import java.util.Arrays;
 
 /** 执行与授权共用同一套建单语法。先分离可选仓库，再识别审批流程。 */
 public record CommandLine(String[] words, WarehouseId warehouse) {
-    public static CommandLine parse(String command) {
+    public static void requireSingleLine(String command) {
         if (command == null || command.length() > 512 || command.isBlank()
                 || command.indexOf('\n') >= 0 || command.indexOf('\r') >= 0) {
             throw invalid("command must be a single line of 1..512 characters");
         }
+    }
+
+    public static CommandLine parse(String command) {
+        requireSingleLine(command);
         String[] words = command.strip().split("\\s+");
         int end = words.length;
         if (end >= 4 && words[end - 2].equals("at")) {

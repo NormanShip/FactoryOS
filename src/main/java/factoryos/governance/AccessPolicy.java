@@ -10,11 +10,12 @@ public final class AccessPolicy {
         if (actor == null) {
             throw invalid("authorization requires an actor");
         }
-        CommandLine line = CommandLine.parse(command);
         if (actor.role() == Role.LOCAL_TEACHING) {
+            // 本地模式在执行阶段确认语法拒绝，可靠入口才能保存拒绝结果供原键重试。
+            CommandLine.requireSingleLine(command);
             return;
         }
-        Permission permission = permission(line);
+        Permission permission = permission(CommandLine.parse(command));
         if (permission == Permission.READ || actor.role() == Role.MANAGER
                 || (permission == Permission.OPERATE && actor.role() == Role.OPERATOR)) {
             return;

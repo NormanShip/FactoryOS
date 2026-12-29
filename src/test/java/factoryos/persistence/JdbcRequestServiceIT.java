@@ -89,6 +89,41 @@ final class JdbcRequestServiceIT {
     }
 
     @Test
+    void transferAndReservationCompeteForTheSameFreePiecesAcrossConnections() throws Exception {
+        var move = new CommandRequest("MOVE", "transfer post M WOOD MAIN EAST 3");
+        var hold = new CommandRequest("HOLD", "production reserve A");
+        List<RequestResult> results;
+        try (var first = new JdbcRequestService(settings); var second = new JdbcRequestService(settings)) {
+            seed(first, "material add WOOD RAW", "material add SHELF PRODUCT", "warehouse add EAST",
+                    "purchase create P WOOD 10", "purchase receive P", "stock safety WOOD 2",
+                    "production create A SHELF WOOD 3 2 controlled", "production approve A");
+            results = concurrent(() -> first.execute(move), () -> second.execute(hold));
+            assertEquals(1, results.stream().filter(r -> r.code() == null).count());
+            assertEquals(1, results.stream().filter(r -> r.code() == FactoryException.Code.INSUFFICIENT_STOCK).count());
+            assertEquals(9, count("SELECT COUNT(*) FROM command_journal"));
+        }
+        try (var restarted = new JdbcRequestService(settings)) {
+            boolean moved = results.getFirst().code() == null;
+            assertEquals(moved ? "STOCK WOOD ON_HAND 7 SAFETY 2 RESERVED 0 FREE 5"
+                    : "STOCK WOOD ON_HAND 10 SAFETY 2 RESERVED 6 FREE 2", restarted.execute("stock detail WOOD"));
+            assertEquals("STOCK WOOD " + (moved ? 3 : 0) + " AT EAST", restarted.execute("stock WOOD at EAST"));
+            assertEquals("STOCK WOOD TOTAL 10", restarted.execute("stock total WOOD"));
+            assertEquals(results.getFirst(), restarted.execute(move));
+            assertEquals(results.getLast(), restarted.execute(hold));
+            if (!moved) {
+                restarted.execute("production release A");
+                assertEquals(results.getFirst(), restarted.execute(move));
+                assertEquals("OK transfer M POSTED", restarted.execute("NEW-MOVE", move.command()));
+            }
+            assertEquals(FactoryException.Code.DUPLICATE_ID,
+                    restarted.execute(new CommandRequest("NEW-KEY", move.command())).code());
+            assertEquals(1, count("SELECT COUNT(*) FROM command_journal WHERE command_kind='TRANSFER_POST'"));
+            assertEquals(0, count("SELECT COUNT(*) FROM production_outbox"));
+            assertEquals("STOCK WOOD 3 AT EAST", restarted.execute("stock WOOD at EAST"));
+        }
+    }
+
+    @Test
     void concurrentReservationsRespectSafetyAndRetriesRememberBothDecisions() throws Exception {
         CommandRequest eight = new CommandRequest("HOLD-8", "production reserve T8");
         CommandRequest seven = new CommandRequest("HOLD-7", "production reserve T7");
@@ -330,9 +365,26 @@ final class JdbcRequestServiceIT {
     }
 
     @Test
+    void localRequestRecordsInvalidWarehouseSuffixAsAReplayableRefusal() throws SQLException {
+        var request = new CommandRequest("BAD-LOCATION", "purchase receive P at EAST");
+        RequestResult original;
+        try (var service = new JdbcRequestService(settings)) {
+            original = service.execute(request);
+            assertEquals(FactoryException.Code.INVALID_INPUT, original.code());
+        }
+        try (var restarted = new JdbcRequestService(settings)) {
+            assertEquals(original, restarted.execute(request));
+        }
+        assertEquals(1, count("SELECT COUNT(*) FROM request_result"));
+        assertEquals(1, count("SELECT COUNT(*) FROM request_audit WHERE is_retry=TRUE"));
+        assertEquals(0, count("SELECT COUNT(*) FROM command_journal"));
+    }
+
+    @Test
     void reliableRequestsPreserveGoldenAndFailureFixturesExactly() throws Exception {
         for (String fixture : List.of("golden", "failures", "workflow", "workflow-failures",
-                "reservation", "reservation-failures")) {
+                "reservation", "reservation-failures",
+                "warehouse", "warehouse-failures")) {
             clearTestData();
             try (JdbcRequestService service = new JdbcRequestService(settings)) {
                 List<String> commands = Files.readString(Path.of("fixtures", fixture + "-input.txt"),

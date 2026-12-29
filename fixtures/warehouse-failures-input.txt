@@ -1,0 +1,37 @@
+# 拒绝不能留下半张调拨单。旧单据固定主仓，东仓不能自动借料。
+warehouse add EAST
+warehouse add MAIN
+material add WOOD RAW
+material add SHELF PRODUCT
+purchase create P WOOD 10
+purchase receive P at EAST
+purchase receive P
+purchase create P WOOD 1 at EAST
+production create B SHELF WOOD 3 1 at EAST
+production complete B
+stock total WOOD
+stock safety WOOD 8
+transfer post M WOOD MAIN EAST 3
+transfer show M
+transfer post M WOOD MAIN WEST 2
+transfer post M WOOD MAIN MAIN 1
+transfer post M WOOD MAIN EAST 0
+stock WOOD
+stock WOOD at EAST
+transfer post M WOOD MAIN EAST 2
+transfer post M WOOD MAIN EAST 2
+transfer show M
+stock detail WOOD
+stock detail WOOD at EAST
+production complete B
+stock total WOOD
+purchase create Q WOOD 2147483645 at EAST
+purchase receive Q
+stock safety WOOD 0
+transfer post X WOOD MAIN EAST 1
+transfer show X
+stock WOOD
+stock total WOOD
+stock total WOOD at EAST
+production issue B at MAIN
+purchase create R WOOD 1 at EAST controlled

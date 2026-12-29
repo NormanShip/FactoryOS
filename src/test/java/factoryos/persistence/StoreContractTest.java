@@ -25,6 +25,34 @@ final class StoreContractTest {
     Path directory;
 
     @Test
+    void warehouseFixturesRestoreBoundDocumentsAndOnlyPostSuccessfulTransfers() throws IOException {
+        for (String prefix : List.of("warehouse", "warehouse-failures")) {
+            try (CommandStore memory = new MemoryCommandStore()) {
+                assertWorkflowFixture(memory, prefix);
+            }
+            Path file = directory.resolve(prefix + ".txt");
+            try (CommandStore store = new FileCommandStore(file)) {
+                assertWorkflowFixture(store, prefix);
+            }
+            byte[] committed = Files.readAllBytes(file);
+            try (var app = new FactoryApplication(new FileCommandStore(file))) {
+                assertEquals("TRANSFER M WOOD MAIN EAST 2 POSTED", app.execute("transfer show M"));
+                assertEquals("STOCK WOOD 8", app.execute("stock WOOD"));
+                if (prefix.equals("warehouse")) {
+                    assertEquals("STOCK WOOD TOTAL 9", app.execute("stock total WOOD"));
+                    assertEquals("PRODUCTION B SHELF WOOD 2 3 COMPLETED AT EAST", app.execute("production show B"));
+                    assertEquals("STOCK WOOD ON_HAND 8 SAFETY 2 RESERVED 6 FREE 0", app.execute("stock detail WOOD"));
+                } else {
+                    assertEquals("STOCK WOOD TOTAL 2147483655", app.execute("stock total WOOD"));
+                    assertEquals(FactoryException.Code.NOT_FOUND,
+                            assertThrows(FactoryException.class, () -> app.execute("transfer show X")).code());
+                }
+            }
+            org.junit.jupiter.api.Assertions.assertArrayEquals(committed, Files.readAllBytes(file));
+        }
+    }
+
+    @Test
     void twoReservationsSurviveRestartAndSettleIndependently() {
         Path journal = directory.resolve("reservations.txt");
         try (var app = new FactoryApplication(new FileCommandStore(journal))) {
