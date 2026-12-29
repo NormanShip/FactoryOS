@@ -10,6 +10,8 @@ export default {
     app.component('MermaidDiagram', MermaidDiagram)
     app.component('InventoryLab', defineAsyncComponent(() => import('./InventoryLab.vue')))
     app.component('ReservationLab', defineAsyncComponent(() => import('./ReservationLab.vue')))
+    app.component('TransferLab', defineAsyncComponent(() => import('./TransferLab.vue')))
+    app.component('BusinessMap', defineAsyncComponent(() => import('./BusinessMap.vue')))
     app.component('HistoryComparison', defineAsyncComponent(() => import('./HistoryComparison.vue')))
   }
 } satisfies Theme
