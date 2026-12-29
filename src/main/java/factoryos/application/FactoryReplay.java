@@ -20,7 +20,7 @@ public final class FactoryReplay {
                 throw new StoreException("journal contains an invalid command line");
             }
             try {
-                if (!restored.execute(command).startsWith("OK ")) {
+                if (restored.executeWithOutcome(command).effect() != CommandOutcome.Effect.MUTATION) {
                     throw new StoreException("journal contains a query");
                 }
             } catch (FactoryException invalidHistory) {

@@ -1,4 +1,4 @@
-"""Compile forbidden dependencies in isolation and require a specific diagnosis for each."""
+"""Check forbidden dependencies and the separation between display text and business history."""
 from __future__ import annotations
 
 import hashlib
@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+from verify_journal_boundary import verify_journal_boundary
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = Path("src/main/java/factoryos/domain")
@@ -61,3 +63,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    verify_journal_boundary()

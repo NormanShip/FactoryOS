@@ -131,11 +131,12 @@ public final class JdbcRequestService implements CommandExecutor {
                             Commands factory = FactoryReplay.restore(loadCommands(connection));
                             Decision decision = decide(factory, request.command());
                             result = decision.result();
-                            if (result.code() == null && result.result().startsWith("OK ")) {
+                            if (decision.change().isPresent()) {
+                                CommandOutcome change = decision.change().orElseThrow();
                                 long sequence = appendCommand(connection, request.command());
-                                if (decision.productionCompleted().isPresent()) {
+                                if (change.productionCompleted().isPresent()) {
                                     appendOutbox(connection, sequence,
-                                            decision.productionCompleted().orElseThrow());
+                                            change.productionCompleted().orElseThrow());
                                 }
                             }
                             saveResult(connection, actor, request, result);
@@ -188,13 +189,14 @@ public final class JdbcRequestService implements CommandExecutor {
     private static Decision decide(Commands factory, String command) {
         try {
             CommandOutcome outcome = factory.executeWithOutcome(command);
-            return new Decision(RequestResult.success(outcome.result()), outcome.productionCompleted());
+            return new Decision(RequestResult.success(outcome.result()),
+                    outcome.effect() == CommandOutcome.Effect.MUTATION ? Optional.of(outcome) : Optional.empty());
         } catch (FactoryException refusal) {
             return new Decision(RequestResult.refusal(refusal), Optional.empty());
         }
     }
 
-    private record Decision(RequestResult result, Optional<ProductionCompleted> productionCompleted) {
+    private record Decision(RequestResult result, Optional<CommandOutcome> change) {
     }
 
     private static void acquireLock(Connection connection) throws SQLException {

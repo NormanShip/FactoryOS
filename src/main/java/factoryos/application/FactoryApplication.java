@@ -27,11 +27,11 @@ public final class FactoryApplication implements CommandExecutor {
     @Override
     public synchronized String execute(String command) {
         Commands candidate = FactoryReplay.restore(store.load());
-        String result = candidate.execute(command);
-        if (result.startsWith("OK ")) {
+        CommandOutcome outcome = candidate.executeWithOutcome(command);
+        if (outcome.effect() == CommandOutcome.Effect.MUTATION) {
             store.append(command.strip());
         }
-        return result;
+        return outcome.result();
     }
     // endregion durable-command
 

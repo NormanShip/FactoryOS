@@ -48,6 +48,16 @@ final class EventValueTest {
     }
 
     @Test
+    void onlyExplicitChangesCanCarryCompletionRegardlessOfDisplayLabel() {
+        assertEquals(CommandOutcome.Effect.QUERY, CommandOutcome.query("OK read").effect());
+        assertEquals(CommandOutcome.Effect.MUTATION, CommandOutcome.mutation("UPDATED").effect());
+        ProductionCompleted completed = new ProductionCompleted("A", "SHELF", 1);
+        assertEquals(CommandOutcome.Effect.MUTATION, CommandOutcome.withCompletion("DONE", completed).effect());
+        invalid(() -> new CommandOutcome("read", Optional.of(completed), CommandOutcome.Effect.QUERY));
+        invalid(() -> new CommandOutcome("read", Optional.empty(), null));
+    }
+
+    @Test
     void dispatchResultCountsCannotBeNegative() {
         DispatchResult empty = new DispatchResult(0, 0, 0, 0);
         assertEquals(0, empty.loaded());

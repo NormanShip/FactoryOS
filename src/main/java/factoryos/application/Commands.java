@@ -36,38 +36,38 @@ public final class Commands {
                     throw invalidInput("material kind must be RAW or PRODUCT");
                 }
                 factory.addMaterial(words[2], kind);
-                yield CommandOutcome.withoutEvent("OK material " + words[2] + " " + kind);
+                yield CommandOutcome.mutation("OK material " + words[2] + " " + kind);
             }
-            case "purchase" -> CommandOutcome.withoutEvent(purchaseCommand(words));
+            case "purchase" -> purchaseCommand(words);
             case "production" -> productionCommand(words);
-            case "stock" -> CommandOutcome.withoutEvent(stockCommand(words));
+            case "stock" -> stockCommand(words);
             default -> throw invalidInput("unknown command: " + words[0]);
         };
     }
 
     // endregion command-outcome
 
-    private String stockCommand(String[] words) {
+    private CommandOutcome stockCommand(String[] words) {
         if (words.length == 2) {
             String code = identifier(words[1]);
-            return "STOCK " + code + " " + factory.stockPieces(code);
+            return CommandOutcome.query("STOCK " + code + " " + factory.stockPieces(code));
         }
         if (words.length == 3 && words[1].equals("detail")) {
             String code = identifier(words[2]);
             StockPosition stock = factory.stockPosition(code);
-            return "STOCK " + code + " ON_HAND " + stock.onHand() + " SAFETY " + stock.safety()
-                    + " RESERVED " + stock.reserved() + " FREE " + stock.free();
+            return CommandOutcome.query("STOCK " + code + " ON_HAND " + stock.onHand()
+                    + " SAFETY " + stock.safety() + " RESERVED " + stock.reserved() + " FREE " + stock.free());
         }
         if (words.length == 4 && words[1].equals("safety")) {
             String code = identifier(words[2]);
             int pieces = parsePieces(words[3], 0);
             factory.setSafety(code, pieces);
-            return "OK stock " + code + " SAFETY " + pieces;
+            return CommandOutcome.mutation("OK stock " + code + " SAFETY " + pieces);
         }
         throw invalidInput("expected: stock CODE, stock detail CODE or stock safety CODE PIECES");
     }
 
-    private String purchaseCommand(String[] words) {
+    private CommandOutcome purchaseCommand(String[] words) {
         if (words.length < 2) {
             throw invalidInput("expected purchase action");
         }
@@ -82,7 +82,7 @@ public final class Commands {
                 } else {
                     factory.createPurchase(id, code, pieces);
                 }
-                yield "OK purchase " + id + " " + factory.purchase(id).status();
+                yield CommandOutcome.mutation("OK purchase " + id + " " + factory.purchase(id).status());
             }
             case "approve", "cancel" -> {
                 syntax(words, 3, words[1]);
@@ -93,20 +93,20 @@ public final class Commands {
                 } else {
                     purchase.cancel();
                 }
-                yield "OK purchase " + id + " " + purchase.status();
+                yield CommandOutcome.mutation("OK purchase " + id + " " + purchase.status());
             }
             case "receive" -> {
                 syntax(words, 3, "receive");
                 String id = identifier(words[2]);
                 factory.purchase(id).receive();
-                yield "OK purchase " + id + " RECEIVED";
+                yield CommandOutcome.mutation("OK purchase " + id + " RECEIVED");
             }
             case "show" -> {
                 syntax(words, 3, "show");
                 String id = identifier(words[2]);
                 PurchaseOrder purchase = factory.purchase(id);
-                yield "PURCHASE " + id + " " + purchase.materialCode() + " " + purchase.pieces()
-                        + " " + purchase.status();
+                yield CommandOutcome.query("PURCHASE " + id + " " + purchase.materialCode()
+                        + " " + purchase.pieces() + " " + purchase.status());
             }
             default -> throw invalidInput("unknown purchase action: " + words[1]);
         };
@@ -130,7 +130,7 @@ public final class Commands {
                 } else {
                     factory.createProduction(id, productCode, rawCode, productPieces, rawPerProduct);
                 }
-                yield CommandOutcome.withoutEvent("OK production " + id + " " + factory.production(id).status());
+                yield CommandOutcome.mutation("OK production " + id + " " + factory.production(id).status());
             }
             case "approve", "reserve", "release", "issue", "rework", "cancel" -> {
                 syntax(words, 3, words[1]);
@@ -145,7 +145,7 @@ public final class Commands {
                     case "cancel" -> production.cancel();
                     default -> throw invalidInput("unknown production action: " + words[1]);
                 }
-                yield CommandOutcome.withoutEvent("OK production " + id + " " + production.status());
+                yield CommandOutcome.mutation("OK production " + id + " " + production.status());
             }
             case "quality" -> {
                 syntax(words, 4, "quality");
@@ -158,7 +158,7 @@ public final class Commands {
                 }
                 ProductionTask production = factory.production(id);
                 production.recordQuality(result);
-                yield CommandOutcome.withoutEvent("OK production " + id + " " + production.status());
+                yield CommandOutcome.mutation("OK production " + id + " " + production.status());
             }
             case "complete" -> {
                 syntax(words, 3, "complete");
@@ -175,7 +175,7 @@ public final class Commands {
                 syntax(words, 3, "show");
                 String id = identifier(words[2]);
                 ProductionTask production = factory.production(id);
-                yield CommandOutcome.withoutEvent("PRODUCTION " + id + " " + production.productCode()
+                yield CommandOutcome.query("PRODUCTION " + id + " " + production.productCode()
                         + " " + production.rawCode() + " " + production.productPieces() + " "
                         + production.rawPerProduct() + " " + production.status());
             }
