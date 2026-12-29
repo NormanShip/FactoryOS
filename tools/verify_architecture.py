@@ -55,8 +55,9 @@ STOCK_CLIENTS = {
 DOCUMENTS = {"factoryos.domain.PurchaseOrder", "factoryos.domain.ProductionTask"}
 ALLOWED_MODULES: dict[str, set[str]] = {
     "domain": {"domain"},
-    "application": {"application", "domain", "governance", "history"},
-    "governance": {"governance", "domain"},
+    "protocol": {"protocol", "domain"},
+    "application": {"application", "domain", "protocol", "governance", "history"},
+    "governance": {"governance", "domain", "protocol"},
     "history": {"history", "domain"},
     "events": {"events", "domain"},
     "persistence": {"persistence", "application", "domain", "governance", "history", "events"},
@@ -67,7 +68,7 @@ ALLOWED_MODULES: dict[str, set[str]] = {
     "bootstrap": {"bootstrap", "application", "domain", "governance", "history", "events", "persistence", "http", "web"},
 }
 PURE_JDK = ("java.lang.", "java.util.", "java.math.", "java.nio.charset.")
-PURE_MODULES = {"domain", "application", "governance", "history", "events"}
+PURE_MODULES = {"domain", "protocol", "application", "governance", "history", "events"}
 PROJECT = ("factoryos.", "db.migration.")
 EDGE = re.compile(r"^\s+(\S+)\s+->\s+(\S+)\s+(.+)$")
 

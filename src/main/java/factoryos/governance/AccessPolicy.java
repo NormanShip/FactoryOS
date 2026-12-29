@@ -1,25 +1,20 @@
 package factoryos.governance;
 
 import factoryos.domain.FactoryException;
+import factoryos.protocol.CommandLine;
 
 /** 唯一动作权限表；领域仍负责数量、引用、库存和单据状态。 */
 public final class AccessPolicy {
     // region access-policy
     public void authorize(Actor actor, String command) {
-        if (actor == null || command == null || command.isBlank() || command.length() > 512
-                || command.indexOf('\n') >= 0 || command.indexOf('\r') >= 0) {
-            throw invalid("authorization requires an actor and one command line");
+        if (actor == null) {
+            throw invalid("authorization requires an actor");
         }
-        String[] words = command.strip().split("\\s+");
+        CommandLine line = CommandLine.parse(command);
         if (actor.role() == Role.LOCAL_TEACHING) {
             return;
         }
-        Permission permission = permission(words);
-        if ((words[0].equals("purchase") || words[0].equals("production"))
-                && words.length > 1 && words[1].equals("create")
-                && !words[words.length - 1].equals("controlled")) {
-            throw forbidden("governed creation requires controlled approval workflow");
-        }
+        Permission permission = permission(line);
         if (permission == Permission.READ || actor.role() == Role.MANAGER
                 || (permission == Permission.OPERATE && actor.role() == Role.OPERATOR)) {
             return;
@@ -29,9 +24,21 @@ public final class AccessPolicy {
     // endregion access-policy
 
     /** 只识别当前语法形状，未知动作不能被当作一个获准的新功能。 */
-    private static Permission permission(String[] words) {
+    private static Permission permission(CommandLine line) {
+        String[] words = line.words();
+        if (words.length >= 2 && words[0].equals("warehouse") && words[1].equals("add")) {
+            return exact(words, 3, Permission.MANAGE);
+        }
+        if (words.length >= 2 && words[0].equals("transfer")) {
+            return switch (words[1]) {
+                case "show" -> exact(words, 3, Permission.READ);
+                case "post" -> exact(words, 7, Permission.MANAGE);
+                default -> throw invalid("unknown transfer action");
+            };
+        }
         if (words[0].equals("stock")) {
-            if (words.length == 2 || (words.length == 3 && words[1].equals("detail"))) {
+            if (words.length == 2 || (words.length == 3
+                    && (words[1].equals("detail") || words[1].equals("total")))) {
                 return Permission.READ;
             }
             if (words.length == 4 && words[1].equals("safety")) {
@@ -50,7 +57,7 @@ public final class AccessPolicy {
                 case "show" -> exact(words, 3, Permission.READ);
                 case "approve", "cancel" -> exact(words, 3, Permission.MANAGE);
                 case "receive" -> exact(words, 3, Permission.OPERATE);
-                case "create" -> creation(words, 5);
+                case "create" -> creation(line);
                 default -> throw invalid("unknown purchase action");
             };
         }
@@ -60,19 +67,18 @@ public final class AccessPolicy {
                 case "approve", "cancel", "reserve", "release" -> exact(words, 3, Permission.MANAGE);
                 case "issue", "rework", "complete" -> exact(words, 3, Permission.OPERATE);
                 case "quality" -> exact(words, 4, Permission.OPERATE);
-                case "create" -> creation(words, 7);
+                case "create" -> creation(line);
                 default -> throw invalid("unknown production action");
             };
         }
         throw invalid("unknown command shape");
     }
 
-    private static Permission creation(String[] words, int legacyLength) {
-        if (words.length == legacyLength || (words.length == legacyLength + 1
-                && words[legacyLength].equals("controlled"))) {
-            return Permission.OPERATE;
+    private static Permission creation(CommandLine line) {
+        if (!line.controlledCreation()) {
+            throw forbidden("governed creation requires controlled approval workflow");
         }
-        throw invalid("unknown creation syntax");
+        return Permission.OPERATE;
     }
 
     private static Permission exact(String[] words, int length, Permission permission) {

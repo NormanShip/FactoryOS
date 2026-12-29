@@ -25,7 +25,8 @@ final class HistoryRulesTest {
                 "production create T SHELF WOOD 4 1 controlled", "production approve T",
                 "production reserve T", "production release T", "production issue T", "production quality T FAIL", "production rework T",
                 "production quality T PASS", "production complete T",
-                "production create TC SHELF WOOD 1 1 controlled", "production cancel TC");
+                "production create TC SHELF WOOD 1 1 controlled", "production cancel TC",
+                "warehouse add EAST", "transfer post M WOOD MAIN EAST 1", "transfer post N WOOD EAST MAIN 1");
         EnumSet<CommandKind> actual = EnumSet.noneOf(CommandKind.class);
         for (String command : commands) {
             assertTrue(factory.execute(command).startsWith("OK "));
@@ -46,7 +47,8 @@ final class HistoryRulesTest {
 
     @Test
     void readOnlyUnknownAndMultilineInputsCannotBecomeMutationMetadata() {
-        for (String command : List.of("stock WOOD", "stock detail WOOD", "purchase show P", "production show T",
+        for (String command : List.of("stock WOOD", "stock detail WOOD", "stock total WOOD",
+                "transfer show M", "stock WOOD at EAST", "purchase show P", "production show T",
                 "production unlock T", "material\nadd WOOD RAW", "purchase", "", "x".repeat(513))) {
             FactoryException refusal = assertThrows(FactoryException.class, () -> CommandKind.fromCommand(command));
             assertEquals(FactoryException.Code.INVALID_INPUT, refusal.code());

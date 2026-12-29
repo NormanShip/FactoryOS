@@ -10,12 +10,15 @@ import org.junit.jupiter.api.Test;
 
 final class AccessPolicyTest {
     private static final List<String> READS = List.of(
-            "stock WOOD", "stock detail WOOD", "purchase show P1", "production show T1");
+            "stock WOOD", "stock detail WOOD", "stock WOOD at EAST", "stock detail WOOD at EAST",
+            "stock total WOOD", "transfer show M", "purchase show P1", "production show T1");
     private static final List<String> OPERATIONS = List.of("material add WOOD RAW",
+            "purchase create P1 WOOD 100 controlled at EAST", "production create T1 SHELF WOOD 10 2 controlled at EAST",
             "purchase create P1 WOOD 100 controlled", "purchase receive P1",
             "production create T1 SHELF WOOD 10 2 controlled", "production issue T1",
             "production quality T1 PASS", "production rework T1", "production complete T1");
     private static final List<String> MANAGEMENT = List.of("stock safety WOOD 3",
+            "warehouse add EAST", "stock safety WOOD 3 at EAST", "transfer post M WOOD MAIN EAST 1",
             "purchase approve P1", "purchase cancel P1",
             "production approve T1", "production reserve T1", "production release T1", "production cancel T1");
     private final AccessPolicy policy = new AccessPolicy();
@@ -74,6 +77,8 @@ final class AccessPolicyTest {
     void everyGovernedRoleMustCreateControlledDocuments() {
         for (Role role : List.of(Role.VIEWER, Role.OPERATOR, Role.MANAGER)) {
             Actor actor = new Actor("actor", role);
+            forbidden(actor, "purchase create P1 WOOD 100 at EAST");
+            forbidden(actor, "production create T1 SHELF WOOD 10 2 at MAIN");
             forbidden(actor, "purchase create P1 WOOD 100");
             forbidden(actor, "production create T1 SHELF WOOD 10 2");
         }
@@ -86,6 +91,9 @@ final class AccessPolicyTest {
                 "unknown", "stock", "stock WOOD extra", "material remove WOOD RAW",
                 "purchase", "purchase create P1 WOOD 1 bypass", "production explode T1",
                 "production quality T1", "production reserve", "production release T1 3",
+                "warehouse add", "transfer show M extra", "transfer post M WOOD MAIN EAST",
+                "production issue T1 at MAIN", "purchase receive P1 at EAST", "stock total WOOD at MAIN",
+                "purchase create P1 WOOD 100 at EAST controlled", "purchase create P1 WOOD 100 at controlled",
                 "production create T1 SHELF WOOD 1 1 CONTROLLED"}) {
             invalid(() -> policy.authorize(viewer, command));
         }

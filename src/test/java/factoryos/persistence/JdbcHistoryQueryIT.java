@@ -121,7 +121,8 @@ final class JdbcHistoryQueryIT {
                     "stock safety WOOD 3", "production reserve T", "production release T",
                     "production issue T", "production quality T FAIL", "production rework T",
                     "production quality T PASS", "production complete T",
-                    "production create TC SHELF WOOD 1 1 controlled", "production cancel TC")) {
+                    "production create TC SHELF WOOD 1 1 controlled", "production cancel TC",
+                    "warehouse add EAST", "transfer post M WOOD MAIN EAST 1", "transfer post N WOOD EAST MAIN 1")) {
                 assertTrue(requests.execute(command).startsWith("OK "));
             }
         }

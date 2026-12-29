@@ -9,6 +9,9 @@ import factoryos.domain.ProductionCompleted;
 import factoryos.domain.ProductionTask;
 import factoryos.domain.PurchaseOrder;
 import factoryos.domain.StockPosition;
+import factoryos.domain.StockTransfer;
+import factoryos.domain.WarehouseId;
+import factoryos.protocol.CommandLine;
 
 /** 普通Java业务命令解析；不装配存储，不依赖CLI或网络入口。 */
 public final class Commands {
@@ -22,10 +25,8 @@ public final class Commands {
 
     /** 执行当前命令；只有真实成功的完工路径携带类型明确事实，拒绝不修改状态。 */
     public CommandOutcome executeWithOutcome(String command) {
-        if (command == null || command.length() > 512 || command.isBlank()) {
-            throw invalidInput("command must contain 1..512 characters");
-        }
-        String[] words = command.strip().split("\\s+");
+        CommandLine line = CommandLine.parse(command);
+        String[] words = line.words();
         return switch (words[0]) {
             case "material" -> {
                 syntax(words, 4, "add");
@@ -38,51 +39,81 @@ public final class Commands {
                 factory.addMaterial(words[2], kind);
                 yield CommandOutcome.mutation("OK material " + words[2] + " " + kind);
             }
-            case "purchase" -> purchaseCommand(words);
-            case "production" -> productionCommand(words);
-            case "stock" -> stockCommand(words);
+            case "warehouse" -> {
+                syntax(words, 3, "add");
+                factory.addWarehouse(new WarehouseId(words[2]));
+                yield CommandOutcome.mutation("OK warehouse " + words[2]);
+            }
+            case "transfer" -> transferCommand(words);
+            case "purchase" -> purchaseCommand(line);
+            case "production" -> productionCommand(line);
+            case "stock" -> stockCommand(words, line.warehouse());
             default -> throw invalidInput("unknown command: " + words[0]);
         };
     }
 
     // endregion command-outcome
 
-    private CommandOutcome stockCommand(String[] words) {
+    private CommandOutcome transferCommand(String[] words) {
+        if (words.length == 3 && words[1].equals("show")) {
+            StockTransfer move = factory.transfer(words[2]);
+            return CommandOutcome.query("TRANSFER " + move.id() + " " + move.code() + " "
+                    + move.from().value() + " " + move.to().value() + " " + move.pieces() + " POSTED");
+        }
+        syntax(words, 7, "post");
+        StockTransfer move = new StockTransfer(words[2], words[3], new WarehouseId(words[4]),
+                new WarehouseId(words[5]), positivePieces(words[6]));
+        factory.postTransfer(move);
+        return CommandOutcome.mutation("OK transfer " + move.id() + " POSTED");
+    }
+
+    private static String location(WarehouseId warehouse) {
+        return WarehouseId.MAIN.equals(warehouse) ? "" : " AT " + warehouse.value();
+    }
+
+    private CommandOutcome stockCommand(String[] words, WarehouseId warehouse) {
+        String suffix = location(warehouse);
+        if (words.length == 3 && words[1].equals("total")) {
+            String code = identifier(words[2]);
+            return CommandOutcome.query("STOCK " + code + " TOTAL " + factory.totalOnHand(code));
+        }
         if (words.length == 2) {
             String code = identifier(words[1]);
-            return CommandOutcome.query("STOCK " + code + " " + factory.stockPieces(code));
+            return CommandOutcome.query("STOCK " + code + " " + factory.stockPosition(warehouse, code).onHand() + suffix);
         }
         if (words.length == 3 && words[1].equals("detail")) {
             String code = identifier(words[2]);
-            StockPosition stock = factory.stockPosition(code);
+            StockPosition stock = factory.stockPosition(warehouse, code);
             return CommandOutcome.query("STOCK " + code + " ON_HAND " + stock.onHand()
-                    + " SAFETY " + stock.safety() + " RESERVED " + stock.reserved() + " FREE " + stock.free());
+                    + " SAFETY " + stock.safety() + " RESERVED " + stock.reserved() + " FREE " + stock.free() + suffix);
         }
         if (words.length == 4 && words[1].equals("safety")) {
             String code = identifier(words[2]);
             int pieces = parsePieces(words[3], 0);
-            factory.setSafety(code, pieces);
-            return CommandOutcome.mutation("OK stock " + code + " SAFETY " + pieces);
+            factory.setSafety(warehouse, code, pieces);
+            return CommandOutcome.mutation("OK stock " + code + " SAFETY " + pieces + suffix);
         }
-        throw invalidInput("expected: stock CODE, stock detail CODE or stock safety CODE PIECES");
+        throw invalidInput("expected stock CODE, stock detail CODE, stock safety CODE PIECES or stock total CODE");
     }
 
-    private CommandOutcome purchaseCommand(String[] words) {
+    private CommandOutcome purchaseCommand(CommandLine line) {
+        String[] words = line.words();
         if (words.length < 2) {
             throw invalidInput("expected purchase action");
         }
         return switch (words[1]) {
             case "create" -> {
-                boolean controlled = controlledCreation(words, 5);
+                boolean controlled = line.controlledCreation();
                 String id = identifier(words[2]);
                 String code = identifier(words[3]);
                 int pieces = positivePieces(words[4]);
                 if (controlled) {
-                    factory.createControlledPurchase(id, code, pieces);
+                    factory.createControlledPurchase(line.warehouse(), id, code, pieces);
                 } else {
-                    factory.createPurchase(id, code, pieces);
+                    factory.createPurchase(line.warehouse(), id, code, pieces);
                 }
-                yield CommandOutcome.mutation("OK purchase " + id + " " + factory.purchase(id).status());
+                yield CommandOutcome.mutation("OK purchase " + id + " " + factory.purchase(id).status()
+                        + location(line.warehouse()));
             }
             case "approve", "cancel" -> {
                 syntax(words, 3, words[1]);
@@ -106,31 +137,33 @@ public final class Commands {
                 String id = identifier(words[2]);
                 PurchaseOrder purchase = factory.purchase(id);
                 yield CommandOutcome.query("PURCHASE " + id + " " + purchase.materialCode()
-                        + " " + purchase.pieces() + " " + purchase.status());
+                        + " " + purchase.pieces() + " " + purchase.status() + location(purchase.warehouse()));
             }
             default -> throw invalidInput("unknown purchase action: " + words[1]);
         };
     }
 
-    private CommandOutcome productionCommand(String[] words) {
+    private CommandOutcome productionCommand(CommandLine line) {
+        String[] words = line.words();
         if (words.length < 2) {
             throw invalidInput("expected production action");
         }
         return switch (words[1]) {
             case "create" -> {
-                boolean controlled = controlledCreation(words, 7);
+                boolean controlled = line.controlledCreation();
                 String id = identifier(words[2]);
                 String productCode = identifier(words[3]);
                 String rawCode = identifier(words[4]);
                 int productPieces = positivePieces(words[5]);
                 int rawPerProduct = positivePieces(words[6]);
                 if (controlled) {
-                    factory.createControlledProduction(id, productCode, rawCode,
+                    factory.createControlledProduction(line.warehouse(), id, productCode, rawCode,
                             productPieces, rawPerProduct);
                 } else {
-                    factory.createProduction(id, productCode, rawCode, productPieces, rawPerProduct);
+                    factory.createProduction(line.warehouse(), id, productCode, rawCode, productPieces, rawPerProduct);
                 }
-                yield CommandOutcome.mutation("OK production " + id + " " + factory.production(id).status());
+                yield CommandOutcome.mutation("OK production " + id + " " + factory.production(id).status()
+                        + location(line.warehouse()));
             }
             case "approve", "reserve", "release", "issue", "rework", "cancel" -> {
                 syntax(words, 3, words[1]);
@@ -177,21 +210,11 @@ public final class Commands {
                 ProductionTask production = factory.production(id);
                 yield CommandOutcome.query("PRODUCTION " + id + " " + production.productCode()
                         + " " + production.rawCode() + " " + production.productPieces() + " "
-                        + production.rawPerProduct() + " " + production.status());
+                        + production.rawPerProduct() + " " + production.status()
+                        + location(production.warehouse()));
             }
             default -> throw invalidInput("unknown production action: " + words[1]);
         };
-    }
-
-    /** 末尾controlled是显式兼容边界；缺少尾词继续按已发布的OPEN语义创建。 */
-    private static boolean controlledCreation(String[] words, int count) {
-        if (words.length == count) {
-            return false;
-        }
-        if (words.length == count + 1 && words[count].equals("controlled")) {
-            return true;
-        }
-        throw invalidInput("expected optional final token: controlled");
     }
 
     private static void syntax(String[] words, int count, String action) {

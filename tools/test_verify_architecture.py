@@ -30,6 +30,10 @@ class CompiledArchitectureTest(unittest.TestCase):
     def test_domain_application_governance_and_public_events_are_pure(self) -> None:
         for source, target in (
             ("factoryos.domain.Inventory", "java.sql.Connection"),
+            ("factoryos.protocol.CommandLine", "java.nio.file.Path"),
+            ("factoryos.protocol.CommandLine", "factoryos.application.Commands"),
+            ("factoryos.protocol.CommandLine", "factoryos.governance.AccessPolicy"),
+            ("factoryos.domain.WarehouseId", "factoryos.protocol.CommandLine"),
             ("factoryos.application.FactoryApplication", STORE),
             ("factoryos.application.port.CommandStore", "java.nio.file.Path"),
             ("factoryos.governance.AccessPolicy", "com.fasterxml.jackson.databind.ObjectMapper"),
