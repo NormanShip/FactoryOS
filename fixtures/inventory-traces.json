@@ -1,0 +1,28 @@
+{
+  "open": {
+    "room": [
+      {"action": "创建", "raw": 10, "product": 0, "status": "OPEN", "error": null},
+      {"action": "完工", "raw": 2, "product": 4, "status": "COMPLETED", "error": null}
+    ],
+    "full": [
+      {"action": "创建", "raw": 10, "product": 2147483647, "status": "OPEN", "error": null},
+      {"action": "完工", "raw": 10, "product": 2147483647, "status": "OPEN", "error": "QUANTITY_OVERFLOW"}
+    ]
+  },
+  "controlled": {
+    "room": [
+      {"action": "创建", "raw": 10, "product": 0, "status": "DRAFT", "error": null},
+      {"action": "审批", "raw": 10, "product": 0, "status": "APPROVED", "error": null},
+      {"action": "领料", "raw": 2, "product": 0, "status": "ISSUED", "error": null},
+      {"action": "质检", "raw": 2, "product": 0, "status": "QUALITY_PASSED", "error": null},
+      {"action": "完工", "raw": 2, "product": 4, "status": "COMPLETED", "error": null}
+    ],
+    "full": [
+      {"action": "创建", "raw": 10, "product": 2147483647, "status": "DRAFT", "error": null},
+      {"action": "审批", "raw": 10, "product": 2147483647, "status": "APPROVED", "error": null},
+      {"action": "领料", "raw": 2, "product": 2147483647, "status": "ISSUED", "error": null},
+      {"action": "质检", "raw": 2, "product": 2147483647, "status": "QUALITY_PASSED", "error": null},
+      {"action": "完工", "raw": 2, "product": 2147483647, "status": "QUALITY_PASSED", "error": "QUANTITY_OVERFLOW"}
+    ]
+  }
+}
