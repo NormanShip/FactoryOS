@@ -76,6 +76,16 @@ final class StoreContractIT {
     }
 
     @Test
+    void stockReservationsReplayThroughTheSingleWriterJournal() throws IOException, SQLException {
+        for (String fixture : List.of("reservation", "reservation-failures")) {
+            clearTestJournal();
+            try (CommandStore store = new JdbcCommandStore(settings)) {
+                StoreContractTest.assertWorkflowFixture(store, fixture);
+            }
+        }
+    }
+
+    @Test
     void mysqlRunsTheSameFailureFixtureAndPreservesRelatedState() throws IOException {
         try (CommandStore store = new JdbcCommandStore(settings)) {
             StoreContractTest.assertFailureFixture(store);

@@ -42,6 +42,32 @@ final class GovernedRequestServiceIT {
     }
 
     @Test
+    void managerAllocatesOperatorIssuesAndViewerCanInspectWithoutChangingTheJournal() throws SQLException {
+        try (JdbcRequestService service = JdbcRequestService.governed(settings)) {
+            service.execute(OPERATOR, "RAW", "material add WOOD RAW");
+            service.execute(OPERATOR, "PRODUCT", "material add SHELF PRODUCT");
+            service.execute(OPERATOR, "BUY", "purchase create P WOOD 10 controlled");
+            service.execute(MANAGER, "APPROVE-P", "purchase approve P");
+            service.execute(OPERATOR, "RECEIVE", "purchase receive P");
+            service.execute(OPERATOR, "MAKE", "production create A SHELF WOOD 3 2 controlled");
+            service.execute(MANAGER, "APPROVE-A", "production approve A");
+            assertThrows(AccessException.class, () -> service.execute(OPERATOR, "DENIED-1", "stock safety WOOD 0"));
+            service.execute(MANAGER, "SAFETY", "stock safety WOOD 2");
+            assertThrows(AccessException.class, () -> service.execute(OPERATOR, "DENIED-2", "production reserve A"));
+            service.execute(MANAGER, "RESERVE", "production reserve A");
+            assertThrows(AccessException.class, () -> service.execute(OPERATOR, "DENIED-3", "production release A"));
+            assertEquals("STOCK WOOD ON_HAND 10 SAFETY 2 RESERVED 6 FREE 2",
+                    service.execute(VIEWER, "READ", "stock detail WOOD"));
+            assertEquals("OK production A ISSUED", service.execute(OPERATOR, "ISSUE", "production issue A"));
+            assertEquals("STOCK WOOD ON_HAND 4 SAFETY 2 RESERVED 0 FREE 2",
+                    service.execute(VIEWER, "READ-2", "stock detail WOOD"));
+        }
+        assertEquals(10, count(settings, "SELECT COUNT(*) FROM command_journal"));
+        assertEquals(3, count(settings, "SELECT COUNT(*) FROM request_audit WHERE outcome_code='FORBIDDEN'"));
+        assertEquals(0, count(settings, "SELECT COUNT(*) FROM production_outbox"));
+    }
+
+    @Test
     void successfulRetryAfterRestartAppendsAuditWithoutRepeatingBusiness() throws SQLException {
         try (JdbcRequestService service = JdbcRequestService.governed(settings)) {
             assertEquals("OK material WOOD RAW", service.execute(MANAGER, "ADD", "material add WOOD RAW"));

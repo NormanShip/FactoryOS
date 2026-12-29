@@ -118,6 +118,7 @@ final class JdbcHistoryQueryIT {
             for (String command : List.of("purchase create P WOOD 20 controlled", "purchase approve P", "purchase receive P",
                     "purchase create PC WOOD 1 controlled", "purchase cancel PC",
                     "production create T SHELF WOOD 4 1 controlled", "production approve T",
+                    "stock safety WOOD 3", "production reserve T", "production release T",
                     "production issue T", "production quality T FAIL", "production rework T",
                     "production quality T PASS", "production complete T",
                     "production create TC SHELF WOOD 1 1 controlled", "production cancel TC")) {

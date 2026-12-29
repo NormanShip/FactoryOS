@@ -89,6 +89,42 @@ final class JdbcRequestServiceIT {
     }
 
     @Test
+    void concurrentReservationsRespectSafetyAndRetriesRememberBothDecisions() throws Exception {
+        CommandRequest eight = new CommandRequest("HOLD-8", "production reserve T8");
+        CommandRequest seven = new CommandRequest("HOLD-7", "production reserve T7");
+        List<RequestResult> results;
+        try (JdbcRequestService first = new JdbcRequestService(settings);
+                JdbcRequestService second = new JdbcRequestService(settings)) {
+            seedApprovedTasks(first);
+            first.execute("stock safety WOOD 2");
+            results = concurrent(() -> first.execute(eight), () -> second.execute(seven));
+            assertEquals(1, results.stream().filter(r -> r.code() == null).count());
+            assertEquals(1, results.stream().filter(r -> r.code() == FactoryException.Code.INSUFFICIENT_STOCK).count());
+            int held = results.get(0).code() == null ? 8 : 7;
+            assertEquals("STOCK WOOD ON_HAND 10 SAFETY 2 RESERVED " + held + " FREE " + (8 - held),
+                    second.execute("stock detail WOOD"));
+            assertEquals(1, count("SELECT COUNT(*) FROM command_journal WHERE command_kind='PRODUCTION_RESERVE'"));
+            assertEquals(1, count("SELECT COUNT(*) FROM command_journal WHERE command_kind='STOCK_SAFETY'"));
+            assertEquals(0, count("SELECT COUNT(*) FROM production_outbox"));
+            first.execute("production release T" + held);
+        }
+
+        try (JdbcRequestService restarted = new JdbcRequestService(settings)) {
+            // 即使释放后两个请求都可满足，原 key 返回当时的成功或拒绝，不能重复冻结。
+            assertEquals(results.get(0), restarted.execute(eight));
+            assertEquals(results.get(1), restarted.execute(seven));
+            assertEquals("STOCK WOOD ON_HAND 10 SAFETY 2 RESERVED 0 FREE 8",
+                    restarted.execute("stock detail WOOD"));
+            String loser = results.get(0).code() == null ? "T7" : "T8";
+            assertEquals("OK production " + loser + " RESERVED",
+                    restarted.execute("NEW-ATTEMPT", "production reserve " + loser));
+            assertEquals(2, count("SELECT COUNT(*) FROM command_journal WHERE command_kind='PRODUCTION_RESERVE'"));
+            assertEquals(1, count("SELECT COUNT(*) FROM command_journal WHERE command_kind='PRODUCTION_RELEASE'"));
+            assertEquals(2, count("SELECT COUNT(*) FROM request_audit WHERE is_retry=TRUE"));
+        }
+    }
+
+    @Test
     void corruptMultilineHistoryCannotBecomeAValidNewRequest() throws Exception {
         try (Connection connection = DriverManager.getConnection(settings.url(), settings.user(), settings.password());
                 PreparedStatement insert = connection.prepareStatement(
@@ -295,7 +331,8 @@ final class JdbcRequestServiceIT {
 
     @Test
     void reliableRequestsPreserveGoldenAndFailureFixturesExactly() throws Exception {
-        for (String fixture : List.of("golden", "failures", "workflow", "workflow-failures")) {
+        for (String fixture : List.of("golden", "failures", "workflow", "workflow-failures",
+                "reservation", "reservation-failures")) {
             clearTestData();
             try (JdbcRequestService service = new JdbcRequestService(settings)) {
                 List<String> commands = Files.readString(Path.of("fixtures", fixture + "-input.txt"),
