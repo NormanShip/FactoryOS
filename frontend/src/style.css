@@ -247,3 +247,21 @@ fieldset .switch { display:flex }
   .buttons { flex-wrap:wrap }
   .dialog-inner { padding:17px }
 }
+
+.tour-explain { flex-basis:100%; color:var(--secondary); text-align:center }
+.history { white-space:normal; overflow-wrap:anywhere }
+.history th:first-child { width:22% }
+.history th:last-child { width:30% }
+.history code { font-size:13px }
+@media(max-width:680px) {
+  .tour { gap:5px }
+  .tour button { font-size:11px; padding:4px 3px }
+  .history th,.history td { padding:12px 9px; font-size:12px }
+  .history code { font-size:11px }
+  .footer { flex-wrap:wrap }
+}
+@media(max-width:620px) {
+  nav.row { gap:0; justify-content:space-between; height:64px }
+  nav a.row { flex:1; justify-content:center; flex-direction:column; font-size:12px; letter-spacing:0 }
+  nav a .lucide { width:18px; height:18px }
+}

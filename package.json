@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev book",
-    "docs:build": "vitepress build book",
+    "docs:build": "vitepress build book && npm run ui:tour",
     "docs:preview": "vitepress preview book",
     "ui:dev": "vite --config frontend/vite.config.js",
     "ui:build": "vite build --config frontend/vite.config.js",

@@ -106,6 +106,9 @@ try {
     const result = action === 'quality' ? label.includes('不') ? ' FAIL' : ' PASS' : ''
     await perform('JOB-01',label,'production '+action+' JOB-01'+result)
   }
+  await navigate('操作记录')
+  await page.getByText('INSUFFICIENT_STOCK',{exact:true}).waitFor()
+  await navigate('生产任务')
   await page.reload()
   await row('JOB-01').getByText('已完工').waitFor()
   await navigate('库存总览')
@@ -114,11 +117,72 @@ try {
   assert.equal(await row('PLY').locator('.num').first().innerText(),'0')
   await page.setViewportSize({width:375,height:850})
   await page.getByTitle('深色模式').click()
-  for (const name of ['库存总览','采购订单','生产任务','库存调拨']) {
+  for (const name of ['库存总览','采购订单','生产任务','库存调拨','操作记录']) {
     await navigate(name)
-    await page.locator('h1').getByText(name, {exact:true}).or(page.locator('h1').filter({hasText:name})).first().waitFor()
+    await page.getByRole('heading',{name,exact:true}).waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
+  // 两个早期页面仍和当前产物一起发行。
+  await page.goto(host+'/worksheet.html')
+  await page.locator('[name=make]').fill('51')
+  assert.match(await page.locator('pre').first().innerText(),/SHELF WOOD-BOARD 51 2/)
+  await page.goto(host+'/terminal.html')
+  await page.locator('[name=line]').fill('stock PLY')
+  await byName(page,'执行命令').click()
+  await page.getByText('STOCK PLY 80',{exact:false}).waitFor()
+
+  // 只对下面这段注入传输故障，验证浏览器状态。真实治理契约另由 GovernedHttpIT 检查。
+  const workshop = await (await page.request.get(host+'/workbench')).json()
+  let role = 'VIEWER'
+  const testToken = 'simulated-for-client-test'
+  await page.route('**/workbench', route => {
+    if (route.request().headers().authorization !== 'Bearer '+testToken) {
+      return route.fulfill({status:401,json:{code:'UNAUTHENTICATED',message:'unauthenticated'}})
+    }
+    return route.fulfill({json:{ ...workshop,mode:'governed-mysql',role,sample:false }})
+  })
+  const attempts = []
+  await page.route('**/commands',route => {
+    const req = route.request()
+    attempts.push([req.headers()['idempotency-key'],req.postData()])
+    if (attempts.length===1) return route.abort('failed')
+    return route.fulfill({json:{result:'OK warehouse SITE',code:null,message:null}})
+  })
+  const login = async () => {
+    await page.getByLabel('访问令牌').fill(testToken)
+    await byName(page,'连接工厂').click()
+    await page.locator('.stock-table').waitFor()
+  }
+  await page.goto(host)
+  await login()
+  assert.equal(await page.locator('.buttons .primary').count(),0)
+  await page.locator('.account summary').click()
+  await byName(page,'退出当前身份').click()
+  role = 'MANAGER'
+  await login()
+  await create('新建仓库','SITE')
+  await byName(modal,'新建仓库').click()
+  await byName(modal,'原键重试').click()
+  await modal.waitFor({state:'detached'})
+  assert.equal(attempts.length,2)
+  assert.ok(attempts[0][0])
+  assert.deepEqual(attempts[0],attempts[1])
+  assert.equal(await page.evaluate(() => localStorage.length+sessionStorage.length),0)
+  assert.ok(!page.url().includes(testToken))
+  await page.route('**/history?*', route => {
+    const url = new URL(route.request().url())
+    const first = url.searchParams.get('after') === '0'
+    const sequence = first ? '9007199254740993' : '9007199254740995'
+    return route.fulfill({json:{ entries:[{sequence,kind:'MATERIAL_ADD',command:'material add WOOD RAW'}],
+      nextAfter:first?sequence:null }})
+  })
+  await navigate('操作记录')
+  await page.getByText('9007199254740993').waitFor()
+  await byName(page,'下一页').click()
+  await page.getByText('9007199254740995').waitFor()
+  await byName(page,'上一页').click()
+  await page.getByText('9007199254740993').waitFor()
+  console.log('PASS early clients and isolated browser simulation · role, lost response, retry and BIGINT cursor')
   assert.deepEqual(errors,[])
   console.log('PASS browser → Boot · purchase, safety, transfer refusal, reservation, rework, completion, reload and mobile')
 } finally {
