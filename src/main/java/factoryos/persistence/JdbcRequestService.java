@@ -4,7 +4,8 @@ import factoryos.application.CommandRequest;
 import factoryos.application.Commands;
 import factoryos.application.RequestResult;
 import factoryos.application.port.StoreException;
-import factoryos.application.port.CommandExecutor;
+import factoryos.application.WorkshopService;
+import factoryos.application.WorkshopSnapshot;
 import factoryos.application.CommandOutcome;
 import factoryos.domain.ProductionCompleted;
 import factoryos.domain.FactoryException;
@@ -30,7 +31,7 @@ import java.util.UUID;
  *
  * <p>不保护绕过同名锁的直接SQL写者。关闭阻止新调用，已开始的调用自行完成并释放连接。
  */
-public final class JdbcRequestService implements CommandExecutor {
+public final class JdbcRequestService implements WorkshopService {
     private static final String ACQUIRE_LOCK =
             "SELECT GET_LOCK(CONCAT('factoryos:', SHA1(DATABASE())), 2)";
     private static final String RELEASE_LOCK =
@@ -72,6 +73,20 @@ public final class JdbcRequestService implements CommandExecutor {
     public String execute(Actor actor, String requestKey, String command) {
         return execute(actor, new CommandRequest(requestKey == null
                 ? UUID.randomUUID().toString() : requestKey, command)).valueOrThrow();
+    }
+
+    /** 一个有序 SELECT 读取同一个已提交视图。和历史页一样，读取不写业务日志和请求台账。 */
+    @Override
+    public WorkshopSnapshot snapshot() {
+        if (closed) {
+            throw new StoreException("request service is closed");
+        }
+        try (Connection connection = DriverManager.getConnection(
+                settings.url(), settings.user(), settings.password())) {
+            return FactoryReplay.restore(loadCommands(connection)).snapshot();
+        } catch (SQLException failure) {
+            throw new StoreException("cannot read workshop snapshot", failure);
+        }
     }
 
     // region reliable-request

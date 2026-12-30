@@ -17,6 +17,10 @@ import factoryos.protocol.CommandLine;
 public final class Commands {
     private final Factory factory = new Factory();
 
+    public WorkshopSnapshot snapshot() {
+        return WorkshopSnapshot.from(factory);
+    }
+
     // region command-outcome
     /** 保留已发布的文本结果；只需要结果的CLI和历史重放丢弃当前事件。 */
     public String execute(String command) {

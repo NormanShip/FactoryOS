@@ -44,6 +44,29 @@ final class BootContractTest {
     Path directory;
 
     @Test
+    void optInWorkshopUsesRealCommandsAndNeverSeedsFileStorage() throws Exception {
+        try (var context = boot("--factoryos.sample=true"); var client = client()) {
+            var url = endpoint(context).resolve("/workbench");
+            var request = HttpRequest.newBuilder(url).GET().build();
+            var reply = client.send(request, HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, reply.statusCode());
+            assertEquals("no-store", reply.headers().firstValue("Cache-Control").orElseThrow());
+            var state = JSON.readTree(reply.body());
+            assertEquals("LOCAL_TEACHING", state.path("role").asText());
+            assertEquals("memory", state.path("mode").asText());
+            assertEquals(3, state.at("/snapshot/warehouses").size());
+            assertEquals(8, state.at("/snapshot/materials").size());
+            assertEquals(200, command(client, endpoint(context), "warehouse add FOUR").status());
+            var updated = client.send(request, HttpResponse.BodyHandlers.ofString());
+            assertEquals("FOUR", JSON.readTree(updated.body()).at("/snapshot/warehouses/3").asText());
+        }
+        Path file = directory.resolve("keep-empty.txt");
+        startupFailure("factoryos.sample requires factoryos.store=memory", "--factoryos.sample=true",
+                "--factoryos.store=file", "--factoryos.file=" + file);
+        assertFalse(Files.exists(file));
+    }
+
+    @Test
     void explicitAndDuplicateKeysAreNotSilentlyIgnoredInOldModes() throws Exception {
         try (ConfigurableApplicationContext context = boot();
                 FactoryApplication manual = new FactoryApplication(new MemoryCommandStore());

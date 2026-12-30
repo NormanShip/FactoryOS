@@ -1,6 +1,7 @@
 package factoryos.web;
 
 import factoryos.application.FactoryApplication;
+import factoryos.application.WorkshopService;
 import factoryos.application.port.CommandExecutor;
 import factoryos.governance.TokenAuthenticator;
 import factoryos.application.port.CommandStore;
@@ -30,10 +31,14 @@ public class WebConfiguration {
     // region bean-assembly
     /** 应用拥有存储；Context只关闭应用一次，避免两个Bean重复释放同一锁。 */
     @Bean(destroyMethod = "close")
-    public CommandExecutor factoryApplication(Environment environment,
+    public WorkshopService factoryApplication(Environment environment,
             Optional<TokenAuthenticator> authentication) {
         String mode = environment.getProperty("factoryos.store", "memory");
         String file = environment.getProperty("factoryos.file");
+        boolean sample = environment.getProperty("factoryos.sample", Boolean.class, false);
+        if (sample && !mode.equals("memory")) {
+            throw new IllegalArgumentException("factoryos.sample requires factoryos.store=memory");
+        }
         if (!mode.equals("file") && file != null) {
             throw new IllegalArgumentException("factoryos.file requires factoryos.store=file");
         }
@@ -58,7 +63,16 @@ public class WebConfiguration {
             default -> throw new IllegalArgumentException(
                     "factoryos.store must be memory, file, mysql, reliable-mysql or governed-mysql");
         };
-        return new FactoryApplication(store);
+        var app = new FactoryApplication(store);
+        if (sample) {
+            try (var input = WebConfiguration.class.getResourceAsStream("/workshop.txt")) {
+                new String(java.util.Objects.requireNonNull(input).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)
+                        .lines().filter(line -> !line.isBlank() && !line.startsWith("#")).forEach(app::execute);
+            } catch (java.io.IOException failure) {
+                throw new IllegalStateException("cannot read workshop example", failure);
+            }
+        }
+        return app;
     }
     // endregion bean-assembly
 

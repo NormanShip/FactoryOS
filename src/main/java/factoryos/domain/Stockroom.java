@@ -1,23 +1,43 @@
 package factoryos.domain;
 
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /** 全厂共享物料目录。每个仓库按需建立独立余额，单据只拿到本流程所需的操作。 */
 final class Stockroom {
-    private final Map<String, Material> materials = new HashMap<>();
-    private final Map<WarehouseId, Map<String, Inventory>> warehouses = new HashMap<>();
-    private final Map<String, StockTransfer> transfers = new HashMap<>();
+    private final Map<String, Material> materials = new LinkedHashMap<>();
+    private final Map<WarehouseId, Map<String, Inventory>> warehouses = new LinkedHashMap<>();
+    private final Map<String, StockTransfer> transfers = new LinkedHashMap<>();
 
     Stockroom() {
         addWarehouse(WarehouseId.MAIN);
+    }
+
+    List<WarehouseId> warehouses() {
+        return List.copyOf(warehouses.keySet());
+    }
+
+    List<Material> materials() {
+        return List.copyOf(materials.values());
+    }
+
+    List<StockTransfer> transfers() {
+        return List.copyOf(transfers.values());
+    }
+
+    Map<String, StockPosition> positions(WarehouseId warehouse) {
+        var result = new LinkedHashMap<String, StockPosition>();
+        balances(warehouse).forEach((code, balance) -> result.put(code, balance.position()));
+        return Collections.unmodifiableMap(result);
     }
 
     void addWarehouse(WarehouseId warehouse) {
         if (warehouse == null) {
             throw new FactoryException(FactoryException.Code.INVALID_INPUT, "warehouse required");
         }
-        if (warehouses.putIfAbsent(warehouse, new HashMap<>()) != null) {
+        if (warehouses.putIfAbsent(warehouse, new LinkedHashMap<>()) != null) {
             throw duplicate(warehouse.value());
         }
     }

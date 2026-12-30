@@ -1,0 +1,45 @@
+# 显式启用的内存教学工厂。每一行都经过真实命令入口。
+warehouse add EAST
+warehouse add WEST
+material add WOOD-BOARD RAW
+material add STEEL RAW
+material add SCREW RAW
+material add PAINT RAW
+material add SHELF PRODUCT
+material add DESK PRODUCT
+material add PACKING RAW
+material add STOOL PRODUCT
+purchase create P-100 WOOD-BOARD 480
+purchase receive P-100
+purchase create P-101 STEEL 320 at EAST
+purchase receive P-101
+purchase create P-102 SCREW 860
+purchase receive P-102
+purchase create P-103 PAINT 36 at WEST
+purchase receive P-103
+purchase create P-104 PACKING 180 at WEST
+purchase receive P-104
+production create T-100 SHELF WOOD-BOARD 40 2
+production complete T-100
+production create T-101 DESK STEEL 24 3 at EAST
+production complete T-101
+transfer post M-100 WOOD-BOARD MAIN EAST 80
+transfer post M-101 SCREW MAIN WEST 240
+transfer post M-102 SHELF MAIN WEST 20
+stock safety WOOD-BOARD 40
+stock safety STEEL 60 at EAST
+stock safety PAINT 40 at WEST
+stock safety SCREW 140
+stock safety SCREW 60 at WEST
+production create T-102 DESK WOOD-BOARD 30 3 controlled
+production approve T-102
+production reserve T-102
+production create T-103 SHELF STEEL 20 2 controlled at EAST
+production approve T-103
+production reserve T-103
+purchase create P-105 PAINT 120 controlled at WEST
+purchase create P-106 STEEL 200 controlled at EAST
+purchase approve P-106
+production create T-104 STOOL WOOD-BOARD 12 2 controlled at EAST
+production approve T-104
+production create T-105 SHELF WOOD-BOARD 18 2 controlled

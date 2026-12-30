@@ -1,11 +1,10 @@
 package factoryos.application;
 
-import factoryos.application.port.CommandExecutor;
 import factoryos.application.port.CommandStore;
 import factoryos.application.port.StoreException;
 
 /** 持久化协调只接收成功命令；领域规则仍由普通工厂对象决定。 */
-public final class FactoryApplication implements CommandExecutor {
+public final class FactoryApplication implements WorkshopService {
     private final CommandStore store;
 
     public FactoryApplication(CommandStore store) {
@@ -20,6 +19,11 @@ public final class FactoryApplication implements CommandExecutor {
             }
             throw failure;
         }
+    }
+
+    @Override
+    public synchronized WorkshopSnapshot snapshot() {
+        return FactoryReplay.restore(store.load()).snapshot();
     }
 
     // region durable-command

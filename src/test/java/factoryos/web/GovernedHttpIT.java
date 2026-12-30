@@ -64,6 +64,22 @@ final class GovernedHttpIT {
     }
 
     @Test
+    void workbenchAuthenticatesBeforeReadingAndPublishesOnlyTheCurrentRole() throws Exception {
+        try (var context = boot(); var client = client()) {
+            success(post(client, context, operator, "ADD", "material add WOOD RAW"), "OK material WOOD RAW");
+            var before = facts();
+            refusal(send(client, context, "GET", "/workbench", null, null, null, false), 401, "UNAUTHENTICATED");
+            refusal(send(client, context, "GET", "/workbench", manager, null, null, true), 401, "UNAUTHENTICATED");
+            var response = send(client, context, "GET", "/workbench", viewer, null, null, false);
+            assertEquals(200, response.status());
+            assertEquals("VIEWER", response.body().path("role").asText());
+            assertEquals("governed-mysql", response.body().path("mode").asText());
+            assertEquals("WOOD", response.body().at("/snapshot/materials/0/code").asText());
+            assertEquals(before, facts());
+        }
+    }
+
+    @Test
     void everyCommandMethodAuthenticatesBeforeMethodOrBodyAndRejectsDuplicateHeaders()
             throws Exception {
         try (ConfigurableApplicationContext context = boot(); HttpClient client = client()) {

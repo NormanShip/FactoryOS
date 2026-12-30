@@ -1,6 +1,7 @@
 """Run stock, journal and reliability checks against a fresh loopback MySQL 8.4 container."""
 from __future__ import annotations
 
+import argparse
 import os
 from pathlib import Path
 import secrets
@@ -30,6 +31,10 @@ def wait_for_mysql(container: str) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workshop", action="store_true", help="also check authenticated workbench HTTP reads")
+    args = parser.parse_args()
+    suites = SUITES + (",GovernedHttpIT" if args.workshop else "")
     # No host database, existing application account or persistent volume is used.
     password = secrets.token_hex(24)
     container = subprocess.check_output([
@@ -48,8 +53,11 @@ def main() -> None:
         env = {k: v for k, v in os.environ.items() if not k.startswith("FACTORYOS_")}
         env.update(FACTORYOS_TEST_JDBC_URL=f"jdbc:mysql://{address}/{SCHEMA}?sslMode=REQUIRED",
                    FACTORYOS_JDBC_USER=USER, FACTORYOS_JDBC_PASSWORD=password)
+        if args.workshop:
+            for role in ("VIEWER", "OPERATOR", "MANAGER"):
+                env[f"FACTORYOS_{role}_TOKEN"] = secrets.token_urlsafe(32)
         wrapper = ["mvnw.cmd"] if os.name == "nt" else ["bash", "mvnw"]
-        subprocess.run([*wrapper, "-B", "-ntp", "-Pmysql", f"-Dit.test={SUITES}", "verify"],
+        subprocess.run([*wrapper, "-B", "-ntp", "-Pmysql", f"-Dit.test={suites}", "verify"],
                        cwd=ROOT, env=env, check=True)
     finally:
         subprocess.run(["docker", "stop", container], check=True, stdout=subprocess.DEVNULL)

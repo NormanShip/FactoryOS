@@ -1,6 +1,7 @@
 package factoryos.domain;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /** 工厂管理单据目录，把每张单据连接到对应的库存操作。 */
@@ -8,6 +9,30 @@ public final class Factory {
     private final Stockroom stockroom = new Stockroom();
     private final Map<String, PurchaseOrder> purchases = new LinkedHashMap<>();
     private final Map<String, ProductionTask> productions = new LinkedHashMap<>();
+
+    public List<WarehouseId> warehouses() {
+        return stockroom.warehouses();
+    }
+
+    public List<Material> materials() {
+        return stockroom.materials();
+    }
+
+    public Map<String, StockPosition> positions(WarehouseId warehouse) {
+        return stockroom.positions(warehouse);
+    }
+
+    public List<StockTransfer> transfers() {
+        return stockroom.transfers();
+    }
+
+    public List<String> purchaseIds() {
+        return List.copyOf(purchases.keySet());
+    }
+
+    public List<String> productionIds() {
+        return List.copyOf(productions.keySet());
+    }
 
     public void addWarehouse(WarehouseId warehouse) {
         stockroom.addWarehouse(warehouse);
