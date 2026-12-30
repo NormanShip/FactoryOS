@@ -10,10 +10,16 @@
     "docs:preview": "vitepress preview book",
     "ui:dev": "vite --config frontend/vite.config.js",
     "ui:build": "vite build --config frontend/vite.config.js",
-    "ui:test": "node --test frontend/tests/*.test.js"
+    "ui:test": "node --test frontend/tests/*.test.js",
+    "prestart": "npm run ui:build",
+    "start": "node frontend/start.js",
+    "ui:tour": "vite build --config frontend/vite.config.js --mode tour"
   },
   "devDependencies": {
+    "@lucide/vue": "1.96.0",
+    "@vitejs/plugin-vue": "5.2.4",
     "vite": "5.4.21",
-    "vitepress": "1.6.3"
+    "vitepress": "1.6.3",
+    "vue": "3.5.48"
   }
 }
