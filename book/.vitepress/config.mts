@@ -22,6 +22,15 @@ function eraItem(
   }
 }
 
+const frontend = [
+  { text: '前端演化导读', link: '/03-前端演化/README' },
+  { text: 'F01 · 命令工作单', link: '/03-前端演化/01-命令工作单' },
+  { text: 'F02 · 单步请求', link: '/03-前端演化/02-单步请求' },
+  { text: 'F03 · 库存看板', link: '/03-前端演化/03-库存看板' },
+  { text: 'F04 · 单据与权限', link: '/03-前端演化/04-单据与权限' },
+  { text: 'F05 · 操作记录', link: '/03-前端演化/05-操作记录' }
+]
+
 const practice = [
   { text: '01 · 谁能改库存？', link: '/02-架构思考与附录/05-库存模块边界实战' },
   { text: '02 · 安全库存与预留', link: '/02-架构思考与附录/06-安全库存与预留' },
@@ -83,6 +92,10 @@ export default defineConfig({
         ]
       },
       { text: '架构实战', items: practice },
+      { text: '前端演化', items: [
+        { text: '打开工作台回放', link: 'https://normanship.github.io/FactoryOS/workshop/' },
+        ...frontend
+      ] },
       {
         text: '架构思考与附录',
         items: [
@@ -139,6 +152,7 @@ export default defineConfig({
         ]
       },
       { text: '架构实战 · 主线续篇', collapsed: false, items: practice },
+      { text: '前端演化 · 工厂工作台', collapsed: false, items: frontend },
       {
         text: '架构思考与工程附录',
         collapsed: false,
@@ -193,7 +207,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: '文稿采用 CC BY 4.0 许可协议 · 配套 Java 21 源码采用 MIT License',
+      message: '文稿采用 CC BY 4.0 许可协议 · 配套 Java 与前端源码采用 MIT License',
       copyright: 'Copyright © 2026 NormanShip'
     }
   }
